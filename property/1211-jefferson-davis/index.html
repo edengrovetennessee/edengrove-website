@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1211 Jefferson Davis Dr, Brentwood TN 37027 | Eden Grove</title>
-<meta name="description" content="A Private Exclusive in Brentwood by Shepherd Group Development, built by Chase Pasternak. Presented by Eden Grove at Compass.">
+<meta name="description" content="A Shepherd Group Private Exclusive on 1.25 acres in Forest Hills. 7,500 sq ft, six bedrooms, a walk-out basement to the pool and patio, completing May 2027.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="../../favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="../../media/favicon-48.png">
@@ -837,6 +837,36 @@ blockquote{
 }
 .p-story p:last-child{margin-bottom:0}
 
+/* ---- the facts, blanks included ----
+   Lifted from the generated property pages so this hand-built one matches
+   them rather than inventing a table of its own. A dash is not decoration.
+   It is the page saying this is a real question with no answer yet, which
+   is different from the page forgetting. */
+.p-facts{
+  max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+.p-facts > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);padding:.95rem 0;
+}
+.p-facts dt{
+  font-family:var(--ui);font-weight:400;
+  font-size:clamp(.58rem,.55rem + .14vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--warm);
+}
+.p-facts dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.86rem,.82rem + .2vw,.98rem);letter-spacing:.08em;
+}
+.p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
+@media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
+
+/* The link under the build list. .p-build__link is width:fit-content and
+   sat inside a column before; on its own it needs the list's measure to
+   line up with the names above it. */
+.p-build__foot{max-width:52rem;margin:0 auto}
+
 
 /* The specification, set as the email sets it: one line, middot separated,
    with the registry detail demoted to a second, quieter line beneath. Nine
@@ -1244,11 +1274,11 @@ blockquote{
 <meta property="og:site_name" content="Eden Grove">
 <meta property="og:url" content="https://edengrovetennessee.com/property/1211-jefferson-davis/">
 <meta property="og:title" content="1211 Jefferson Davis Dr, Brentwood TN 37027 | Eden Grove">
-<meta property="og:description" content="A Private Exclusive in Brentwood by Shepherd Group Development.">
+<meta property="og:description" content="A Shepherd Group Private Exclusive on 1.25 acres in Forest Hills. 7,500 sq ft, six bedrooms, a walk-out basement to the pool and patio, completing May 2027.">
 <meta property="og:image" content="https://edengrovetennessee.com/media/og-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="1211 Jefferson Davis Dr, Brentwood TN 37027 | Eden Grove">
-<meta name="twitter:description" content="A Private Exclusive in Brentwood by Shepherd Group Development.">
+<meta name="twitter:description" content="A Shepherd Group Private Exclusive on 1.25 acres in Forest Hills. 7,500 sq ft, six bedrooms, a walk-out basement to the pool and patio, completing May 2027.">
 <meta name="twitter:image" content="https://edengrovetennessee.com/media/og-card.jpg">
 <!-- No JSON-LD offer. There is no listing, no price and no specification, so
      there is nothing to mark up that would not be invented. It goes in with
@@ -1329,86 +1359,53 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>A Shepherd Group project in Brentwood, developed by Blake Barker and
-       built by Chase Pasternak, with architecture by Binkley Designed and
-       interiors by CLK Designs.</p>
-    <p>It is early. The drawings are done and the team is set; the
-       specification, the photography and the rest of the detail follow as
-       they are settled. If you would like to be told when they are, the
-       quickest way is to ask.</p>
+    <p>1211 Jefferson Davis Dr sits on 1.25 acres in Forest Hills. It is a
+       Shepherd Group project, with completion set for May 2027.</p>
+    <p>The main level is open concept, with the kitchen, living and dining
+       running into one another. 7,500 square feet, six bedrooms, seven full
+       baths and two half, and high end finishes throughout.</p>
+    <p>The basement walks out to an entertaining patio and the pool, so the
+       lower level opens onto the yard rather than sitting under the house.</p>
+    <p>It is early. The price and the photography follow as they are settled,
+       and the quickest way to be told is to ask.</p>
   </div>
+
+  <!-- Price and MLS stay dashes on purpose. There is no price yet, and a
+       Private Exclusive has no MLS number by definition. Garage is a real
+       question nobody has answered. -->
+  <dl class="p-facts">
+    <div><dt>Status</dt><dd>Private Exclusive</dd></div>
+    <div><dt>Price</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Square Feet</dt><dd>7,500</dd></div>
+    <div><dt>Bedrooms</dt><dd>6</dd></div>
+    <div><dt>Bathrooms</dt><dd>7 Full, 2 Half</dd></div>
+    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Acreage</dt><dd>1.25</dd></div>
+    <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Completion</dt><dd>May 2027</dd></div>
+  </dl>
 </section>
 
 <!-- ============================ BEHIND THE BUILD =========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
 
-  <div class="p-build--solo">
-    <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="p-partner">
-      <p class="p-partner__role">Developer</p>
-      <p class="p-partner__name">Shepherd Group Development</p>
-      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
-         build a fully integrated real estate business rooted in purpose
-         &mdash; one that serves people, fosters community, and creates lasting
-         value through thoughtful development and service.</p>
-      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
-         Estate Development from Auburn University. Shepherd Group develops
-         across Greater Nashville and South Central Kentucky.</p>
-      <a class="p-build__link" href="../../developer/shepherd-group/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Shepherd Group Projects
-      </a>
-    </div>
-  </div>
+  <!-- Names only, on Ryan's word. Four portrait frames and two long bios for
+       a house that has no photography of its own put the team in front of the
+       property. The same dl as the facts table above: role on the left, name
+       on the right. The bios and the portraits are in the history. -->
+  <dl class="p-facts">
+    <div><dt>Developer</dt><dd>Shepherd Group Development</dd></div>
+    <div><dt>Builder</dt><dd>Chase Pasternak</dd></div>
+    <div><dt>Architect</dt><dd>Binkley Designed</dd></div>
+    <div><dt>Interior Design</dt><dd>CLK Designs</dd></div>
+  </dl>
 
-  <div class="p-build__grid p-build__grid--3">
-    <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/build-chase.jpg" alt="Chase Pasternak" loading="lazy" decoding="async">
-      </div>
-      <p class="p-partner__role">Builder</p>
-      <p class="p-partner__name">Chase Pasternak</p>
-      <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
-         strong foundation in faith, family, and service. A proud graduate of
-         Ole Miss, Chase began his professional journey as a real estate agent
-         before transitioning into the building industry, where he spent four
-         years gaining hands-on experience in construction and development.</p>
-      <div class="p-partner__more" id="bio-builder"><div>
-        <p>Now combining both worlds, Chase brings a unique perspective to real
-           estate &mdash; blending sales expertise with deep construction
-           knowledge to help clients make smart, informed decisions. He&rsquo;s
-           driven by a passion for people and a commitment to excellence in
-           everything he does.</p>
-      </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">Read More</button>
-    </div>
-
-    <div class="p-partner">
-      <!-- A firm mark, not a headshot: white on transparency, so the frame's
-           own ground shows through it. PENDING: a bio for the firm, in the
-           shape Chase's uses. -->
-      <div class="p-partner__photo p-partner__photo--mark">
-        <img src="../../media/build-binkley.png" alt="Binkley Designed" loading="lazy" decoding="async">
-      </div>
-      <p class="p-partner__role">Architect</p>
-      <p class="p-partner__name">Binkley Designed</p>
-      <p>Owned by Turner Binkley.</p>
-    </div>
-
-    <div class="p-partner">
-      <!-- No headshot for this one by choice (Ryan, 3 Nov). The square is
-           held open so the row aligns, but it is blank rather than a reserved
-           frame, because nothing is on its way. -->
-      <div class="p-partner__photo p-partner__photo--none"></div>
-      <p class="p-partner__role">Interior Design</p>
-      <p class="p-partner__name">CLK Designs</p>
-      <p>Owned by Cheryl Kittel.</p>
-    </div>
+  <div class="p-build__foot">
+    <a class="p-build__link" href="../../developer/shepherd-group/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Shepherd Group Projects
+    </a>
   </div>
 </section>
 
