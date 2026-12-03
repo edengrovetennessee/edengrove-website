@@ -862,10 +862,6 @@ blockquote{
 .p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
 @media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
 
-/* The link under the build list. .p-build__link is width:fit-content and
-   sat inside a column before; on its own it needs the list's measure to
-   line up with the names above it. */
-.p-build__foot{max-width:52rem;margin:0 auto}
 
 
 /* The specification, set as the email sets it: one line, middot separated,
@@ -1379,7 +1375,7 @@ blockquote{
     <div><dt>Square Feet</dt><dd>7,500</dd></div>
     <div><dt>Bedrooms</dt><dd>6</dd></div>
     <div><dt>Bathrooms</dt><dd>7 Full, 2 Half</dd></div>
-    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Garage</dt><dd>4 Car</dd></div>
     <div><dt>Acreage</dt><dd>1.25</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Completion</dt><dd>May 2027</dd></div>
@@ -1390,23 +1386,38 @@ blockquote{
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
 
-  <!-- Names only, on Ryan's word. Four portrait frames and two long bios for
-       a house that has no photography of its own put the team in front of the
-       property. The same dl as the facts table above: role on the left, name
-       on the right. The bios and the portraits are in the history. -->
+  <div class="p-build--solo">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="p-partner">
+      <p class="p-partner__role">Developer</p>
+      <p class="p-partner__name">Shepherd Group Development</p>
+      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
+         build a fully integrated real estate business rooted in purpose
+         &mdash; one that serves people, fosters community, and creates lasting
+         value through thoughtful development and service.</p>
+      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
+         Estate Development from Auburn University. Shepherd Group develops
+         across Greater Nashville and South Central Kentucky.</p>
+      <a class="p-build__link" href="../../developer/shepherd-group/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Shepherd Group Projects
+      </a>
+    </div>
+  </div>
+
+  <!-- The rest by name, on Ryan's word. Blake keeps his block; three more
+       portrait frames under it, two of them with nothing to put in them,
+       were the part that put the team in front of the property. Same dl as
+       the facts table: role on the left, name on the right. -->
   <dl class="p-facts">
-    <div><dt>Developer</dt><dd>Shepherd Group Development</dd></div>
     <div><dt>Builder</dt><dd>Chase Pasternak</dd></div>
     <div><dt>Architect</dt><dd>Binkley Designed</dd></div>
     <div><dt>Interior Design</dt><dd>CLK Designs</dd></div>
   </dl>
-
-  <div class="p-build__foot">
-    <a class="p-build__link" href="../../developer/shepherd-group/">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      Shepherd Group Projects
-    </a>
-  </div>
 </section>
 
 <!-- ================================ LOCATION ============================== -->
