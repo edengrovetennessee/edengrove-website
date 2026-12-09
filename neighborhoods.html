@@ -665,18 +665,28 @@ blockquote{
   display:flex;align-items:center;flex-wrap:wrap;
   gap:clamp(.9rem,2.4vw,1.7rem);
 }
-/* The dashboard is internal and password-gated. A quiet line beside the
-   copyright is the right weight for it: agents need the door, clients never do,
-   and an internal tool has no business in the navigation of a marketing site.
-   rel=nofollow because the dashboard's own robots.txt is Disallow: / -- no
-   sense pointing crawlers at a door they are already told not to open. */
-.foot__agent{
+/* THE TWO DOORS, and they are the same object so they share a class.
+   Agents go to the dashboard; a client with a build in progress goes to
+   their own project page. Both are password-gated, both belong beside the
+   copyright rather than in the navigation -- somebody arriving to look at
+   houses is not looking for a login, and somebody who needs one knows to
+   look at the foot of the page.
+
+   This rule was .foot__agent and said "agents need the door, clients never
+   do." Clients do now: project.edengrovetennessee.com opens with the code
+   we send them. Renamed rather than copied, because two classes drawing
+   one line is how the two stop matching.
+
+   rel=nofollow on both: the dashboard's robots.txt is Disallow: / and the
+   portal serves noindex,nofollow on every page it has. No sense pointing a
+   crawler at a door it has already been told not to open. */
+.foot__door{
   font-size:.66rem;letter-spacing:.1em;
   color:var(--t3);
   border-bottom:1px solid var(--line);
   transition:color .35s var(--rise),border-color .35s var(--rise);
 }
-.foot__agent:hover,.foot__agent:focus-visible{
+.foot__door:hover,.foot__door:focus-visible{
   color:#fff;border-bottom-color:var(--t3);outline:none;
 }
 
@@ -2635,7 +2645,9 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
     <div class="foot__bar">
       <div class="foot__barleft">
         <p class="foot__fine">© 2026 Eden Grove</p>
-        <a class="foot__agent" href="https://dashboard.edengrovetennessee.com/"
+        <a class="foot__door" href="https://project.edengrovetennessee.com/"
+           target="_blank" rel="noopener nofollow">Client Login</a>
+        <a class="foot__door" href="https://dashboard.edengrovetennessee.com/"
            target="_blank" rel="noopener nofollow">Agent Login</a>
       </div>
 
