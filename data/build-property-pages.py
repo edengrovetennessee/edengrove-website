@@ -426,21 +426,46 @@ def page(p, agents, head, bar, tail):
         # already uses. Four names across four roles do not fit the prose
         # shape the Liebo block has, and a page with no photographs of its
         # team should not be inventing frames to leave empty.
+        # Shepherd Group comes out of the list and goes above it, large,
+        # because it is the one on this project with a photograph and a
+        # page of its own to send somebody to.
+        _solo = next(((r, n) for r, n in p["team"]
+                      if n == "Shepherd Group Development"), None)
+        _rest = [(r, n) for r, n in p["team"] if (r, n) != _solo]
         _rows = "\n".join(
-            f'    <div><dt>{esc(r)}</dt><dd>{esc(n)}</dd></div>' for r, n in p["team"])
+            f'    <div><dt>{esc(r)}</dt><dd>{esc(n)}</dd></div>' for r, n in _rest)
+        _big = ""
+        if _solo:
+            _big = f"""  <div class="p-build--solo">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="p-partner">
+      <p class="p-partner__role">{esc(_solo[0])}</p>
+      <p class="p-partner__name">{esc(_solo[1])}</p>
+      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
+         build a fully integrated real estate business rooted in purpose
+         &mdash; one that serves people, fosters community, and creates lasting
+         value through thoughtful development and service.</p>
+      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
+         Estate Development from Auburn University. Shepherd Group develops
+         across Greater Nashville and South Central Kentucky.</p>
+      <a class="p-build__link" href="../../developer/shepherd-group/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Shepherd Group Projects
+      </a>
+    </div>
+  </div>
+
+"""
         _link = ""
-        if any(n == "Shepherd Group Development" for _, n in p["team"]):
-            _link = ('\n  <div class="p-lede">\n'
-                     '    <p><a class="prop__cta" href="../../developer/shepherd-group/">'
-                     'Shepherd Group Projects\n'
-                     '      <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" '
-                     'stroke-width="1.4" aria-hidden="true">\n'
-                     '        <path d="M2 1l3 3-3 3"/></svg></a></p>\n  </div>')
         builder = f'''
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
-  <dl class="p-facts">
+{_big}  <dl class="p-facts">
 {_rows}
   </dl>{_link}
 </section>
