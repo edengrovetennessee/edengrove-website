@@ -256,19 +256,22 @@
           "img": "cl1306-kit.jpg",
           "title": "The kitchen",
           "alt": "The kitchen at 1306 Clifton Ln, with a marble island and slab backsplash",
-          "text": "A ten foot island under two pendants, with a 48 inch range against a marble slab and the hood wrapped in the same stone. Cabinetry runs to the ceiling on both walls, and the pantry behind carries its own refrigerator, freezer and storage."
+          "text": "A ten foot island under two pendants, with a 48 inch range against a marble slab and the hood wrapped in the same stone. Cabinetry runs to the ceiling on both walls, and the pantry behind carries its own refrigerator, freezer and storage.",
+          "key": "kitchen"
         },
         {
           "img": "cl1306-liv.jpg",
           "title": "The living room",
           "alt": "The living room at 1306 Clifton Ln, open to a screened porch",
-          "text": "An oversized linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has an outdoor fireplace of its own."
+          "text": "An oversized linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has an outdoor fireplace of its own.",
+          "key": "living"
         },
         {
           "img": "cl1306-pri.jpg",
           "title": "The primary bedroom",
           "alt": "The primary bedroom at 1306 Clifton Ln, with windows on two sides",
-          "text": "Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower."
+          "text": "Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower.",
+          "key": "primary"
         }
       ],
       "plan": {
@@ -297,12 +300,34 @@
           {
             "img": "cl1306-plan-1.jpg",
             "name": "First Floor",
-            "sf": "1,564 SF heated"
+            "sf": "1,564 SF heated",
+            "pins": [
+              {
+                "to": "living",
+                "x": 38,
+                "y": 30,
+                "label": "The living room"
+              },
+              {
+                "to": "kitchen",
+                "x": 30.5,
+                "y": 78,
+                "label": "The kitchen"
+              }
+            ]
           },
           {
             "img": "cl1306-plan-2.jpg",
             "name": "Second Floor",
-            "sf": "2,331 SF heated"
+            "sf": "2,331 SF heated",
+            "pins": [
+              {
+                "to": "primary",
+                "x": 17,
+                "y": 66,
+                "label": "The primary bedroom"
+              }
+            ]
           }
         ],
         "dark": true

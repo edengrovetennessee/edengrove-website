@@ -1635,6 +1635,37 @@ blockquote{
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+/* ---- the dots on the plan ----
+   A pin sits over the room it belongs to and jumps to that rendering.
+   The wrapper is what the percentages are measured against, so it has
+   to hug the drawing and nothing else. */
+.p-plan__img{position:relative;display:block}
+.p-plan__img > a{display:block}
+/* doubled, or .p-plan__sheet a (declared later, and a class plus a type)
+   takes the width back to 100% and the dot becomes a brass bar. */
+.p-plan__pin.p-plan__pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  width:.78rem;height:.78rem;border-radius:50%;
+  background:var(--brass);text-decoration:none;
+  box-shadow:0 0 0 .34rem rgba(157,134,93,.16);
+  transition:box-shadow .4s var(--rise),transform .4s var(--rise)}
+.p-plan__pin.p-plan__pin::after{
+  content:"";position:absolute;inset:-.9rem}
+.p-plan__pin.p-plan__pin:hover,.p-plan__pin.p-plan__pin:focus-visible{
+  box-shadow:0 0 0 .62rem rgba(157,134,93,.22);
+  transform:translate(-50%,-50%) scale(1.12)}
+.p-plan__pin.p-plan__pin b{
+  position:absolute;left:50%;top:calc(100% + .62rem);
+  transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--ui);font-weight:400;font-size:.58rem;line-height:1;
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
+  color:var(--t2);opacity:0;pointer-events:none;
+  transition:opacity .34s var(--rise)}
+.p-plan__pin.p-plan__pin:hover b,.p-plan__pin.p-plan__pin:focus-visible b{opacity:1}
+@media (max-width:860px){.p-plan__pin.p-plan__pin b{display:none}}
+/* where a pin lands */
+.p-hl__row{scroll-margin-top:clamp(2rem,9vh,5rem)}
+.p-hl__row:target .p-hl__fig{box-shadow:0 0 0 2px var(--brass)}
 .p-hl__fig img{width:100%;height:auto;display:block}
 .p-hl__t{
   margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
@@ -1755,7 +1786,7 @@ blockquote{
 <section class="p-sec p-sec--tight" aria-labelledby="hl-h">
   <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>
   <div class="p-hl">
-    <div class="p-hl__row">
+    <div class="p-hl__row" id="hl-kitchen">
       <figure class="p-hl__fig">
         <img src="../../media/cl1306-kit.jpg" alt="The kitchen at 1306 Clifton Ln, with a marble island and slab backsplash" loading="lazy" decoding="async">
       </figure>
@@ -1764,7 +1795,7 @@ blockquote{
         <p class="p-hl__p">A ten foot island under two pendants, with a 48 inch range against a marble slab and the hood wrapped in the same stone. Cabinetry runs to the ceiling on both walls, and the pantry behind carries its own refrigerator, freezer and storage.</p>
       </div>
     </div>
-    <div class="p-hl__row">
+    <div class="p-hl__row" id="hl-living">
       <figure class="p-hl__fig">
         <img src="../../media/cl1306-liv.jpg" alt="The living room at 1306 Clifton Ln, open to a screened porch" loading="lazy" decoding="async">
       </figure>
@@ -1773,7 +1804,7 @@ blockquote{
         <p class="p-hl__p">An oversized linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has an outdoor fireplace of its own.</p>
       </div>
     </div>
-    <div class="p-hl__row">
+    <div class="p-hl__row" id="hl-primary">
       <figure class="p-hl__fig">
         <img src="../../media/cl1306-pri.jpg" alt="The primary bedroom at 1306 Clifton Ln, with windows on two sides" loading="lazy" decoding="async">
       </figure>
@@ -1801,15 +1832,22 @@ blockquote{
   <div class="p-plans p-plans--1">
     <figure class="p-plan__sheet">
       <p class="p-plan__floor">First Floor<i>1,564 SF heated</i></p>
-      <a href="../../media/cl1306-plan.jpg">
-        <img src="../../media/cl1306-plan-1.jpg" alt="First Floor plan, 1306 Clifton Ln" loading="lazy" decoding="async">
-      </a>
+      <div class="p-plan__img">
+        <a href="../../media/cl1306-plan.jpg">
+          <img src="../../media/cl1306-plan-1.jpg" alt="First Floor plan, 1306 Clifton Ln" loading="lazy" decoding="async">
+        </a>
+        <a class="p-plan__pin" href="#hl-living" style="left:38%;top:30%" aria-label="The living room"><b>The living room</b></a>
+        <a class="p-plan__pin" href="#hl-kitchen" style="left:30.5%;top:78%" aria-label="The kitchen"><b>The kitchen</b></a>
+      </div>
     </figure>
     <figure class="p-plan__sheet">
       <p class="p-plan__floor">Second Floor<i>2,331 SF heated</i></p>
-      <a href="../../media/cl1306-plan.jpg">
-        <img src="../../media/cl1306-plan-2.jpg" alt="Second Floor plan, 1306 Clifton Ln" loading="lazy" decoding="async">
-      </a>
+      <div class="p-plan__img">
+        <a href="../../media/cl1306-plan.jpg">
+          <img src="../../media/cl1306-plan-2.jpg" alt="Second Floor plan, 1306 Clifton Ln" loading="lazy" decoding="async">
+        </a>
+        <a class="p-plan__pin" href="#hl-primary" style="left:17%;top:66%" aria-label="The primary bedroom"><b>The primary bedroom</b></a>
+      </div>
     </figure>
   </div>
   <p class="p-plan__foot">Drawn on our own ground from the construction set as issued, January 2026. Dimensions, finishes and layout are approximate and subject to change. <a href="../../media/cl1306-plan.jpg">Open the sheet as issued</a></p>

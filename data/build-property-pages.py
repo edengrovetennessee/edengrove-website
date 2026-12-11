@@ -453,6 +453,37 @@ VEIL_CSS = '''<style>
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+/* ---- the dots on the plan ----
+   A pin sits over the room it belongs to and jumps to that rendering.
+   The wrapper is what the percentages are measured against, so it has
+   to hug the drawing and nothing else. */
+.p-plan__img{position:relative;display:block}
+.p-plan__img > a{display:block}
+/* doubled, or .p-plan__sheet a (declared later, and a class plus a type)
+   takes the width back to 100% and the dot becomes a brass bar. */
+.p-plan__pin.p-plan__pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  width:.78rem;height:.78rem;border-radius:50%;
+  background:var(--brass);text-decoration:none;
+  box-shadow:0 0 0 .34rem rgba(157,134,93,.16);
+  transition:box-shadow .4s var(--rise),transform .4s var(--rise)}
+.p-plan__pin.p-plan__pin::after{
+  content:"";position:absolute;inset:-.9rem}
+.p-plan__pin.p-plan__pin:hover,.p-plan__pin.p-plan__pin:focus-visible{
+  box-shadow:0 0 0 .62rem rgba(157,134,93,.22);
+  transform:translate(-50%,-50%) scale(1.12)}
+.p-plan__pin.p-plan__pin b{
+  position:absolute;left:50%;top:calc(100% + .62rem);
+  transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--ui);font-weight:400;font-size:.58rem;line-height:1;
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
+  color:var(--t2);opacity:0;pointer-events:none;
+  transition:opacity .34s var(--rise)}
+.p-plan__pin.p-plan__pin:hover b,.p-plan__pin.p-plan__pin:focus-visible b{opacity:1}
+@media (max-width:860px){.p-plan__pin.p-plan__pin b{display:none}}
+/* where a pin lands */
+.p-hl__row{scroll-margin-top:clamp(2rem,9vh,5rem)}
+.p-hl__row:target .p-hl__fig{box-shadow:0 0 0 2px var(--brass)}
 .p-hl__fig img{width:100%;height:auto;display:block}
 .p-hl__t{
   margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
@@ -645,8 +676,15 @@ def page(p, agents, head, bar, tail):
     # property has none, which is every page but this one today.
     hl = ""
     if p.get("highlights"):
+        def _hlkey(h):
+            # the pin's destination; a key in the JSON wins, else the title
+            if h.get("key"):
+                return h["key"]
+            w = "".join(c if c.isalnum() else " " for c in h["title"].lower()).split()
+            return "-".join(x for x in w if x not in ("the", "a", "an"))
+
         _rows = "\n".join(
-            '    <div class="p-hl__row">\n'
+            f'    <div class="p-hl__row" id="hl-{_hlkey(h)}">\n'
             '      <figure class="p-hl__fig">\n'
             f'        <img src="../../media/{h["img"]}" '
             f'alt="{esc(h.get("alt") or h["title"])}" loading="lazy" decoding="async">\n'
@@ -675,13 +713,27 @@ def page(p, agents, head, bar, tail):
         _full = f'../../media/{_pl["full"]}'
         _figs = "\n".join(
             f'    <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in _pl["figures"])
+        def _pins(fl):
+            # A dot per rendering on this floor. x and y are percentages of
+            # the drawing, measured off the image itself.
+            if not fl.get("pins"):
+                return ""
+            return "\n" + "\n".join(
+                f'        <a class="p-plan__pin" href="#hl-{pn["to"]}" '
+                f'style="left:{pn["x"]}%;top:{pn["y"]}%" '
+                f'aria-label="{esc(pn["label"])}"><b>{esc(pn["label"])}</b></a>'
+                for pn in fl["pins"])
+
         _sheets = "\n".join(
             '    <figure class="p-plan__sheet">\n'
             f'      <p class="p-plan__floor">{esc(fl["name"])}<i>{esc(fl["sf"])}</i></p>\n'
-            f'      <a href="{_full}">\n'
-            f'        <img src="../../media/{fl["img"]}" '
+            '      <div class="p-plan__img">\n'
+            f'        <a href="{_full}">\n'
+            f'          <img src="../../media/{fl["img"]}" '
             f'alt="{esc(fl["name"])} plan, {esc(p["address"])}" loading="lazy" decoding="async">\n'
-            '      </a>\n'
+            '        </a>'
+            f'{_pins(fl)}\n'
+            '      </div>\n'
             '    </figure>' for fl in _pl["floors"])
         _unit = f' &middot; {esc(_pl["unit"])}' if _pl.get("unit") else ""
         plan = (
