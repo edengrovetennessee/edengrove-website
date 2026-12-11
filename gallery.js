@@ -98,7 +98,17 @@
     var rows  = group.querySelectorAll(".p-gal__row");
     if (!head || !rows.length) return;
 
-    var shots = group.querySelectorAll(".p-shot");
+    // A LEAD STAYS PUT. It is a .p-shot so the viewer picks it up, and it
+    // is .p-hl__lead so the sheet below leaves it alone; the count beside
+    // the room name is then the number of further angles, not the total.
+    var lead = group.querySelector("a.p-hl__lead");
+    if (lead) {
+      lead.dataset.i = all.length;
+      all.push({ href: lead.getAttribute("href"),
+                 alt: (lead.querySelector("img") || {}).alt || "" });
+    }
+
+    var shots = group.querySelectorAll(".p-shot:not(.p-hl__lead)");
     var sheetEl = document.createElement("div");
     sheetEl.className = "p-gal__sheet";
     Array.prototype.forEach.call(shots, function (a) {
@@ -132,7 +142,7 @@
 
     // THE FIRST ROOM IS OPEN. A gallery that is entirely shut on arrival asks
     // somebody to guess what is behind it; one room open says what the rest are.
-    var open = gi === 0;
+    var open = gi === 0 && !document.querySelector(".p-hl__lead");
     function set(v) {
       open = v;
       head.setAttribute("aria-expanded", String(open));

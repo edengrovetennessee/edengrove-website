@@ -952,6 +952,47 @@ blockquote{
 
 /* ---- galleries, one run per room ---- */
 .p-gal{margin-top:clamp(2.5rem,6vh,4rem)}
+/* ---- a room, its lead rendering, and what the room is ----
+   The lead sits outside the collapsing group on purpose: gallery.js
+   folds .p-gal__row away and moves every .p-shot into its contact
+   sheet, so a lead inside a row would vanish with the rest. It keeps
+   .p-shot for the viewer and carries .p-hl__lead to be left alone. */
+.p-hl__row{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center}
+/* THE SIDE IS NAMED, NOT COUNTED. nth-child would be wrong here: the
+   rows are interleaved with the .p-gal groups, so the second room is
+   the third child. --flip says it outright. */
+.p-hl__row.p-hl__row--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row--flip .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE RENDERING. A portrait given the
+   landscape column runs a thousand pixels tall and leaves the writing
+   stranded in air beside it, so the picture column narrows instead of
+   the picture being cropped. */
+.p-hl__row.p-hl__row--tall{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row--flip{grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
+/* doubled: .p-shot sets 4/3 and cover, and a lead is shown whole */
+.p-hl__lead.p-hl__lead{aspect-ratio:auto;cursor:zoom-in}
+.p-hl__lead.p-hl__lead img{width:100%;height:auto;object-fit:contain}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8}
+/* the lede lives inside its own .p-gal, so the group's margin is the
+   gap between rooms and the lede adds none of its own */
+.p-gal .p-hl__row{margin-top:0}
+.p-hl__row + .p-gal__head{margin-top:clamp(1.4rem,3.2vh,2.4rem)}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--flip{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row--flip .p-hl__fig{order:0}}
 .p-gal__note{
   margin:1.4rem auto 0;font-weight:300;font-size:.72rem;
   letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
@@ -1115,6 +1156,16 @@ blockquote{
    eye is reading. Only on this page: 1211 Jefferson Davis pairs its band
    with a three-column grid, which is 56rem already. */
 .p-build--wide{max-width:80rem}
+/* The portrait is back, in a column of its own width. Doubled because
+   .p-build--solo sets the single column later in the sheet and would
+   otherwise win on declaration order at equal specificity. */
+.p-build--wide.p-build--wide{grid-template-columns:minmax(0,15rem) minmax(0,1fr)}
+@media (max-width:760px){.p-build--wide.p-build--wide{grid-template-columns:1fr}}
+.p-partner__photo{
+  aspect-ratio:1;overflow:hidden;margin:0;
+  background:#1b1f19;border:1px solid rgba(182,169,124,.22)}
+.p-partner__photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){.p-partner__photo{max-width:15rem}}
 .p-build--wide .p-partner p{max-width:44rem}
 @media (max-width:900px){ .p-build__grid--3{grid-template-columns:repeat(2,1fr)} }
 @media (max-width:520px){ .p-build__grid--3{grid-template-columns:1fr} }
@@ -1489,79 +1540,101 @@ blockquote{
      to be complete on its own, so they are repeated here rather than left out.
      ======================================================================= -->
 <section class="p-sec p-sec--tight" aria-labelledby="gal-h">
-  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
+  <h2 class="p-eyebrow" id="gal-h">The Renderings</h2>
   <div class="p-lede">
     <!-- PROPERTY: remove this line once the house is photographed -->
     <p class="p-gal__note">Renderings &middot; Completing February 2027</p>
   </div>
 
   <div class="p-gal">
+    <div class="p-hl__row p-hl__row--tall" id="hl-great-room">
+      <figure class="p-hl__fig">
+        <a class="p-shot p-hl__lead" href="../../media/sh-liv-1.jpg"><img src="../../media/sh-liv-1.jpg" alt="Rendering: the great room, twenty-two feet to the white oak ceiling, with a fluted stone fireplace and floating shelves" loading="lazy" decoding="async"></a>
+      </figure>
+      <div>
+        <p class="p-hl__t">The great room</p>
+        <p class="p-hl__p">Twenty-two feet of ceiling, finished in white oak laid in a grid, and the room still reads as somewhere to sit down rather than somewhere to stand and look up. A fluted stone fireplace runs up the centre wall with floating shelves either side of it and a long raised hearth in the same stone. Steel framed glass takes both outside walls, so the light moves across the room all day, and the landing upstairs looks down into it from the corner.</p>
+      </div>
+    </div>
+    <div class="p-gal__head"><span>More of the great room</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
+      <a class="p-shot" href="../../media/sh-liv-2.jpg"><img src="../../media/sh-liv-2.jpg" alt="Rendering: the great room, open to the kitchen beyond" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+  <div class="p-gal">
+    <div class="p-hl__row p-hl__row--tall p-hl__row--flip" id="hl-kitchen">
+      <figure class="p-hl__fig">
+        <a class="p-shot p-hl__lead" href="../../media/sh-kit-1.jpg"><img src="../../media/sh-kit-1.jpg" alt="Rendering: the kitchen, with a marble island, brass fittings and the Wolf range under a stone hood" loading="lazy" decoding="async"></a>
+      </figure>
+      <div>
+        <p class="p-hl__t">Kitchen and pantry</p>
+        <p class="p-hl__p">One piece of marble for the island, with four seats along it, brass fittings and inset cabinetry painted the colour of the walls. The same stone goes up the wall behind the Wolf range and wraps the hood above it. Behind the kitchen there is a second one, with its own sink, wall ovens and a full run of cabinetry, so the island stays clear when the house is full.</p>
+      </div>
+    </div>
+    <div class="p-gal__head"><span>More of the kitchen</span><i></i></div>
+    <div class="p-gal__row p-gal__row--2 p-gal__row--tall">
+      <a class="p-shot" href="../../media/sh-kit-2.jpg"><img src="../../media/sh-kit-2.jpg" alt="Rendering: the island looking through to the great room" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-kit-3.jpg"><img src="../../media/sh-kit-3.jpg" alt="Rendering: four seats at the island, under the hood" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/sh-kit-4.jpg"><img src="../../media/sh-kit-4.jpg" alt="Rendering: the back kitchen, with wall ovens, a second sink and a run of cabinetry" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-kit-5.jpg"><img src="../../media/sh-kit-5.jpg" alt="Rendering: the pantry shelving wall" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+  <div class="p-gal">
+    <div class="p-hl__row p-hl__row--sq" id="hl-dining">
+      <figure class="p-hl__fig">
+        <a class="p-shot p-hl__lead" href="../../media/sh-din-1.jpg"><img src="../../media/sh-din-1.jpg" alt="Rendering: the dining room under a beamed white oak ceiling, open through to the kitchen" loading="lazy" decoding="async"></a>
+      </figure>
+      <div>
+        <p class="p-hl__t">Dining</p>
+        <p class="p-hl__p">A white oak ceiling beamed in a grid, light down one long wall, and a wide cased opening straight through to the kitchen on the other. Nothing shuts it off from the rest of the house, which is what keeps a formal dining room in use rather than in reserve.</p>
+      </div>
+    </div>
+    <div class="p-gal__head"><span>More of the dining room</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
+      <a class="p-shot" href="../../media/sh-din-2.jpg"><img src="../../media/sh-din-2.jpg" alt="Rendering: the dining room and its window wall" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+  <div class="p-gal">
+    <div class="p-hl__row p-hl__row--flip" id="hl-primary">
+      <figure class="p-hl__fig">
+        <a class="p-shot p-hl__lead" href="../../media/sh-pri-1.jpg"><img src="../../media/sh-pri-1.jpg" alt="Rendering: the primary bedroom on the main level, vaulted in plaster, with its own fireplace" loading="lazy" decoding="async"></a>
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary suite</p>
+        <p class="p-hl__p">On the main level, under a plaster ceiling that follows the roof the whole way up, with a plaster fireplace on the end wall and windows on two sides over the lawn. The bath has a double vanity, a glass shower and a freestanding tub under a window of its own. The closet is large enough for an island and keeps a stackable laundry inside it.</p>
+      </div>
+    </div>
+    <div class="p-gal__head"><span>More of the primary suite</span><i></i></div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/sh-pri-2.jpg"><img src="../../media/sh-pri-2.jpg" alt="Rendering: the primary bedroom and the sitting area at the window" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-pri-3.jpg"><img src="../../media/sh-pri-3.jpg" alt="Rendering: the primary bath, double vanity and glass shower" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/sh-pri-4.jpg"><img src="../../media/sh-pri-4.jpg" alt="Rendering: the freestanding tub under the window" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-pri-5.jpg"><img src="../../media/sh-pri-5.jpg" alt="Rendering: the primary closet and its island" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
+      <a class="p-shot" href="../../media/sh-pri-6.jpg"><img src="../../media/sh-pri-6.jpg" alt="Rendering: the closet&rsquo;s own stackable laundry" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+  <div class="p-gal">
     <div class="p-gal__head"><span>Exteriors</span><i></i></div>
     <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
-      <a class="p-shot" href="../../media/sh-rend-1.jpg"><img src="../../media/sh-rend-1.jpg" alt="The rear elevation, the pool and the spa" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-rend-1.jpg"><img src="../../media/sh-rend-1.jpg" alt="Rendering: the rear elevation, the pool and the spa" loading="lazy" decoding="async"></a>
     </div>
     <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
-      <a class="p-shot" href="../../media/sh-rend-2.jpg"><img src="../../media/sh-rend-2.jpg" alt="The house from the top of the drive" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-hero.jpg"><img src="../../media/sh-hero.jpg" alt="The front elevation from the lawn" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-rend-2.jpg"><img src="../../media/sh-rend-2.jpg" alt="Rendering: the house from the top of the drive" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-hero.jpg"><img src="../../media/sh-hero.jpg" alt="Rendering: the front elevation from the lawn" loading="lazy" decoding="async"></a>
     </div>
   </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Great Room</span><i></i></div>
-    <!-- A portrait beside a square. The square loses a little width, which is
-         cheaper than losing the ceiling these two rooms are sold on. -->
-    <div class="p-gal__row p-gal__row--2 p-gal__row--tall">
-      <a class="p-shot" href="../../media/sh-liv-1.jpg"><img src="../../media/sh-liv-1.jpg" alt="The great room fireplace, twenty-two feet to the ceiling" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-liv-2.jpg"><img src="../../media/sh-liv-2.jpg" alt="The great room, open to the kitchen beyond" loading="lazy" decoding="async"></a>
-    </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>Kitchen &amp; Pantry</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2 p-gal__row--tall">
-      <a class="p-shot" href="../../media/sh-kit-1.jpg"><img src="../../media/sh-kit-1.jpg" alt="The island and the Wolf range" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-kit-2.jpg"><img src="../../media/sh-kit-2.jpg" alt="The island looking through to the great room" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="p-gal__row p-gal__row--2">
-      <a class="p-shot" href="../../media/sh-kit-3.jpg"><img src="../../media/sh-kit-3.jpg" alt="Four seats at the island, under the hood" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-kit-4.jpg"><img src="../../media/sh-kit-4.jpg" alt="The back kitchen: wall ovens, a second sink and a run of cabinetry" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
-      <a class="p-shot" href="../../media/sh-kit-5.jpg"><img src="../../media/sh-kit-5.jpg" alt="The pantry shelving wall" loading="lazy" decoding="async"></a>
-    </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>Dining</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2 p-gal__row--sq">
-      <a class="p-shot" href="../../media/sh-din-1.jpg"><img src="../../media/sh-din-1.jpg" alt="The dining room, through to the kitchen" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-din-2.jpg"><img src="../../media/sh-din-2.jpg" alt="The dining room and its window wall" loading="lazy" decoding="async"></a>
-    </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Primary Suite</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2">
-      <a class="p-shot" href="../../media/sh-pri-1.jpg"><img src="../../media/sh-pri-1.jpg" alt="The primary bedroom, vaulted, with its own fireplace" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-pri-2.jpg"><img src="../../media/sh-pri-2.jpg" alt="The primary bedroom and the sitting area at the window" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="p-gal__row p-gal__row--2">
-      <a class="p-shot" href="../../media/sh-pri-3.jpg"><img src="../../media/sh-pri-3.jpg" alt="The primary bath: double vanity and glass shower" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-pri-4.jpg"><img src="../../media/sh-pri-4.jpg" alt="The freestanding tub under the window" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="p-gal__row p-gal__row--2 p-gal__row--sq">
-      <a class="p-shot" href="../../media/sh-pri-5.jpg"><img src="../../media/sh-pri-5.jpg" alt="The primary closet and its island" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-pri-6.jpg"><img src="../../media/sh-pri-6.jpg" alt="The closet&rsquo;s own stackable laundry" loading="lazy" decoding="async"></a>
-    </div>
-  </div>
-
   <div class="p-gal">
     <div class="p-gal__head"><span>Office, Gym &amp; Theater</span><i></i></div>
-    <!-- Three 4:3 frames at their own shape, three across. No crop at all. -->
     <div class="p-gal__row">
-      <a class="p-shot" href="../../media/sh-amn-1.jpg"><img src="../../media/sh-amn-1.jpg" alt="The office, panelled dark, with a fireplace" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-amn-2.jpg"><img src="../../media/sh-amn-2.jpg" alt="The gym" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/sh-amn-3.jpg"><img src="../../media/sh-amn-3.jpg" alt="The theater room and its bar" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-amn-1.jpg"><img src="../../media/sh-amn-1.jpg" alt="Rendering: the office, panelled dark, with a fireplace" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-amn-2.jpg"><img src="../../media/sh-amn-2.jpg" alt="Rendering: the gym" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/sh-amn-3.jpg"><img src="../../media/sh-amn-3.jpg" alt="Rendering: the theater room and its bar" loading="lazy" decoding="async"></a>
     </div>
   </div>
 
@@ -1580,6 +1653,11 @@ blockquote{
        builds, where, to what standard - would be better than a paragraph
        about its founder wearing the firm's name. -->
   <div class="p-build--solo p-build--wide">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
+      </div>
+    </div>
     <div class="p-partner">
       <p class="p-partner__role">Developer</p>
       <p class="p-partner__name">Shepherd Group Development</p>
