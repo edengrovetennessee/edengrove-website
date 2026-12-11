@@ -270,6 +270,12 @@
           "alt": "The primary bedroom at 1306 Clifton Ln, with windows on two sides",
           "text": "Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower."
         }
+      ],
+      "plan": [
+        {
+          "img": "cl1306-plan.jpg",
+          "alt": "1306 Clifton Lane, first and second floor plans"
+        }
       ]
     },
     {
@@ -360,7 +366,13 @@
         "c": ".40",
         "far": "40%",
         "end": "60%"
-      }
+      },
+      "plan": [
+        {
+          "img": "cl1308-plan.jpg",
+          "alt": "1308 Clifton Lane, first and second floor plans"
+        }
+      ]
     },
     {
       "slug": "706-davis",

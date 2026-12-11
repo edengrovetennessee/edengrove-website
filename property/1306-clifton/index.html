@@ -1531,6 +1531,16 @@ blockquote{
   max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
   display:grid;gap:clamp(2.8rem,6vh,4.6rem);
 }
+
+/* ---- one plan sheet rather than two ----
+   .p-plans is two across for 715 Davis, which has a first floor and a
+   basement on separate sheets. A drawing that carries both floors is one
+   sheet, and it sat in the left column with half the paper empty.
+
+   DOUBLED CLASS: the base is in the donor stylesheet above this, so source
+   order would carry a single class today and would stop carrying it the
+   day anything moves. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:54rem}
 .p-hl__row{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
@@ -1686,6 +1696,21 @@ blockquote{
         <p class="p-hl__p">Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ============================== FLOOR PLAN =============================
+     The site's own plan component, the one 715 Davis uses: the paper
+     ground, a grid of sheets, each a link to the full size drawing.
+     A plan is read by zooming into it. -->
+<section class="p-plan" aria-labelledby="plan-h">
+  <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>
+  <div class="p-plans p-plans--1">
+    <figure class="p-plan__sheet">
+      <a href="../../media/cl1306-plan.jpg">
+        <img src="../../media/cl1306-plan.jpg" alt="1306 Clifton Lane, first and second floor plans" loading="lazy" decoding="async">
+      </a>
+    </figure>
   </div>
 </section>
 

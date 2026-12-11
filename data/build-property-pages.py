@@ -349,6 +349,16 @@ VEIL_CSS = '''<style>
   max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
   display:grid;gap:clamp(2.8rem,6vh,4.6rem);
 }
+
+/* ---- one plan sheet rather than two ----
+   .p-plans is two across for 715 Davis, which has a first floor and a
+   basement on separate sheets. A drawing that carries both floors is one
+   sheet, and it sat in the left column with half the paper empty.
+
+   DOUBLED CLASS: the base is in the donor stylesheet above this, so source
+   order would carry a single class today and would stop carrying it the
+   day anything moves. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:54rem}
 .p-hl__row{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
@@ -569,6 +579,28 @@ def page(p, agents, head, bar, tail):
             '  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>\n'
             '  <div class="p-hl">\n'
             + _rows +
+            '\n  </div>\n</section>\n')
+    # --- the floor plan ---------------------------------------------------
+    # The same markup 715 Davis carries. The stylesheet for it is already
+    # in the donor head, so there is nothing to add here but the sheets.
+    plan = ""
+    if p.get("plan"):
+        _sheets = "\n".join(
+            '    <figure class="p-plan__sheet">\n'
+            f'      <a href="../../media/{q["img"]}">\n'
+            f'        <img src="../../media/{q["img"]}" alt="{esc(q.get("alt") or "Floor plan")}" '
+            'loading="lazy" decoding="async">\n'
+            '      </a>\n'
+            '    </figure>' for q in p["plan"])
+        plan = (
+            '\n<!-- ============================== FLOOR PLAN =============================\n'
+            '     The site\'s own plan component, the one 715 Davis uses: the paper\n'
+            '     ground, a grid of sheets, each a link to the full size drawing.\n'
+            '     A plan is read by zooming into it. -->\n'
+            '<section class="p-plan" aria-labelledby="plan-h">\n'
+            '  <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>\n'
+            f'  <div class="p-plans{" p-plans--1" if len(p["plan"]) == 1 else ""}">\n'
+            + _sheets +
             '\n  </div>\n</section>\n')
     # --- the gallery --------------------------------------------------------
     # Rooms, rows, frames, straight out of properties.json. The rows are what
@@ -880,7 +912,7 @@ def page(p, agents, head, bar, tail):
 {facts_block(p)}
   </dl>
 </section>
-{hl}{gal}{film}{builder}{loc}{follow}{presented}
+{hl}{plan}{gal}{film}{builder}{loc}{follow}{presented}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
