@@ -1382,6 +1382,30 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================== FILM ================================
+     Self hosted. The source is in media/ and the poster beside it; nothing
+     is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm" playsinline preload="none"
+             poster="../../media/jefferson-davis-framing-poster.jpg"
+             aria-label="Watch the Framing Film &mdash; 1211 Jefferson Davis Dr">
+        <source src="../../media/jefferson-davis-framing.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" id="pFilmPlay" type="button"
+              aria-label="Watch the Framing Film &mdash; 1211 Jefferson Davis Dr">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" id="pFilmCap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Framing Film
+    </button>
+  </div>
+</section>
+
 <!-- ============================ BEHIND THE BUILD =========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
@@ -1510,6 +1534,24 @@ blockquote{
   </form>
   <p class="p-note p-lede" id="enqNote" role="status"></p>
 </section>
+
+<script>
+/* The film. The frame holds a poster and a single mark until it is asked
+   for; the first press is what hands the browser its own controls and
+   starts the file downloading. Two ways in, the mark and the line of
+   words, because a bare circle is not a control to everybody.
+   ABOVE THE FOOTER ON PURPOSE: the generator copies this page from the
+   footer down, and a second copy of this in every generated page would
+   bind the same two buttons twice. */
+(() => {
+  const v = document.getElementById("pFilm");
+  if (!v) return;
+  const b = document.getElementById("pFilmPlay"), c = document.getElementById("pFilmCap");
+  const go = () => { b.hidden = true; v.controls = true; v.play(); };
+  b.addEventListener("click", go);
+  if (c) c.addEventListener("click", go);
+})();
+</script>
 
 <footer class="foot">
   <div class="foot__inner">
