@@ -337,6 +337,41 @@ VEIL_CSS = '''<style>
   max-width:52rem;margin:clamp(2rem,4vh,2.8rem) auto 0;padding:0;list-style:none;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
 }
+
+/* ---- the highlights ----
+   One rendering, one paragraph, side by side, alternating down the page.
+   The gallery below is the contact sheet; this is the three or four frames
+   worth stopping on, each with the sentence that says what is in it.
+
+   Wider than the text columns on purpose. A rendering at 52rem reads as an
+   illustration beside the prose; at 76 it reads as the room. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+/* The picture changes sides every other row. DOUBLED CLASS, and the phone
+   rule that cancels it is doubled too and sits directly below: a single
+   class here would be at the mercy of whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+.p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:460px){ .p-feat{grid-template-columns:1fr;max-width:26rem} }
 .p-feat li{
@@ -509,6 +544,32 @@ def page(p, agents, head, bar, tail):
         items = "\n".join(f"    <li>{esc(x)}</li>" for x in p["features"])
         feat = f'\n  <ul class="p-feat">\n{items}\n  </ul>\n'
 
+    # --- the highlights ---------------------------------------------------
+    # One rendering and its sentence, side by side. Nothing when the
+    # property has none, which is every page but this one today.
+    hl = ""
+    if p.get("highlights"):
+        _rows = "\n".join(
+            '    <div class="p-hl__row">\n'
+            '      <figure class="p-hl__fig">\n'
+            f'        <img src="../../media/{h["img"]}" '
+            f'alt="{esc(h.get("alt") or h["title"])}" loading="lazy" decoding="async">\n'
+            '      </figure>\n'
+            '      <div>\n'
+            f'        <p class="p-hl__t">{esc(h["title"])}</p>\n'
+            f'        <p class="p-hl__p">{esc(h["text"])}</p>\n'
+            '      </div>\n'
+            '    </div>' for h in p["highlights"])
+        hl = (
+            '\n<!-- ============================== HIGHLIGHTS ===========================\n'
+            '     One rendering, one paragraph, alternating sides. The gallery\n'
+            '     further down still carries all of them; these are the ones\n'
+            '     worth stopping on. -->\n'
+            '<section class="p-sec p-sec--tight" aria-labelledby="hl-h">\n'
+            '  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>\n'
+            '  <div class="p-hl">\n'
+            + _rows +
+            '\n  </div>\n</section>\n')
     # --- the gallery --------------------------------------------------------
     # Rooms, rows, frames, straight out of properties.json. The rows are what
     # the page is without JavaScript; gallery.js turns the same markup into a
@@ -819,7 +880,7 @@ def page(p, agents, head, bar, tail):
 {facts_block(p)}
   </dl>
 </section>
-{gal}{film}{builder}{loc}{follow}{presented}
+{hl}{gal}{film}{builder}{loc}{follow}{presented}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>

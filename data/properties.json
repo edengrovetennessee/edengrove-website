@@ -167,7 +167,11 @@
       "focus": "64% 50%",
       "film_note": null,
       "sqft_exact": null,
-      "story": null,
+      "story": [
+        "1306 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. 3,895 square feet over two floors: four bedrooms, four full baths, and a half bath on each level.",
+        "The main level is built around the kitchen and the living room. Marble runs the length of the island and up the wall behind the range, under a hood wrapped in the same stone, with cabinetry to the ceiling on both walls. The living room sits off it behind a linear fireplace, and the glass wall slides back to a screened porch that has a fireplace of its own, so the two rooms work as one when the weather allows.",
+        "There is a dedicated office on the main floor, which is the room a house this size usually leaves out. The primary has windows on two sides, plaster walls and white oak underfoot. A two car garage sits under the house, off the shared drive."
+      ],
       "film": null,
       "gallery": [
         {
@@ -244,7 +248,27 @@
         "c": ".40",
         "far": "40%",
         "end": "60%"
-      }
+      },
+      "highlights": [
+        {
+          "img": "cl1306-kit.jpg",
+          "title": "The kitchen",
+          "alt": "The kitchen at 1306 Clifton Ln, with a marble island and slab backsplash",
+          "text": "Marble runs the length of the island and up the wall behind the range, and the hood is wrapped in the same stone. Flat panel cabinetry to the ceiling on both walls, brass fittings, a pot filler over the range, and seating for four along the island."
+        },
+        {
+          "img": "cl1306-liv.jpg",
+          "title": "The living room",
+          "alt": "The living room at 1306 Clifton Ln, open to a screened porch",
+          "text": "A linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has a fireplace of its own, so the room runs straight out into it."
+        },
+        {
+          "img": "cl1306-pri.jpg",
+          "title": "The primary bedroom",
+          "alt": "The primary bedroom at 1306 Clifton Ln, with windows on two sides",
+          "text": "Windows on two sides and plaster walls, with the bed on the one solid wall. White oak underfoot, curtains to the floor, and a chair in the corner where the two window walls meet."
+        }
+      ]
     },
     {
       "slug": "1308-clifton",

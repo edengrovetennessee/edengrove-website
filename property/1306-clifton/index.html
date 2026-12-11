@@ -1519,6 +1519,41 @@ blockquote{
   max-width:52rem;margin:clamp(2rem,4vh,2.8rem) auto 0;padding:0;list-style:none;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
 }
+
+/* ---- the highlights ----
+   One rendering, one paragraph, side by side, alternating down the page.
+   The gallery below is the contact sheet; this is the three or four frames
+   worth stopping on, each with the sentence that says what is in it.
+
+   Wider than the text columns on purpose. A rendering at 52rem reads as an
+   illustration beside the prose; at 76 it reads as the room. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+/* The picture changes sides every other row. DOUBLED CLASS, and the phone
+   rule that cancels it is doubled too and sits directly below: a single
+   class here would be at the mercy of whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+.p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:460px){ .p-feat{grid-template-columns:1fr;max-width:26rem} }
 .p-feat li{
@@ -1597,8 +1632,9 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>It is early here. What is settled is on this page; what is not is shown
-       as a blank rather than guessed at, and fills in as the house does.</p>
+    <p>1306 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. 3,895 square feet over two floors: four bedrooms, four full baths, and a half bath on each level.</p>
+    <p>The main level is built around the kitchen and the living room. Marble runs the length of the island and up the wall behind the range, under a hood wrapped in the same stone, with cabinetry to the ceiling on both walls. The living room sits off it behind a linear fireplace, and the glass wall slides back to a screened porch that has a fireplace of its own, so the two rooms work as one when the weather allows.</p>
+    <p>There is a dedicated office on the main floor, which is the room a house this size usually leaves out. The primary has windows on two sides, plaster walls and white oak underfoot. A two car garage sits under the house, off the shared drive.</p>
   </div>
 
   <dl class="p-facts">
@@ -1612,6 +1648,43 @@ blockquote{
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
   </dl>
+</section>
+
+<!-- ============================== HIGHLIGHTS ===========================
+     One rendering, one paragraph, alternating sides. The gallery
+     further down still carries all of them; these are the ones
+     worth stopping on. -->
+<section class="p-sec p-sec--tight" aria-labelledby="hl-h">
+  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>
+  <div class="p-hl">
+    <div class="p-hl__row">
+      <figure class="p-hl__fig">
+        <img src="../../media/cl1306-kit.jpg" alt="The kitchen at 1306 Clifton Ln, with a marble island and slab backsplash" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The kitchen</p>
+        <p class="p-hl__p">Marble runs the length of the island and up the wall behind the range, and the hood is wrapped in the same stone. Flat panel cabinetry to the ceiling on both walls, brass fittings, a pot filler over the range, and seating for four along the island.</p>
+      </div>
+    </div>
+    <div class="p-hl__row">
+      <figure class="p-hl__fig">
+        <img src="../../media/cl1306-liv.jpg" alt="The living room at 1306 Clifton Ln, open to a screened porch" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The living room</p>
+        <p class="p-hl__p">A linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has a fireplace of its own, so the room runs straight out into it.</p>
+      </div>
+    </div>
+    <div class="p-hl__row">
+      <figure class="p-hl__fig">
+        <img src="../../media/cl1306-pri.jpg" alt="The primary bedroom at 1306 Clifton Ln, with windows on two sides" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary bedroom</p>
+        <p class="p-hl__p">Windows on two sides and plaster walls, with the bed on the one solid wall. White oak underfoot, curtains to the floor, and a chair in the corner where the two window walls meet.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ================================ GALLERY ===============================
