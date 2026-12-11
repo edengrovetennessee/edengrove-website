@@ -152,22 +152,99 @@
       "acres": null,
       "mls": null,
       "builder": null,
-      "agent": null,
-      "hero": null,
-      "veil": true,
+      "agent": [
+        "blake",
+        "ryan"
+      ],
+      "hero": "cl1306-hero.jpg",
+      "veil": false,
       "follow": true,
       "kind": "new",
       "film_cap": null,
       "garage": "2 Car",
       "completion": null,
       "gallery_note": null,
-      "focus": null,
+      "focus": "64% 50%",
       "film_note": null,
       "sqft_exact": null,
       "story": null,
       "film": null,
-      "gallery": null,
-      "features": null
+      "gallery": [
+        {
+          "room": "Exteriors",
+          "rows": [
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "cl1306-hero.jpg",
+                  "1306 and 1308 Clifton Ln from the street, 1306 on the right"
+                ]
+              ]
+            },
+            {
+              "shots": [
+                [
+                  "cl1306-ext-1.jpg",
+                  "The front elevation"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "Interiors",
+          "rows": [
+            {
+              "shots": [
+                [
+                  "cl1306-kit.jpg",
+                  "The kitchen, built around a marble island"
+                ],
+                [
+                  "cl1306-liv.jpg",
+                  "The living room, open to the screened porch"
+                ]
+              ]
+            },
+            {
+              "shots": [
+                [
+                  "cl1306-pri.jpg",
+                  "The primary bedroom"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "features": null,
+      "team": [
+        [
+          "Developer",
+          "Shepherd Group Development"
+        ],
+        [
+          "Builder",
+          "PW Estates"
+        ],
+        [
+          "Architect",
+          "Tarl LaRocco"
+        ],
+        [
+          "Interior Design",
+          "Amber Pyles and Anne Barker"
+        ]
+      ],
+      "scrim": {
+        "a": ".88",
+        "b": ".72",
+        "mid": "20%",
+        "c": ".40",
+        "far": "40%",
+        "end": "60%"
+      }
     },
     {
       "slug": "1308-clifton",

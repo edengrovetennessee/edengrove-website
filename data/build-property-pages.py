@@ -148,12 +148,22 @@ VEIL_CSS = '''<style>
 
    Only unveiled heroes need any of this, and only these generated pages
    have it. */
+/* THE FOOT IS A KNOB, the band across the nav is not. The band solves a
+   problem that lives in the top 160 pixels and every hero has the same
+   nav; the foot has to carry type over whatever that page's photograph
+   puts under it, and that varies. The defaults below are the numbers this
+   rule has always had, so a page that sets nothing renders exactly as it
+   did. A page whose picture is brighter sets "scrim" in properties.json.
+   Opt in, not a new default: Ryan has said twice that a heavier wash costs
+   the picture, and three of the four heroes do not need one. */
 .p-hero:not(.p-hero--veil) .hero__scrim{
   background:
     linear-gradient(180deg, rgba(8,10,7,.92) 0px, rgba(8,10,7,.64) 85px,
                     rgba(8,10,7,0) 160px),
-    linear-gradient(to top, rgba(8,10,7,.84) 0%, rgba(8,10,7,.52) 18%,
-                    rgba(8,10,7,0) 42%);
+    linear-gradient(to top, rgba(8,10,7,var(--foot-a,.84)) 0%,
+                    rgba(8,10,7,var(--foot-b,.52)) var(--foot-mid,18%),
+                    rgba(8,10,7,var(--foot-c,0)) var(--foot-far,42%),
+                    rgba(8,10,7,0) var(--foot-end,42%));
 }
 /* WHOSE CROP IS THIS? The donor page these pages borrow their chrome from
    carries a phone rule tuned to its own hero: object-position 34%, chosen
@@ -357,7 +367,12 @@ def facts_block(p):
     return "\n".join(rows)
 
 def page(p, agents, head, bar, tail):
-    A = agents.get(p["agent"]) if p["agent"] else None
+    # A key or a list of them. One name has to render exactly as it did,
+    # so A stays the single agent and only a list takes the other path.
+    _agent_keys = (p["agent"] if isinstance(p["agent"], list)
+                   else [p["agent"]]) if p["agent"] else []
+    _AGS = [agents[k] for k in _agent_keys if k in agents]
+    A = _AGS[0] if len(_AGS) == 1 else None
     full = p["address"] + (f', {p["town"]}, {p["state"]} {p["zip"]}' if p["town"] else "")
     h1 = (f'{esc(p["address"])}<br>{esc(p["town"])}, {p["state"]} {p["zip"]}'
           if p["town"] else esc(p["address"]))
@@ -370,6 +385,11 @@ def page(p, agents, head, bar, tail):
     else:
         hero_cls = "p-hero p-hero--veil p-hero--noimg"
     focus = f' style="--hero-focus:{p["focus"]}"' if p.get("focus") else ""
+    # The scrim's variables go on the section, not the image: the scrim is
+    # the image's sibling, and a custom property set on the image would
+    # never reach it.
+    _sc = p.get("scrim") or {}
+    hero_style = (" style=\"" + ";".join(f"--foot-{k}:{v}" for k, v in _sc.items()) + "\"") if _sc else ""
     hero_img = (f'\n  <img class="hero__media"{focus} src="../../media/{p["hero"]}" alt="" aria-hidden="true">'
                 if p["hero"] else "")
 
@@ -401,7 +421,31 @@ def page(p, agents, head, bar, tail):
 '''
 
     builder = ""
-    if p["builder"] == "liebo":
+    if p.get("team"):
+        # Role on the left, name on the right, in the dl the facts table
+        # already uses. Four names across four roles do not fit the prose
+        # shape the Liebo block has, and a page with no photographs of its
+        # team should not be inventing frames to leave empty.
+        _rows = "\n".join(
+            f'    <div><dt>{esc(r)}</dt><dd>{esc(n)}</dd></div>' for r, n in p["team"])
+        _link = ""
+        if any(n == "Shepherd Group Development" for _, n in p["team"]):
+            _link = ('\n  <div class="p-lede">\n'
+                     '    <p><a class="prop__cta" href="../../developer/shepherd-group/">'
+                     'Shepherd Group Projects\n'
+                     '      <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" '
+                     'stroke-width="1.4" aria-hidden="true">\n'
+                     '        <path d="M2 1l3 3-3 3"/></svg></a></p>\n  </div>')
+        builder = f'''
+<!-- ============================ BEHIND THE BUILD ========================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+  <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
+  <dl class="p-facts">
+{_rows}
+  </dl>{_link}
+</section>
+'''
+    elif p["builder"] == "liebo":
         builder = '''
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
@@ -619,25 +663,32 @@ def page(p, agents, head, bar, tail):
         follow_js = ""
 
     # --- presented by -------------------------------------------------------
-    if A:
-        tel = f'({A["tel"][:3]}) {A["tel"][3:6]}-{A["tel"][6:]}'
+    if _AGS:
+        def _card(a):
+            _t = (f'({a["tel"][:3]})&nbsp;{a["tel"][3:6]}-{a["tel"][6:]}'
+                  if len(a["tel"]) == 10 and a["tel"].isdigit() else a["tel"])
+            return (f'    <div class="p-agent">\n'
+                    f'      <div class="p-agent__photo">\n'
+                    f'        <img src="../../media/{a["photo"]}" alt="{esc(a["name"])}" '
+                    f'loading="lazy" decoding="async">\n'
+                    f'      </div>\n'
+                    f'      <p class="p-agent__name">{esc(a["name"])}</p>\n'
+                    f'      <ul>\n'
+                    f'        <li>Eden Grove at Compass</li>\n'
+                    f'        <li><a href="tel:+1{a["tel"]}">{_t}</a></li>\n'
+                    f'        <li><a href="mailto:{a["email"]}">{a["email"]}</a></li>\n'
+                    f'        <li><a href="../../team.html">edengrovetennessee.com</a></li>\n'
+                    f'      </ul>\n'
+                    f'    </div>')
+        agent_cards = "\n".join(_card(a) for a in _AGS)
+        agents_mod = " p-agents--1" if len(_AGS) == 1 else ""
+        # tel is gone from here: each card formats its own number in _card.
         presented = f'''
 <!-- =============================== PRESENTED ============================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="agents-h">
   <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-  <div class="p-agents p-agents--1">
-    <div class="p-agent">
-      <div class="p-agent__photo">
-        <img src="../../media/{A["photo"]}" alt="{esc(A["name"])}" loading="lazy" decoding="async">
-      </div>
-      <p class="p-agent__name">{esc(A["name"])}</p>
-      <ul>
-        <li>Eden Grove at Compass</li>
-        <li><a href="tel:+1{A["tel"]}">{tel}</a></li>
-        <li><a href="mailto:{A["email"]}">{A["email"]}</a></li>
-        <li><a href="../../team.html">edengrovetennessee.com</a></li>
-      </ul>
-    </div>
+  <div class="p-agents{agents_mod}">
+{agent_cards}
   </div>
 </section>
 '''
@@ -667,7 +718,10 @@ def page(p, agents, head, bar, tail):
     }
     inquire_lead = LEAD.get((p.get("status") or "").strip(),
                             "This is a Private Exclusive and is not on the open market.")
-    _ag = (agents or {}).get(p.get("agent") or "", {})
+    # One agent lends the line their number; two or more leave it on the
+    # house, because choosing one of two listing agents in the sentence
+    # that asks for the call is choosing a favourite.
+    _ag = _AGS[0] if len(_AGS) == 1 else {}
     inquire_tel  = _ag.get("tel") or "6158120066"
     inquire_mail = _ag.get("email") or "connect@edengrovetennessee.com"
     inquire_tel_pretty = (f"({inquire_tel[:3]})&nbsp;{inquire_tel[3:6]}-{inquire_tel[6:]}"
@@ -678,7 +732,12 @@ def page(p, agents, head, bar, tail):
     # kicker is dropped on anything already on the market. Everything else
     # keeps the kicker, and with it the brass rule that hangs off it.
     _st = (p.get("status") or "").strip()
-    hero_soon = "" if _st == "Active" else '<span class="p-hero__soon">Coming Soon</span>\n      '
+    # Not above Active, and not above Private Exclusive either. Both of
+    # those are statuses in their own right, and a hero that prints two of
+    # the site's four status words on one house contradicts itself. The
+    # plate underneath already says which one it is.
+    hero_soon = ("" if _st in ("Active", "Private Exclusive")
+                 else '<span class="p-hero__soon">Coming Soon</span>\n      ')
     hero_cta  = "Request Information" if _st == "Active" else "Register Interest"
 
     # The figures under the address, in the order the hand-built pages use
@@ -711,7 +770,7 @@ def page(p, agents, head, bar, tail):
      out, so the gap is visible and someone can fill it.
      ========================================================================== -->
 
-<section class="{hero_cls}" id="top">{hero_img}
+<section class="{hero_cls}"{hero_style} id="top">{hero_img}
   <div class="hero__scrim"></div>
 {bar}
 
