@@ -837,6 +837,32 @@ blockquote{
 }
 .p-story p:last-child{margin-bottom:0}
 
+/* ---- the facts, blanks included ----
+   Lifted from the generated property pages so this hand-built one matches
+   them rather than inventing a table of its own. A dash is not decoration.
+   It is the page saying this is a real question with no answer yet, which
+   is different from the page forgetting. */
+.p-facts{
+  max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+.p-facts > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);padding:.95rem 0;
+}
+.p-facts dt{
+  font-family:var(--ui);font-weight:400;
+  font-size:clamp(.58rem,.55rem + .14vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--warm);
+}
+.p-facts dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.86rem,.82rem + .2vw,.98rem);letter-spacing:.08em;
+}
+.p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
+@media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
+
+
 
 /* The specification, set as the email sets it: one line, middot separated,
    with the registry detail demoted to a second, quieter line beneath. Nine
@@ -1304,12 +1330,22 @@ blockquote{
 
    Only unveiled heroes need any of this, and only these generated pages
    have it. */
+/* THE FOOT IS A KNOB, the band across the nav is not. The band solves a
+   problem that lives in the top 160 pixels and every hero has the same
+   nav; the foot has to carry type over whatever that page's photograph
+   puts under it, and that varies. The defaults below are the numbers this
+   rule has always had, so a page that sets nothing renders exactly as it
+   did. A page whose picture is brighter sets "scrim" in properties.json.
+   Opt in, not a new default: Ryan has said twice that a heavier wash costs
+   the picture, and three of the four heroes do not need one. */
 .p-hero:not(.p-hero--veil) .hero__scrim{
   background:
     linear-gradient(180deg, rgba(8,10,7,.92) 0px, rgba(8,10,7,.64) 85px,
                     rgba(8,10,7,0) 160px),
-    linear-gradient(to top, rgba(8,10,7,.84) 0%, rgba(8,10,7,.52) 18%,
-                    rgba(8,10,7,0) 42%);
+    linear-gradient(to top, rgba(8,10,7,var(--foot-a,.84)) 0%,
+                    rgba(8,10,7,var(--foot-b,.52)) var(--foot-mid,18%),
+                    rgba(8,10,7,var(--foot-c,0)) var(--foot-far,42%),
+                    rgba(8,10,7,0) var(--foot-end,42%));
 }
 /* WHOSE CROP IS THIS? The donor page these pages borrow their chrome from
    carries a phone rule tuned to its own hero: object-position 34%, chosen
@@ -1483,6 +1519,41 @@ blockquote{
   max-width:52rem;margin:clamp(2rem,4vh,2.8rem) auto 0;padding:0;list-style:none;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
 }
+
+/* ---- the highlights ----
+   One rendering, one paragraph, side by side, alternating down the page.
+   The gallery below is the contact sheet; this is the three or four frames
+   worth stopping on, each with the sentence that says what is in it.
+
+   Wider than the text columns on purpose. A rendering at 52rem reads as an
+   illustration beside the prose; at 76 it reads as the room. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+/* The picture changes sides every other row. DOUBLED CLASS, and the phone
+   rule that cancels it is doubled too and sits directly below: a single
+   class here would be at the mercy of whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+.p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:460px){ .p-feat{grid-template-columns:1fr;max-width:26rem} }
 .p-feat li{
@@ -1509,7 +1580,8 @@ blockquote{
      out, so the gap is visible and someone can fill it.
      ========================================================================== -->
 
-<section class="p-hero p-hero--veil p-hero--noimg" id="top">
+<section class="p-hero" style="--foot-a:.88;--foot-b:.72;--foot-mid:20%;--foot-c:.40;--foot-far:40%;--foot-end:60%" id="top">
+  <img class="hero__media" style="--hero-focus:38% 50%" src="../../media/cl1308-hero.jpg" alt="" aria-hidden="true">
   <div class="hero__scrim"></div>
 <header class="bar">
     <div class="bar__lock">
@@ -1548,10 +1620,9 @@ blockquote{
 
   <div class="p-hero__body">
     <div class="reveal" style="animation-delay:.5s">
-      <span class="p-hero__soon">Coming Soon</span>
       <span class="p-hero__status">Private Exclusive</span>
       <h1>1308 Clifton Ln<br>Nashville, TN 37215</h1>
-      <p class="p-hero__price">$2,250,000<i>&middot;</i>3,920 Sq Ft</p>
+      <p class="p-hero__price">$2,250,000<i>&middot;</i>3,923 Sq Ft<i>&middot;</i>4 Bed<i>&middot;</i>4.2 Bath</p>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>
     </div>
   </div>
@@ -1561,20 +1632,77 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>It is early here. What is settled is on this page; what is not is shown
-       as a blank rather than guessed at, and fills in as the house does.</p>
+    <p>1308 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half bath on each level.</p>
+    <p>The entrance runs twenty six and a half feet of glass, the full height of the foyer. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. A wine room sits off the drop zone. The living room is beyond, under an oversized fireplace.</p>
+    <p>The glass wall slides back to a screened porch with an outdoor fireplace, and the yard beyond holds a full size gunite pool.</p>
+    <p>A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.</p>
+    <p>Two car garage.</p>
   </div>
 
   <dl class="p-facts">
     <div><dt>Status</dt><dd>Private Exclusive</dd></div>
     <div><dt>Price</dt><dd>$2,250,000</dd></div>
-    <div><dt>Square Feet</dt><dd>3,920</dd></div>
-    <div><dt>Bedrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Bathrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Square Feet</dt><dd>3,923</dd></div>
+    <div><dt>Bedrooms</dt><dd>4</dd></div>
+    <div><dt>Bathrooms</dt><dd>4 Full, 2 Half</dd></div>
+    <div><dt>Garage</dt><dd>2 Car</dd></div>
     <div><dt>Acreage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
+  </dl>
+</section>
+
+<!-- ================================ GALLERY ===============================
+     Rooms and rows from data/properties.json. gallery.js rebuilds this into
+     a contact sheet with a viewer; with that file missing it stays rooms,
+     frames, and a click that opens the picture. -->
+<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
+  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
+  <div class="p-lede">
+    <p class="p-gal__note">Renderings</p>
+  </div>
+
+  <div class="p-gal">
+    <div class="p-gal__head"><span>Exteriors</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--pano">
+      <a class="p-shot" href="../../media/cl1308-hero.jpg"><img src="../../media/cl1308-hero.jpg" alt="1308 and 1306 Clifton Ln from the street, 1308 nearest" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--1">
+      <a class="p-shot" href="../../media/cl1308-ext-1.jpg"><img src="../../media/cl1308-ext-1.jpg" alt="The front elevation" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ BEHIND THE BUILD ========================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+  <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
+  <div class="p-build--solo">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="p-partner">
+      <p class="p-partner__role">Developer</p>
+      <p class="p-partner__name">Shepherd Group Development</p>
+      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
+         build a fully integrated real estate business rooted in purpose
+         &mdash; one that serves people, fosters community, and creates lasting
+         value through thoughtful development and service.</p>
+      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
+         Estate Development from Auburn University. Shepherd Group develops
+         across Greater Nashville and South Central Kentucky.</p>
+      <a class="p-build__link" href="../../developer/shepherd-group/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Shepherd Group Projects
+      </a>
+    </div>
+  </div>
+
+  <dl class="p-facts">
+    <div><dt>Builder</dt><dd>PW Estates</dd></div>
+    <div><dt>Architect</dt><dd>Tarl LaRocco</dd></div>
+    <div><dt>Interior Design</dt><dd>Amber Pyles and Anne Barker</dd></div>
   </dl>
 </section>
 
@@ -1610,14 +1738,34 @@ blockquote{
   </div>
 </section>
 
-<!-- =============================== PRESENTED ==============================
-     PENDING: no listing agent set for this property. -->
+<!-- =============================== PRESENTED ============================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="agents-h">
   <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-  <div class="p-lede">
-    <p>Eden Grove at Compass &mdash;
-       <a href="tel:+16158120066">(615)&nbsp;812-0066</a>,
-       <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+  <div class="p-agents">
+    <div class="p-agent">
+      <div class="p-agent__photo">
+        <img src="../../media/agent-blake.jpg" alt="Blake Barker" loading="lazy" decoding="async">
+      </div>
+      <p class="p-agent__name">Blake Barker</p>
+      <ul>
+        <li>Eden Grove at Compass</li>
+        <li><a href="tel:+16157234844">(615)&nbsp;723-4844</a></li>
+        <li><a href="mailto:blake@edengrovetennessee.com">blake@edengrovetennessee.com</a></li>
+        <li><a href="../../team.html">edengrovetennessee.com</a></li>
+      </ul>
+    </div>
+    <div class="p-agent">
+      <div class="p-agent__photo">
+        <img src="../../media/agent-ryan.jpg" alt="Ryan Stonehouse" loading="lazy" decoding="async">
+      </div>
+      <p class="p-agent__name">Ryan Stonehouse</p>
+      <ul>
+        <li>Eden Grove at Compass</li>
+        <li><a href="tel:+16158120066">(615)&nbsp;812-0066</a></li>
+        <li><a href="mailto:ryan@edengrovetennessee.com">ryan@edengrovetennessee.com</a></li>
+        <li><a href="../../team.html">edengrovetennessee.com</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1868,5 +2016,7 @@ addEventListener("keydown", e => {
 
 
 </script>
+
+<script defer src="../../gallery.js"></script>
 </body>
 </html>

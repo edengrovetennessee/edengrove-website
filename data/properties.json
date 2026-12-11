@@ -168,9 +168,11 @@
       "film_note": null,
       "sqft_exact": null,
       "story": [
-        "1306 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. 3,895 square feet over two floors: four bedrooms, four full baths, and a half bath on each level.",
-        "The main level is built around the kitchen and the living room. Marble runs the length of the island and up the wall behind the range, under a hood wrapped in the same stone, with cabinetry to the ceiling on both walls. The living room sits off it behind a linear fireplace, and the glass wall slides back to a screened porch that has a fireplace of its own, so the two rooms work as one when the weather allows.",
-        "There is a dedicated office on the main floor, which is the room a house this size usually leaves out. The primary has windows on two sides, plaster walls and white oak underfoot. A two car garage sits under the house, off the shared drive."
+        "1306 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,895 square feet, four bedrooms, four full baths and a half bath on each level.",
+        "A large pivot door opens the front of the house. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. The living room sits off it under an oversized fireplace.",
+        "The glass wall slides back to a screened porch with an outdoor fireplace. Beyond it the yard holds an eight by eight in ground gunite spa.",
+        "A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.",
+        "Two car garage, and the shaft for a future elevator, stacked on both floors."
       ],
       "film": null,
       "gallery": [
@@ -254,19 +256,19 @@
           "img": "cl1306-kit.jpg",
           "title": "The kitchen",
           "alt": "The kitchen at 1306 Clifton Ln, with a marble island and slab backsplash",
-          "text": "Marble runs the length of the island and up the wall behind the range, and the hood is wrapped in the same stone. Flat panel cabinetry to the ceiling on both walls, brass fittings, a pot filler over the range, and seating for four along the island."
+          "text": "A ten foot island under two pendants, with a 48 inch range against a marble slab and the hood wrapped in the same stone. Cabinetry runs to the ceiling on both walls, and the pantry behind carries its own refrigerator, freezer and storage."
         },
         {
           "img": "cl1306-liv.jpg",
           "title": "The living room",
           "alt": "The living room at 1306 Clifton Ln, open to a screened porch",
-          "text": "A linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has a fireplace of its own, so the room runs straight out into it."
+          "text": "An oversized linear fireplace set into a full height tile chimney, with lit shelving either side of it. The glass wall slides back to a screened porch that has an outdoor fireplace of its own."
         },
         {
           "img": "cl1306-pri.jpg",
           "title": "The primary bedroom",
           "alt": "The primary bedroom at 1306 Clifton Ln, with windows on two sides",
-          "text": "Windows on two sides and plaster walls, with the bed on the one solid wall. White oak underfoot, curtains to the floor, and a chair in the corner where the two window walls meet."
+          "text": "Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower."
         }
       ]
     },
@@ -279,28 +281,86 @@
       "hood": "Green Hills",
       "status": "Private Exclusive",
       "price": "$2,250,000",
-      "sqft": "3,920",
-      "beds": null,
-      "baths": null,
+      "sqft": "3,923",
+      "beds": 4,
+      "baths": "4 Full, 2 Half",
       "acres": null,
       "mls": null,
       "builder": null,
-      "agent": null,
-      "hero": null,
-      "veil": true,
+      "agent": [
+        "blake",
+        "ryan"
+      ],
+      "hero": "cl1308-hero.jpg",
+      "veil": false,
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
+      "garage": "2 Car",
       "completion": null,
       "gallery_note": null,
-      "focus": null,
+      "focus": "38% 50%",
       "film_note": null,
       "sqft_exact": null,
-      "story": null,
+      "story": [
+        "1308 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half bath on each level.",
+        "The entrance runs twenty six and a half feet of glass, the full height of the foyer. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. A wine room sits off the drop zone. The living room is beyond, under an oversized fireplace.",
+        "The glass wall slides back to a screened porch with an outdoor fireplace, and the yard beyond holds a full size gunite pool.",
+        "A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.",
+        "Two car garage."
+      ],
       "film": null,
-      "gallery": null,
-      "features": null
+      "gallery": [
+        {
+          "room": "Exteriors",
+          "rows": [
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "cl1308-hero.jpg",
+                  "1308 and 1306 Clifton Ln from the street, 1308 nearest"
+                ]
+              ]
+            },
+            {
+              "shots": [
+                [
+                  "cl1308-ext-1.jpg",
+                  "The front elevation"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "features": null,
+      "team": [
+        [
+          "Developer",
+          "Shepherd Group Development"
+        ],
+        [
+          "Builder",
+          "PW Estates"
+        ],
+        [
+          "Architect",
+          "Tarl LaRocco"
+        ],
+        [
+          "Interior Design",
+          "Amber Pyles and Anne Barker"
+        ]
+      ],
+      "scrim": {
+        "a": ".88",
+        "b": ".72",
+        "mid": "20%",
+        "c": ".40",
+        "far": "40%",
+        "end": "60%"
+      }
     },
     {
       "slug": "706-davis",
