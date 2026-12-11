@@ -274,7 +274,7 @@
       "plan": {
         "unit": "Right Unit",
         "full": "cl1306-plan.jpg",
-        "note": "Per the construction set, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
+        "note": "Drawn on our own ground from the construction set as issued, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
         "figures": [
           [
             "Heated",
@@ -304,7 +304,8 @@
             "name": "Second Floor",
             "sf": "2,331 SF heated"
           }
-        ]
+        ],
+        "dark": true
       }
     },
     {
@@ -399,7 +400,7 @@
       "plan": {
         "unit": "Left Unit",
         "full": "cl1308-plan.jpg",
-        "note": "Per the construction set, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
+        "note": "Drawn on our own ground from the construction set as issued, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
         "figures": [
           [
             "Heated",
@@ -429,7 +430,8 @@
             "name": "Second Floor",
             "sf": "2,118 SF heated"
           }
-        ]
+        ],
+        "dark": true
       }
     },
     {

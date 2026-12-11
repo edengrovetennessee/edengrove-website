@@ -411,6 +411,33 @@ VEIL_CSS = '''<style>
 }
 .p-plan__foot a{color:#8a7f57;text-decoration:none;border-bottom:1px solid currentColor}
 .p-plan__foot a:hover,.p-plan__foot a:focus-visible{color:var(--ink);outline:none}
+
+/* ---- the plan on the page's own ground ----
+   The donor's .p-plan is the one light panel on a property page, built
+   for a drawing that is black on white. These drawings are gradient mapped
+   the other way, paper to --ink and ink to just under Bone, so the panel
+   has to go with them: a white card under a dark drawing is the two-tone
+   again, the other way round.
+
+   DOUBLED CLASS throughout. Every one of these overrides a .p-plan rule in
+   the donor stylesheet at the same specificity, and today they win on
+   source order alone because this block is appended below it. 0,3,0 wins
+   wherever it sits. */
+.p-plan.p-plan--dark{background:transparent}
+.p-plan--dark.p-plan--dark .p-eyebrow{color:var(--brass)}
+.p-plan--dark.p-plan--dark h2{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__addr{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__figs dt{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__figs dd{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__floor{color:var(--t2)}
+.p-plan--dark.p-plan--dark .p-plan__floor::after{background:var(--line)}
+.p-plan--dark.p-plan--dark .p-plan__floor i{color:var(--t3)}
+/* No card: the drawing is the sheet now. */
+.p-plan--dark.p-plan--dark .p-plan__sheet{background:transparent;padding:0}
+.p-plan--dark.p-plan--dark .p-plan__foot{color:var(--t3)}
+.p-plan--dark.p-plan--dark .p-plan__foot a{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__foot a:hover,
+.p-plan--dark.p-plan--dark .p-plan__foot a:focus-visible{color:var(--t1)}
 .p-hl__row{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
@@ -662,7 +689,7 @@ def page(p, agents, head, bar, tail):
             '     The drawings are cut out of the construction sheet; the address,\n'
             '     the areas and the floor names are rebuilt here in our own type on\n'
             '     our own paper. The link opens the architect\'s whole sheet. -->\n'
-            '<section class="p-plan" aria-labelledby="plan-h">\n'
+            f'<section class="p-plan{" p-plan--dark" if _pl.get("dark") else ""}" aria-labelledby="plan-h">\n'
             '  <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>\n'
             f'  <p class="p-plan__addr">{esc(p["address"])}{_unit}</p>\n'
             '  <dl class="p-plan__figs">\n'
@@ -672,7 +699,7 @@ def page(p, agents, head, bar, tail):
             + _sheets +
             '\n  </div>\n'
             f'  <p class="p-plan__foot">{esc(_pl["note"])} '
-            f'<a href="{_full}">Open the full drawing</a></p>\n'
+            f'<a href="{_full}">Open the sheet as issued</a></p>\n'
             '</section>\n')
     # --- the gallery --------------------------------------------------------
     # Rooms, rows, frames, straight out of properties.json. The rows are what
