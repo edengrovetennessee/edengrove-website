@@ -837,6 +837,32 @@ blockquote{
 }
 .p-story p:last-child{margin-bottom:0}
 
+/* ---- the facts, blanks included ----
+   Lifted from the generated property pages so this hand-built one matches
+   them rather than inventing a table of its own. A dash is not decoration.
+   It is the page saying this is a real question with no answer yet, which
+   is different from the page forgetting. */
+.p-facts{
+  max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+.p-facts > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);padding:.95rem 0;
+}
+.p-facts dt{
+  font-family:var(--ui);font-weight:400;
+  font-size:clamp(.58rem,.55rem + .14vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--warm);
+}
+.p-facts dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.86rem,.82rem + .2vw,.98rem);letter-spacing:.08em;
+}
+.p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
+@media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
+
+
 
 /* The specification, set as the email sets it: one line, middot separated,
    with the registry detail demoted to a second, quieter line beneath. Nine
@@ -1551,7 +1577,7 @@ blockquote{
       <span class="p-hero__soon">Coming Soon</span>
       <span class="p-hero__status">Private Exclusive</span>
       <h1>1306 Clifton Ln<br>Nashville, TN 37215</h1>
-      <p class="p-hero__price">$2,250,000<i>&middot;</i>3,890 Sq Ft</p>
+      <p class="p-hero__price">$2,250,000<i>&middot;</i>3,895 Sq Ft<i>&middot;</i>4 Bed<i>&middot;</i>4.2 Bath</p>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>
     </div>
   </div>
@@ -1568,10 +1594,10 @@ blockquote{
   <dl class="p-facts">
     <div><dt>Status</dt><dd>Private Exclusive</dd></div>
     <div><dt>Price</dt><dd>$2,250,000</dd></div>
-    <div><dt>Square Feet</dt><dd>3,890</dd></div>
-    <div><dt>Bedrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Bathrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Square Feet</dt><dd>3,895</dd></div>
+    <div><dt>Bedrooms</dt><dd>4</dd></div>
+    <div><dt>Bathrooms</dt><dd>4 Full, 2 Half</dd></div>
+    <div><dt>Garage</dt><dd>2 Car</dd></div>
     <div><dt>Acreage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
