@@ -397,6 +397,13 @@ blockquote{
   width:100%;height:100%;object-fit:cover;display:block;
   transform:scale(1.001);transition:transform 1.2s var(--rise)
 }
+/* A SQUARE RENDERING IN A 4:3 FRAME LOSES ITS ROOF. cover crops an eighth
+   off the top and an eighth off the bottom, and on both Clifton houses the
+   parapet sits at about a tenth, so the roofline went with the crop. The
+   picture slides down inside the frame: the top of the house keeps its air
+   and the driveway pays for it. Doubled, because .prop img is declared
+   after this and ties on specificity. */
+.prop--roof.prop--roof img{object-position:50% 20%}
 .prop:hover img,.prop:focus-visible img{transform:scale(1.04)}
 .prop:focus-visible{outline:1px solid var(--brass);outline-offset:-1px}
 
@@ -2769,7 +2776,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
         </div></div>
       </div>
     </a>
-    <a id="p-clifton" class="prop" href="property/1306-clifton/">
+    <a id="p-clifton" class="prop prop--roof" href="property/1306-clifton/">
       <img loading="lazy" decoding="async" src="media/listing-clifton-1306.jpg" alt="">
       <span class="prop__status">Private Exclusive</span>
       <div class="prop__body">
@@ -2788,7 +2795,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
         </div></div>
       </div>
     </a>
-    <a class="prop" href="property/1308-clifton/">
+    <a class="prop prop--roof" href="property/1308-clifton/">
       <img loading="lazy" decoding="async" src="media/listing-clifton-1308.jpg" alt="">
       <span class="prop__status">Private Exclusive</span>
       <div class="prop__body">
@@ -2813,7 +2820,12 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
       <div class="prop__body">
         <h3 class="prop__addr">1211 Jefferson Davis Dr<br>Brentwood, TN 37027</h3>
         <div class="prop__more"><div>
-          <!-- no price, square footage or MLS supplied yet -->
+          <!-- no MLS number: a Private Exclusive is off-market by definition -->
+          <div class="prop__facts">
+            <span>$6,000,000</span>
+            <span>7,500 <span class="k">Sq Ft</span></span>
+            <span>6 <span class="k">Bed</span> &middot; 7.2 <span class="k">Bath</span></span>
+          </div>
           <span class="prop__cta">View Property
             <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
               <path d="M2 1l3 3-3 3"/></svg>
