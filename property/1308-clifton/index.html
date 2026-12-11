@@ -1540,14 +1540,72 @@ blockquote{
    DOUBLED CLASS: the base is in the donor stylesheet above this, so source
    order would carry a single class today and would stop carrying it the
    day anything moves. */
-.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:54rem}
+/* The sheets stack rather than sitting side by side. Each drawing is a wide
+   band, two and a half times as wide as it is tall, and two of those in a
+   row are too small to read. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:62rem}
+
+/* ---- the plan, in our own type ----
+   Everything around the drawings is rebuilt here: the architect's sheet
+   carries its own header and footer in its own typeface, and dropping that
+   whole sheet on the page put their document on our site. The drawings are
+   cut out of it; this is the rest, in Jost on the paper ground. Dark ink,
+   because .p-plan is the one light panel on these pages. */
+.p-plan__addr{
+  margin:clamp(1.1rem,2.4vh,1.6rem) 0 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.95rem,.88rem + .34vw,1.24rem);
+  letter-spacing:.17em;text-transform:uppercase;
+}
+.p-plan__figs{
+  max-width:52rem;margin:clamp(1.4rem,3vh,2rem) auto 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.5rem clamp(1.4rem,4vw,3.2rem);
+}
+.p-plan__figs > div{display:flex;align-items:baseline;gap:.55rem}
+.p-plan__figs dt{
+  font-family:var(--ui);font-weight:400;color:#8a7f57;
+  font-size:clamp(.55rem,.53rem + .1vw,.62rem);
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.p-plan__figs dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.82rem,.78rem + .18vw,.95rem);letter-spacing:.06em;
+}
+.p-plan__floor{
+  margin:0 0 clamp(.9rem,2vh,1.3rem);
+  display:flex;align-items:baseline;gap:.9rem;
+  font-family:var(--ui);font-weight:400;color:var(--ink);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.p-plan__floor::after{content:"";flex:1;height:1px;background:rgba(20,23,15,.14)}
+.p-plan__floor i{
+  font-style:normal;font-weight:300;color:rgba(20,23,15,.55);
+  letter-spacing:.14em;text-transform:none;flex:none;order:3;
+}
+/* The sheet holds a caption now, so it stops centring its one child. */
+.p-plan__sheet.p-plan__sheet{display:block}
+.p-plan__foot{
+  max-width:46rem;margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:rgba(20,23,15,.5);
+  font-size:clamp(.6rem,.57rem + .1vw,.66rem);line-height:1.9;letter-spacing:.04em;
+}
+.p-plan__foot a{color:#8a7f57;text-decoration:none;border-bottom:1px solid currentColor}
+.p-plan__foot a:hover,.p-plan__foot a:focus-visible{color:var(--ink);outline:none}
 .p-hl__row{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
 }
-/* The picture changes sides every other row. DOUBLED CLASS, and the phone
-   rule that cancels it is doubled too and sits directly below: a single
-   class here would be at the mercy of whatever is declared after it. */
+/* The picture changes sides every other row, and the even rows swap their
+   tracks with it. `order` moves where an item is drawn, not which track it
+   lands in, so moving the picture to the right without this put it in the
+   1fr column and drew it a third smaller than the rows either side of it.
+
+   DOUBLED CLASS, and the phone rule that cancels both is doubled too and
+   sits directly below: a single class here would be at the mercy of
+   whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 .p-hl__fig img{width:100%;height:auto;display:block}
@@ -1561,7 +1619,8 @@ blockquote{
   font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
 }
 @media (max-width:860px){
-  .p-hl__row{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row,
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -1642,10 +1701,10 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>1308 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half bath on each level.</p>
-    <p>The entrance runs twenty six and a half feet of glass, the full height of the foyer. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. A wine room sits off the drop zone. The living room is beyond, under an oversized fireplace.</p>
-    <p>The glass wall slides back to a screened porch with an outdoor fireplace, and the yard beyond holds a full size gunite pool.</p>
-    <p>A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.</p>
+    <p>New construction in Green Hills, the second of two houses going up side by side. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half on each level.</p>
+    <p>The entrance is twenty six and a half feet of glass, the full height of the house, and it opens on the dining room. From there, a kitchen built around a ten foot island: a 48 inch range, a pantry carrying its own refrigerator and freezer, and a wine room off the drop zone. The living room is beyond it, under an oversized fireplace.</p>
+    <p>Then the glass wall slides away. A screened porch with a fireplace of its own, and behind it a gunite pool the length of the yard.</p>
+    <p>Downstairs, a guest suite with a zero entry shower. Upstairs, two more suites, a study, and a bonus room with a wet bar where the glass does most of the work. The primary is lime wash walls and quiet light, his and hers closets opening straight into the laundry, a soaking tub and a shower with room to move.</p>
     <p>Two car garage.</p>
   </div>
 
@@ -1663,18 +1722,33 @@ blockquote{
 </section>
 
 <!-- ============================== FLOOR PLAN =============================
-     The site's own plan component, the one 715 Davis uses: the paper
-     ground, a grid of sheets, each a link to the full size drawing.
-     A plan is read by zooming into it. -->
+     The drawings are cut out of the construction sheet; the address,
+     the areas and the floor names are rebuilt here in our own type on
+     our own paper. The link opens the architect's whole sheet. -->
 <section class="p-plan" aria-labelledby="plan-h">
   <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>
+  <p class="p-plan__addr">1308 Clifton Ln &middot; Left Unit</p>
+  <dl class="p-plan__figs">
+    <div><dt>Heated</dt><dd>3,923 SF</dd></div>
+    <div><dt>Porch</dt><dd>65 SF</dd></div>
+    <div><dt>Covered Patio</dt><dd>335 SF</dd></div>
+    <div><dt>Garage</dt><dd>571 SF</dd></div>
+  </dl>
   <div class="p-plans p-plans--1">
     <figure class="p-plan__sheet">
+      <p class="p-plan__floor">First Floor<i>1,805 SF heated</i></p>
       <a href="../../media/cl1308-plan.jpg">
-        <img src="../../media/cl1308-plan.jpg" alt="1308 Clifton Lane, first and second floor plans" loading="lazy" decoding="async">
+        <img src="../../media/cl1308-plan-1.jpg" alt="First Floor plan, 1308 Clifton Ln" loading="lazy" decoding="async">
+      </a>
+    </figure>
+    <figure class="p-plan__sheet">
+      <p class="p-plan__floor">Second Floor<i>2,118 SF heated</i></p>
+      <a href="../../media/cl1308-plan.jpg">
+        <img src="../../media/cl1308-plan-2.jpg" alt="Second Floor plan, 1308 Clifton Ln" loading="lazy" decoding="async">
       </a>
     </figure>
   </div>
+  <p class="p-plan__foot">Per the construction set, January 2026. Dimensions, finishes and layout are approximate and subject to change. <a href="../../media/cl1308-plan.jpg">Open the full drawing</a></p>
 </section>
 
 <!-- ================================ GALLERY ===============================
@@ -1695,6 +1769,31 @@ blockquote{
     <div class="p-gal__row p-gal__row--1">
       <a class="p-shot" href="../../media/cl1308-ext-1.jpg"><img src="../../media/cl1308-ext-1.jpg" alt="The front elevation" loading="lazy" decoding="async"></a>
     </div>
+  </div>
+</section>
+
+<!-- ================================== FILM ================================
+     Self hosted. The source is in media/ and the poster beside it; nothing
+     is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm" playsinline preload="none"
+             poster="../../media/clifton-framing-poster.jpg"
+             aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
+        <source src="../../media/clifton-framing.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" id="pFilmPlay" type="button"
+              aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" id="pFilmCap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Framing Film
+    </button>
+    <p class="p-film__note">Both houses from the air, at framing.</p>
   </div>
 </section>
 
@@ -2043,5 +2142,20 @@ addEventListener("keydown", e => {
 </script>
 
 <script defer src="../../gallery.js"></script>
+
+<script>
+/* The film. The frame holds a poster and a single mark until it is asked
+   for; the first press is what hands the browser its own controls and
+   starts the file downloading. Two ways in, the mark and the line of
+   words, because a bare circle is not a control to everybody. */
+(() => {
+  const v = document.getElementById("pFilm");
+  if (!v) return;
+  const b = document.getElementById("pFilmPlay"), c = document.getElementById("pFilmCap");
+  const go = () => { b.hidden = true; v.controls = true; v.play(); };
+  b.addEventListener("click", go);
+  if (c) c.addEventListener("click", go);
+})();
+</script>
 </body>
 </html>

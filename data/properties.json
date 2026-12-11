@@ -160,21 +160,21 @@
       "veil": false,
       "follow": true,
       "kind": "new",
-      "film_cap": null,
+      "film_cap": "Watch the Framing Film",
       "garage": "2 Car",
       "completion": null,
       "gallery_note": null,
       "focus": "64% 50%",
-      "film_note": null,
+      "film_note": "Both houses from the air, at framing.",
       "sqft_exact": null,
       "story": [
-        "1306 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,895 square feet, four bedrooms, four full baths and a half bath on each level.",
-        "A large pivot door opens the front of the house. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. The living room sits off it under an oversized fireplace.",
-        "The glass wall slides back to a screened porch with an outdoor fireplace. Beyond it the yard holds an eight by eight in ground gunite spa.",
-        "A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.",
-        "Two car garage, and the shaft for a future elevator, stacked on both floors."
+        "New construction in Green Hills, one of two houses going up side by side. Natural siding and stucco, soft edges, and glass across both floors. 3,895 square feet, four bedrooms, four full baths and a half on each level.",
+        "A pivot door opens on the dining room, and the dining room gives way to a kitchen built around a ten foot island: a 48 inch range, a pantry carrying its own refrigerator and freezer, and storage enough that nothing has to live on the counters. The living room is beyond it, under an oversized fireplace.",
+        "Then the glass wall slides away and the house keeps going. A screened porch with a fireplace of its own, and past it an eight by eight gunite spa set into the yard.",
+        "Downstairs, a guest suite with a zero entry shower. Upstairs, two more suites, a study, and a bonus room with a wet bar where the glass does most of the work. The primary is lime wash walls and quiet light, his and hers closets opening straight into the laundry, a soaking tub and a shower with room to move.",
+        "Two car garage, and the shaft for a future elevator stacked on both floors."
       ],
-      "film": null,
+      "film": "clifton-framing",
       "gallery": [
         {
           "room": "Exteriors",
@@ -271,12 +271,41 @@
           "text": "Lime wash walls and windows on two sides, with the bed on the one solid wall. His and hers walk in closets run straight through to the laundry, and the bath has a soaking tub and a large shower."
         }
       ],
-      "plan": [
-        {
-          "img": "cl1306-plan.jpg",
-          "alt": "1306 Clifton Lane, first and second floor plans"
-        }
-      ]
+      "plan": {
+        "unit": "Right Unit",
+        "full": "cl1306-plan.jpg",
+        "note": "Per the construction set, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
+        "figures": [
+          [
+            "Heated",
+            "3,895 SF"
+          ],
+          [
+            "Porch",
+            "80 SF"
+          ],
+          [
+            "Covered Patio",
+            "215 SF"
+          ],
+          [
+            "Garage",
+            "584 SF"
+          ]
+        ],
+        "floors": [
+          {
+            "img": "cl1306-plan-1.jpg",
+            "name": "First Floor",
+            "sf": "1,564 SF heated"
+          },
+          {
+            "img": "cl1306-plan-2.jpg",
+            "name": "Second Floor",
+            "sf": "2,331 SF heated"
+          }
+        ]
+      }
     },
     {
       "slug": "1308-clifton",
@@ -301,21 +330,21 @@
       "veil": false,
       "follow": true,
       "kind": "new",
-      "film_cap": null,
+      "film_cap": "Watch the Framing Film",
       "garage": "2 Car",
       "completion": null,
       "gallery_note": null,
       "focus": "38% 50%",
-      "film_note": null,
+      "film_note": "Both houses from the air, at framing.",
       "sqft_exact": null,
       "story": [
-        "1308 Clifton Ln is a new build in Green Hills, one of a pair going up side by side on the street. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half bath on each level.",
-        "The entrance runs twenty six and a half feet of glass, the full height of the foyer. Inside, the dining room runs into a kitchen built around a ten foot island, with a 48 inch range, a 30 inch refrigerator and dishwasher, and a pantry carrying a 30 inch refrigerator and freezer of its own alongside the storage. A wine room sits off the drop zone. The living room is beyond, under an oversized fireplace.",
-        "The glass wall slides back to a screened porch with an outdoor fireplace, and the yard beyond holds a full size gunite pool.",
-        "A guest suite on the main floor has a zero entry shower. Two more guest suites and a study are upstairs, with a bonus room and wet bar under glass that fills it with light. The primary has lime wash walls, his and hers walk in closets running straight through to the laundry, a soaking tub and a large shower.",
+        "New construction in Green Hills, the second of two houses going up side by side. Natural siding and stucco, soft edges, and glass across both floors. 3,923 square feet, four bedrooms, four full baths and a half on each level.",
+        "The entrance is twenty six and a half feet of glass, the full height of the house, and it opens on the dining room. From there, a kitchen built around a ten foot island: a 48 inch range, a pantry carrying its own refrigerator and freezer, and a wine room off the drop zone. The living room is beyond it, under an oversized fireplace.",
+        "Then the glass wall slides away. A screened porch with a fireplace of its own, and behind it a gunite pool the length of the yard.",
+        "Downstairs, a guest suite with a zero entry shower. Upstairs, two more suites, a study, and a bonus room with a wet bar where the glass does most of the work. The primary is lime wash walls and quiet light, his and hers closets opening straight into the laundry, a soaking tub and a shower with room to move.",
         "Two car garage."
       ],
-      "film": null,
+      "film": "clifton-framing",
       "gallery": [
         {
           "room": "Exteriors",
@@ -367,12 +396,41 @@
         "far": "40%",
         "end": "60%"
       },
-      "plan": [
-        {
-          "img": "cl1308-plan.jpg",
-          "alt": "1308 Clifton Lane, first and second floor plans"
-        }
-      ]
+      "plan": {
+        "unit": "Left Unit",
+        "full": "cl1308-plan.jpg",
+        "note": "Per the construction set, January 2026. Dimensions, finishes and layout are approximate and subject to change.",
+        "figures": [
+          [
+            "Heated",
+            "3,923 SF"
+          ],
+          [
+            "Porch",
+            "65 SF"
+          ],
+          [
+            "Covered Patio",
+            "335 SF"
+          ],
+          [
+            "Garage",
+            "571 SF"
+          ]
+        ],
+        "floors": [
+          {
+            "img": "cl1308-plan-1.jpg",
+            "name": "First Floor",
+            "sf": "1,805 SF heated"
+          },
+          {
+            "img": "cl1308-plan-2.jpg",
+            "name": "Second Floor",
+            "sf": "2,118 SF heated"
+          }
+        ]
+      }
     },
     {
       "slug": "706-davis",

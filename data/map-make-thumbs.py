@@ -23,7 +23,11 @@ W, H, Q = 560, 370, 74
 
 names = sorted(n[:-4] for n in os.listdir(SRC)
                if n.startswith("hood-") and n.endswith(".jpg"))
-names += ["cs-hero", "dv-hero", "jd-hero", "n9-hero", "sh-hero", "ut-hero"]
+names += ["cs-hero", "dv-hero", "jd-hero", "n9-hero", "sh-hero", "ut-hero",
+          # The Clifton pair. media/thumb/ already had a webp for each,
+          # built from a file that is not in media/ any more; neither
+          # name was on this list, so a rerun left the stale pair alone.
+          "cl1306-hero", "cl1308-hero"]
 
 os.makedirs(OUT, exist_ok=True)
 total = 0

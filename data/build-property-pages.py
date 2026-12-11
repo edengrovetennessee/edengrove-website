@@ -358,14 +358,72 @@ VEIL_CSS = '''<style>
    DOUBLED CLASS: the base is in the donor stylesheet above this, so source
    order would carry a single class today and would stop carrying it the
    day anything moves. */
-.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:54rem}
+/* The sheets stack rather than sitting side by side. Each drawing is a wide
+   band, two and a half times as wide as it is tall, and two of those in a
+   row are too small to read. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:62rem}
+
+/* ---- the plan, in our own type ----
+   Everything around the drawings is rebuilt here: the architect's sheet
+   carries its own header and footer in its own typeface, and dropping that
+   whole sheet on the page put their document on our site. The drawings are
+   cut out of it; this is the rest, in Jost on the paper ground. Dark ink,
+   because .p-plan is the one light panel on these pages. */
+.p-plan__addr{
+  margin:clamp(1.1rem,2.4vh,1.6rem) 0 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.95rem,.88rem + .34vw,1.24rem);
+  letter-spacing:.17em;text-transform:uppercase;
+}
+.p-plan__figs{
+  max-width:52rem;margin:clamp(1.4rem,3vh,2rem) auto 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.5rem clamp(1.4rem,4vw,3.2rem);
+}
+.p-plan__figs > div{display:flex;align-items:baseline;gap:.55rem}
+.p-plan__figs dt{
+  font-family:var(--ui);font-weight:400;color:#8a7f57;
+  font-size:clamp(.55rem,.53rem + .1vw,.62rem);
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.p-plan__figs dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.82rem,.78rem + .18vw,.95rem);letter-spacing:.06em;
+}
+.p-plan__floor{
+  margin:0 0 clamp(.9rem,2vh,1.3rem);
+  display:flex;align-items:baseline;gap:.9rem;
+  font-family:var(--ui);font-weight:400;color:var(--ink);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.p-plan__floor::after{content:"";flex:1;height:1px;background:rgba(20,23,15,.14)}
+.p-plan__floor i{
+  font-style:normal;font-weight:300;color:rgba(20,23,15,.55);
+  letter-spacing:.14em;text-transform:none;flex:none;order:3;
+}
+/* The sheet holds a caption now, so it stops centring its one child. */
+.p-plan__sheet.p-plan__sheet{display:block}
+.p-plan__foot{
+  max-width:46rem;margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:rgba(20,23,15,.5);
+  font-size:clamp(.6rem,.57rem + .1vw,.66rem);line-height:1.9;letter-spacing:.04em;
+}
+.p-plan__foot a{color:#8a7f57;text-decoration:none;border-bottom:1px solid currentColor}
+.p-plan__foot a:hover,.p-plan__foot a:focus-visible{color:var(--ink);outline:none}
 .p-hl__row{
   display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
 }
-/* The picture changes sides every other row. DOUBLED CLASS, and the phone
-   rule that cancels it is doubled too and sits directly below: a single
-   class here would be at the mercy of whatever is declared after it. */
+/* The picture changes sides every other row, and the even rows swap their
+   tracks with it. `order` moves where an item is drawn, not which track it
+   lands in, so moving the picture to the right without this put it in the
+   1fr column and drew it a third smaller than the rows either side of it.
+
+   DOUBLED CLASS, and the phone rule that cancels both is doubled too and
+   sits directly below: a single class here would be at the mercy of
+   whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 .p-hl__fig img{width:100%;height:auto;display:block}
@@ -379,7 +437,8 @@ VEIL_CSS = '''<style>
   font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
 }
 @media (max-width:860px){
-  .p-hl__row{grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row,
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
@@ -581,27 +640,40 @@ def page(p, agents, head, bar, tail):
             + _rows +
             '\n  </div>\n</section>\n')
     # --- the floor plan ---------------------------------------------------
-    # The same markup 715 Davis carries. The stylesheet for it is already
-    # in the donor head, so there is nothing to add here but the sheets.
+    # The drawings are ours to lay out; the architect's complete sheet is
+    # what they link to. See _plan4 in the history for why.
     plan = ""
     if p.get("plan"):
+        _pl = p["plan"]
+        _full = f'../../media/{_pl["full"]}'
+        _figs = "\n".join(
+            f'    <div><dt>{esc(k)}</dt><dd>{esc(v)}</dd></div>' for k, v in _pl["figures"])
         _sheets = "\n".join(
             '    <figure class="p-plan__sheet">\n'
-            f'      <a href="../../media/{q["img"]}">\n'
-            f'        <img src="../../media/{q["img"]}" alt="{esc(q.get("alt") or "Floor plan")}" '
-            'loading="lazy" decoding="async">\n'
+            f'      <p class="p-plan__floor">{esc(fl["name"])}<i>{esc(fl["sf"])}</i></p>\n'
+            f'      <a href="{_full}">\n'
+            f'        <img src="../../media/{fl["img"]}" '
+            f'alt="{esc(fl["name"])} plan, {esc(p["address"])}" loading="lazy" decoding="async">\n'
             '      </a>\n'
-            '    </figure>' for q in p["plan"])
+            '    </figure>' for fl in _pl["floors"])
+        _unit = f' &middot; {esc(_pl["unit"])}' if _pl.get("unit") else ""
         plan = (
             '\n<!-- ============================== FLOOR PLAN =============================\n'
-            '     The site\'s own plan component, the one 715 Davis uses: the paper\n'
-            '     ground, a grid of sheets, each a link to the full size drawing.\n'
-            '     A plan is read by zooming into it. -->\n'
+            '     The drawings are cut out of the construction sheet; the address,\n'
+            '     the areas and the floor names are rebuilt here in our own type on\n'
+            '     our own paper. The link opens the architect\'s whole sheet. -->\n'
             '<section class="p-plan" aria-labelledby="plan-h">\n'
             '  <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>\n'
-            f'  <div class="p-plans{" p-plans--1" if len(p["plan"]) == 1 else ""}">\n'
+            f'  <p class="p-plan__addr">{esc(p["address"])}{_unit}</p>\n'
+            '  <dl class="p-plan__figs">\n'
+            + _figs +
+            '\n  </dl>\n'
+            '  <div class="p-plans p-plans--1">\n'
             + _sheets +
-            '\n  </div>\n</section>\n')
+            '\n  </div>\n'
+            f'  <p class="p-plan__foot">{esc(_pl["note"])} '
+            f'<a href="{_full}">Open the full drawing</a></p>\n'
+            '</section>\n')
     # --- the gallery --------------------------------------------------------
     # Rooms, rows, frames, straight out of properties.json. The rows are what
     # the page is without JavaScript; gallery.js turns the same markup into a
