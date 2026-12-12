@@ -1232,7 +1232,7 @@ blockquote{
    film is up. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
-.p-film__frame img,.p-film__frame iframe{
+.p-film__frame img,.p-film__frame iframe,.p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
 .p-film__play{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
@@ -1413,7 +1413,7 @@ blockquote{
   <div class="p-film">
     <div class="p-film__frame">
       <video id="pFilm" playsinline preload="none"
-             poster="../../media/jefferson-davis-framing-poster.jpg?v=2"
+             poster="../../media/jefferson-davis-framing-poster.jpg"
              aria-label="Watch the Framing Film &mdash; 1211 Jefferson Davis Dr">
         <source src="../../media/jefferson-davis-framing.mp4" type="video/mp4">
       </video>
