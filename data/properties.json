@@ -854,6 +854,41 @@
       "film": null,
       "gallery": null,
       "features": null
+    },
+    {
+      "slug": "1618b-stokes",
+      "address": "1618B Stokes Ln",
+      "town": "Nashville",
+      "hood": "Green Hills",
+      "state": "TN",
+      "zip": "37215",
+      "kind": "resale",
+      "status": "Private Exclusive",
+      "price": "$2,050,000",
+      "sqft": "3,936",
+      "beds": 4,
+      "baths": "3 Full, 2 Half",
+      "garage": "2 Car",
+      "acres": "0.22",
+      "mls": null,
+      "completion": "2023",
+      "agent": [
+        "ryan"
+      ],
+      "builder": null,
+      "hero": null,
+      "focus": null,
+      "follow": false,
+      "story": null,
+      "features": null,
+      "gallery": null,
+      "gallery_note": null,
+      "film_cap": null,
+      "film_note": null,
+      "sqft_exact": null,
+      "veil": false,
+      "film": null,
+      "scrim": null
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."

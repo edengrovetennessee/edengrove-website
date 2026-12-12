@@ -520,7 +520,10 @@ FACTS = [("Status","status"),("Price","price"),("Square Feet","sqft"),
 
 def facts_block(p):
     rows = []
+    # A resale is finished. Same key, same row, a label that tells the truth.
+    labels = {"completion": "Year Built"} if p.get("kind") == "resale" else {}
     for label, key in FACTS:
+        label = labels.get(key, label)
         v = p.get(key)
         if v:
             rows.append(f'    <div><dt>{label}</dt><dd>{esc(str(v))}</dd></div>')
@@ -846,7 +849,11 @@ def page(p, agents, head, bar, tail):
 '''
 
     # --- follow the build ---------------------------------------------------
-    if p["follow"] and A:
+    # No build to follow: no section. A resale is the case that makes this
+    # worth saying out loud, but the flag has always been the right place.
+    if not p["follow"]:
+        follow = follow_js = ""
+    elif A:
         follow = f'''
 <!-- ============================ FOLLOW THE BUILD ==========================
      Posts to the shared endpoint, which is rate limited and strips the
@@ -1007,7 +1014,10 @@ def page(p, agents, head, bar, tail):
     # plate underneath already says which one it is.
     hero_soon = ("" if _st in ("Active", "Private Exclusive")
                  else '<span class="p-hero__soon">Coming Soon</span>\n      ')
-    hero_cta  = "Request Information" if _st == "Active" else "Register Interest"
+    # A resale is finished, so there is no build to register for.
+    hero_cta  = ("Request Information"
+                 if _st == "Active" or p.get("kind") == "resale"
+                 else "Register Interest")
 
     # The figures under the address, in the order the hand-built pages use
     # them, and only the ones we actually have. A property with none of them
