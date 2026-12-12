@@ -1459,6 +1459,23 @@ blockquote{
    nothing. preload="none" so the weight is only paid by somebody who
    presses play; the poster is what loads. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
@@ -1832,6 +1849,28 @@ blockquote{
   </div>
 </section>
 
+<!-- ================================== FILM ================================
+     Shot in portrait, so it keeps the shape it was shot in. Nothing is
+     fetched until it comes into view, and it plays without sound until
+     somebody presses the button. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-solo">
+    <figure class="p-reel">
+      <video id="reel1" playsinline muted loop preload="none"
+             poster="../../media/stk-reel-poster.jpg"
+             aria-label="Short film of 1618B Stokes Ln, Nashville">
+        <source src="../../media/stk-reel.mp4" type="video/mp4">
+      </video>
+      <button class="p-reel__sound" type="button" aria-pressed="false"
+              aria-label="Unmute this film" data-sound="reel1">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        <svg class="on"  viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </figure>
+  </div>
+</section>
+
 <!-- ================================ LOCATION ============================== -->
 <section class="p-sec" aria-labelledby="hood-h">
   <h2 class="p-eyebrow" id="hood-h">Green Hills</h2>
@@ -1853,7 +1892,7 @@ blockquote{
 <!-- =============================== PRESENTED ============================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="agents-h">
   <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-  <div class="p-agents p-agents--1">
+  <div class="p-agents">
     <div class="p-agent">
       <div class="p-agent__photo">
         <img src="../../media/agent-ryan.jpg" alt="Ryan Stonehouse" loading="lazy" decoding="async">
@@ -1866,6 +1905,18 @@ blockquote{
         <li><a href="../../team.html">edengrovetennessee.com</a></li>
       </ul>
     </div>
+    <div class="p-agent">
+      <div class="p-agent__photo p-agent__photo--soon">
+        <span>Photograph<br>coming soon</span>
+      </div>
+      <p class="p-agent__name">Gabe Jeudy-Lally</p>
+      <ul>
+        <li>Eden Grove at Compass</li>
+        <li><a href="tel:+17376005101">(737)&nbsp;600-5101</a></li>
+        <li><a href="mailto:gabe@edengrovetennessee.com">gabe@edengrovetennessee.com</a></li>
+        <li><a href="../../team.html">edengrovetennessee.com</a></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -1875,7 +1926,7 @@ blockquote{
   <div class="p-lede">
     <p>This is a Private Exclusive and is not on the open market. To ask about it, call or text
        <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or
-       email <a href="mailto:ryan@edengrovetennessee.com?subject=1618B%20Stokes%20Ln">ryan@edengrovetennessee.com</a>.</p>
+       email <a href="mailto:connect@edengrovetennessee.com?subject=1618B%20Stokes%20Ln">connect@edengrovetennessee.com</a>.</p>
   </div>
 </section>
 
@@ -2115,6 +2166,40 @@ addEventListener("keydown", e => {
 });
 
 
+</script>
+
+<script>
+/* The reel. It is not asked for until it is on screen, it stops when it
+   leaves, and it stays muted until the button says otherwise. A browser
+   that refuses an autoplay leaves the poster up, which is the right
+   failure. */
+(() => {
+  const reels = [...document.querySelectorAll(".p-reel video")];
+  if (!reels.length) return;
+  const quiet = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(({target: v, isIntersecting}) => {
+      if (isIntersecting) {
+        if (v.preload === "none") v.preload = "auto";
+        if (!quiet) v.play().catch(() => {});
+      } else { v.pause(); }
+    });
+  }, {threshold:.35});
+  reels.forEach(v => obs.observe(v));
+  document.querySelectorAll(".p-reel__sound").forEach(btn => {
+    const v = document.getElementById(btn.dataset.sound);
+    btn.addEventListener("click", () => {
+      const on = v.muted;
+      v.muted = !on;
+      if (on) { v.play().catch(() => {}); btn.setAttribute("data-on","");
+                btn.setAttribute("aria-pressed","true");
+                btn.setAttribute("aria-label","Mute this film"); }
+      else { btn.removeAttribute("data-on");
+             btn.setAttribute("aria-pressed","false");
+             btn.setAttribute("aria-label","Unmute this film"); }
+    });
+  });
+})();
 </script>
 </body>
 </html>

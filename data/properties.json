@@ -24,6 +24,12 @@
       "tel": "6159489602",
       "email": "jack@edengrovetennessee.com",
       "photo": "agent-jack.jpg"
+    },
+    "gabe": {
+      "name": "Gabe Jeudy-Lally",
+      "tel": "7376005101",
+      "email": "gabe@edengrovetennessee.com",
+      "photo": null
     }
   },
   "properties": [
@@ -873,7 +879,8 @@
       "mls": null,
       "completion": "2023",
       "agent": [
-        "ryan"
+        "ryan",
+        "gabe"
       ],
       "builder": null,
       "hero": "stk-hero.jpg",
@@ -918,7 +925,12 @@
           "alt": "The heated saltwater pool at 1618B Stokes Ln from directly above",
           "text": "Heated saltwater, with a shallow ledge at the near end and hardscape the length of it. Loungers along one side, a seating terrace with a fire table on the other, and clipped planting the whole way along the back."
         }
-      ]
+      ],
+      "reel": {
+        "file": "stk-reel.mp4",
+        "poster": "stk-reel-poster.jpg",
+        "label": "Short film of 1618B Stokes Ln, Nashville"
+      }
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."

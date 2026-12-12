@@ -1459,6 +1459,23 @@ blockquote{
    nothing. preload="none" so the weight is only paid by somebody who
    presses play; the poster is what loads. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}

@@ -277,6 +277,23 @@ VEIL_CSS = '''<style>
    nothing. preload="none" so the weight is only paid by somebody who
    presses play; the poster is what loads. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
@@ -871,6 +888,71 @@ def page(p, agents, head, bar, tail):
 </script>
 '''
 
+    # --- the vertical film --------------------------------------------------
+    if p.get("reel") and not p.get("film"):
+        _r = p["reel"]
+        _lab = esc(_r.get("label") or ("Short film of " + p["address"]))
+        _note = (f'\n  <p class="p-film__note">{esc(_r["note"])}</p>'
+                 if _r.get("note") else "")
+        film = f'''
+<!-- ================================== FILM ================================
+     Shot in portrait, so it keeps the shape it was shot in. Nothing is
+     fetched until it comes into view, and it plays without sound until
+     somebody presses the button. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-solo">
+    <figure class="p-reel">
+      <video id="reel1" playsinline muted loop preload="none"
+             poster="../../media/{_r["poster"]}"
+             aria-label="{_lab}">
+        <source src="../../media/{_r["file"]}" type="video/mp4">
+      </video>
+      <button class="p-reel__sound" type="button" aria-pressed="false"
+              aria-label="Unmute this film" data-sound="reel1">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        <svg class="on"  viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </figure>
+  </div>{_note}
+</section>
+'''
+        film_js = '''
+<script>
+/* The reel. It is not asked for until it is on screen, it stops when it
+   leaves, and it stays muted until the button says otherwise. A browser
+   that refuses an autoplay leaves the poster up, which is the right
+   failure. */
+(() => {
+  const reels = [...document.querySelectorAll(".p-reel video")];
+  if (!reels.length) return;
+  const quiet = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(({target: v, isIntersecting}) => {
+      if (isIntersecting) {
+        if (v.preload === "none") v.preload = "auto";
+        if (!quiet) v.play().catch(() => {});
+      } else { v.pause(); }
+    });
+  }, {threshold:.35});
+  reels.forEach(v => obs.observe(v));
+  document.querySelectorAll(".p-reel__sound").forEach(btn => {
+    const v = document.getElementById(btn.dataset.sound);
+    btn.addEventListener("click", () => {
+      const on = v.muted;
+      v.muted = !on;
+      if (on) { v.play().catch(() => {}); btn.setAttribute("data-on","");
+                btn.setAttribute("aria-pressed","true");
+                btn.setAttribute("aria-label","Mute this film"); }
+      else { btn.removeAttribute("data-on");
+             btn.setAttribute("aria-pressed","false");
+             btn.setAttribute("aria-label","Unmute this film"); }
+    });
+  });
+})();
+</script>
+'''
+
     # --- follow the build ---------------------------------------------------
     # No build to follow: no section. A resale is the case that makes this
     # worth saying out loud, but the flag has always been the right place.
@@ -966,11 +1048,15 @@ def page(p, agents, head, bar, tail):
         def _card(a):
             _t = (f'({a["tel"][:3]})&nbsp;{a["tel"][3:6]}-{a["tel"][6:]}'
                   if len(a["tel"]) == 10 and a["tel"].isdigit() else a["tel"])
+            _ph = (f'      <div class="p-agent__photo">\n'
+                   f'        <img src="../../media/{a["photo"]}" alt="{esc(a["name"])}" '
+                   f'loading="lazy" decoding="async">\n'
+                   f'      </div>\n') if a.get("photo") else (
+                   '      <div class="p-agent__photo p-agent__photo--soon">\n'
+                   '        <span>Photograph<br>coming soon</span>\n'
+                   '      </div>\n')
             return (f'    <div class="p-agent">\n'
-                    f'      <div class="p-agent__photo">\n'
-                    f'        <img src="../../media/{a["photo"]}" alt="{esc(a["name"])}" '
-                    f'loading="lazy" decoding="async">\n'
-                    f'      </div>\n'
+                    f'{_ph}'
                     f'      <p class="p-agent__name">{esc(a["name"])}</p>\n'
                     f'      <ul>\n'
                     f'        <li>Eden Grove at Compass</li>\n'
