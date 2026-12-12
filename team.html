@@ -965,7 +965,9 @@ blockquote{
 .people{
   background:var(--ink);
   padding:clamp(2rem,4vh,3.5rem) var(--gutter) clamp(4rem,9vh,7rem);
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Three across, not four: six people are two full rows, where four
+     across left the last two hanging off the left of a half empty one. */
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(1.2rem,2.4vw,2.6rem);
   align-items:start;max-width:94rem;margin:0 auto;
 }
@@ -986,6 +988,15 @@ blockquote{
   transform:scale(1.001);transition:transform 1.2s var(--rise);
 }
 .member:hover .member__photo img{transform:scale(1.035)}
+/* Somebody whose portrait has not been taken yet. The frame keeps the
+   2:3 and the ground the other four have, so the six names stay on two
+   lines rather than one card riding up. */
+.member__photo--soon{display:grid;place-content:center;text-align:center;padding:0 1.4rem}
+.member__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.6rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2.1;
+}
 
 .member__text{
   display:flex;flex-direction:column;
@@ -1258,9 +1269,11 @@ blockquote{
 </section>
 
 <!-- ============================== THE TEAM ==============================
-     All four members are real, with bios and contact details supplied by
-     the team. Joe's direct line is still the main team number, and Jack's
-     direct line has not been supplied yet. -->
+     Six members. The first four have bios and contact details supplied by
+     the team; Joe's direct line is still the main team number, and Jack's
+     direct line has not been supplied yet. Kneeland and Gabe are on their
+     own cards' details alone: no biography has been supplied for either,
+     and no portrait has been taken. -->
 <section class="people" aria-label="The team">
 
     <article class="member" id="member-1">
@@ -1334,6 +1347,38 @@ blockquote{
         <button class="member__toggle" aria-expanded="false" aria-controls="more-4">Read More</button>
       </div>
       <div class="member__photo"><img loading="lazy" decoding="async" src="media/team-4.jpg" alt="Jack Montague"></div>
+    </article>
+
+    <!-- Kneeland Hibbett as supplied on his card: name, role, direct line
+         and address. No biography has been given, so none is written here. -->
+    <article class="member" id="member-5">
+      <div class="member__text">
+        <h2 class="member__name">Kneeland Hibbett</h2>
+        <p class="member__bio">Director of Operations and an agent at Eden Grove.</p>
+        <ul class="member__contact">
+          <li><a href="tel:+12563499624">(256) 349-9624</a></li>
+          <li><a href="mailto:kneeland@edengrovetennessee.com">kneeland@edengrovetennessee.com</a></li>
+        </ul>
+      </div>
+      <div class="member__photo member__photo--soon">
+        <span>Portrait<br>coming soon</span>
+      </div>
+    </article>
+
+    <!-- Gabe Jeudy-Lally as supplied on his card: name, role, direct line
+         and address. No biography has been given, so none is written here. -->
+    <article class="member" id="member-6">
+      <div class="member__text">
+        <h2 class="member__name">Gabe Jeudy-Lally</h2>
+        <p class="member__bio">Affiliate broker at Eden Grove.</p>
+        <ul class="member__contact">
+          <li><a href="tel:+17376005101">(737) 600-5101</a></li>
+          <li><a href="mailto:gabe@edengrovetennessee.com">gabe@edengrovetennessee.com</a></li>
+        </ul>
+      </div>
+      <div class="member__photo member__photo--soon">
+        <span>Portrait<br>coming soon</span>
+      </div>
     </article>
 
 </section>
