@@ -510,7 +510,11 @@ VEIL_CSS = '''<style>
 .p-gal__row--1{grid-template-columns:1fr}
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 '''
 
@@ -776,7 +780,12 @@ def page(p, agents, head, bar, tail):
             rooms.append(f'  <div class="p-gal">\n'
                          f'    <div class="p-gal__head"><span>{esc(room["room"])}</span><i></i></div>\n'
                          f'{body_rows}\n  </div>')
-        note = p.get("gallery_note") or "Renderings"
+        # Photographs of a finished house are not renderings.
+        note = p.get("gallery_note") or (
+            "" if p.get("kind") == "resale" else "Renderings")
+        note_html = (f'  <div class="p-lede">\n'
+                     f'    <p class="p-gal__note">{esc(note)}</p>\n'
+                     f'  </div>\n\n') if note else ""
         rooms_html = "\n\n".join(rooms)
         gal = f'''
 <!-- ================================ GALLERY ===============================
@@ -785,11 +794,7 @@ def page(p, agents, head, bar, tail):
      frames, and a click that opens the picture. -->
 <section class="p-sec p-sec--tight" aria-labelledby="gal-h">
   <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
-  <div class="p-lede">
-    <p class="p-gal__note">{esc(note)}</p>
-  </div>
-
-{rooms_html}
+{note_html}{rooms_html}
 </section>
 '''
         gal_js = '''

@@ -876,12 +876,45 @@
         "ryan"
       ],
       "builder": null,
-      "hero": null,
-      "focus": null,
+      "hero": "stk-hero.jpg",
+      "focus": "50% 58%",
       "follow": false,
-      "story": null,
+      "story": [
+        "1618B Stokes Ln sits in the heart of Green Hills, minutes from 12 South, in one of the best locations in Nashville. The house has never been on the market and is not on it now. It is being shown privately.",
+        "Four bedrooms, three full baths and two half baths over three floors, with a dedicated office and a dining room that is a room of its own. The interior is organic modern and still reads as new, and the light comes in from every side. The primary suite is unusually large, and its bathroom belongs to a resort more than to a house.",
+        "The third floor is a bonus room big enough to be whatever the house needs next, and it opens straight onto a covered porch. Below it the yard runs a long way back: a heated saltwater pool with hardscape around it, a covered deck, mature planting, and lawn past the end of it.",
+        "A large two car garage under the house, and the cameras are hardwired."
+      ],
       "features": null,
-      "gallery": null,
+      "gallery": [
+        {
+          "room": "The House",
+          "rows": [
+            {
+              "shape": "tall",
+              "shots": [
+                [
+                  "stk-ext-1.jpg",
+                  "The front elevation from the drive"
+                ],
+                [
+                  "stk-rear.jpg",
+                  "The back of the house from the air, the pool below it"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "stk-pool.jpg",
+                  "The heated saltwater pool and the hardscape around it, from above"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "gallery_note": null,
       "film_cap": null,
       "film_note": null,

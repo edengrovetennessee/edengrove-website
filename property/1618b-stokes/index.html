@@ -1692,7 +1692,11 @@ blockquote{
 .p-gal__row--1{grid-template-columns:1fr}
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 <body>
 
@@ -1707,7 +1711,8 @@ blockquote{
      out, so the gap is visible and someone can fill it.
      ========================================================================== -->
 
-<section class="p-hero p-hero--veil p-hero--noimg" id="top">
+<section class="p-hero" id="top">
+  <img class="hero__media" style="--hero-focus:50% 58%" src="../../media/stk-hero.jpg" alt="" aria-hidden="true">
   <div class="hero__scrim"></div>
 <header class="bar">
     <div class="bar__lock">
@@ -1758,8 +1763,10 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>It is early here. What is settled is on this page; what is not is shown
-       as a blank rather than guessed at, and fills in as the house does.</p>
+    <p>1618B Stokes Ln sits in the heart of Green Hills, minutes from 12 South, in one of the best locations in Nashville. The house has never been on the market and is not on it now. It is being shown privately.</p>
+    <p>Four bedrooms, three full baths and two half baths over three floors, with a dedicated office and a dining room that is a room of its own. The interior is organic modern and still reads as new, and the light comes in from every side. The primary suite is unusually large, and its bathroom belongs to a resort more than to a house.</p>
+    <p>The third floor is a bonus room big enough to be whatever the house needs next, and it opens straight onto a covered porch. Below it the yard runs a long way back: a heated saltwater pool with hardscape around it, a covered deck, mature planting, and lawn past the end of it.</p>
+    <p>A large two car garage under the house, and the cameras are hardwired.</p>
   </div>
 
   <dl class="p-facts">
@@ -1773,6 +1780,24 @@ blockquote{
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Year Built</dt><dd>2023</dd></div>
   </dl>
+</section>
+
+<!-- ================================ GALLERY ===============================
+     Rooms and rows from data/properties.json. gallery.js rebuilds this into
+     a contact sheet with a viewer; with that file missing it stays rooms,
+     frames, and a click that opens the picture. -->
+<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
+  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
+  <div class="p-gal">
+    <div class="p-gal__head"><span>The House</span><i></i></div>
+    <div class="p-gal__row p-gal__row--2 p-gal__row--tall">
+      <a class="p-shot" href="../../media/stk-ext-1.jpg"><img src="../../media/stk-ext-1.jpg" alt="The front elevation from the drive" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/stk-rear.jpg"><img src="../../media/stk-rear.jpg" alt="The back of the house from the air, the pool below it" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
+      <a class="p-shot" href="../../media/stk-pool.jpg"><img src="../../media/stk-pool.jpg" alt="The heated saltwater pool and the hardscape around it, from above" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
 </section>
 
 <!-- ================================ LOCATION ============================== -->
@@ -2059,5 +2084,7 @@ addEventListener("keydown", e => {
 
 
 </script>
+
+<script defer src="../../gallery.js"></script>
 </body>
 </html>

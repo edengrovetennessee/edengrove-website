@@ -1692,7 +1692,11 @@ blockquote{
 .p-gal__row--1{grid-template-columns:1fr}
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 <body>
 
