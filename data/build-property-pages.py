@@ -452,6 +452,15 @@ VEIL_CSS = '''<style>
    whatever is declared after it. */
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 /* ---- the dots on the plan ----
    A pin sits over the room it belongs to and jumps to that rendering.
@@ -496,6 +505,10 @@ VEIL_CSS = '''<style>
 }
 @media (max-width:860px){
   .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
   .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
@@ -683,6 +696,9 @@ def page(p, agents, head, bar, tail):
     # property has none, which is every page but this one today.
     hl = ""
     if p.get("highlights"):
+        # Photographs of a finished house are not renderings.
+        _hl_title = p.get("highlights_title") or (
+            "A Closer Look" if p.get("kind") == "resale" else "The Renderings")
         def _hlkey(h):
             # the pin's destination; a key in the JSON wins, else the title
             if h.get("key"):
@@ -691,7 +707,9 @@ def page(p, agents, head, bar, tail):
             return "-".join(x for x in w if x not in ("the", "a", "an"))
 
         _rows = "\n".join(
-            f'    <div class="p-hl__row" id="hl-{_hlkey(h)}">\n'
+            f'    <div class="p-hl__row'
+            f'{" p-hl__row--" + h["shape"] if h.get("shape") else ""}'
+            f'" id="hl-{_hlkey(h)}">\n'
             '      <figure class="p-hl__fig">\n'
             f'        <img src="../../media/{h["img"]}" '
             f'alt="{esc(h.get("alt") or h["title"])}" loading="lazy" decoding="async">\n'
@@ -707,7 +725,7 @@ def page(p, agents, head, bar, tail):
             '     further down still carries all of them; these are the ones\n'
             '     worth stopping on. -->\n'
             '<section class="p-sec p-sec--tight" aria-labelledby="hl-h">\n'
-            '  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>\n'
+            f'  <h2 class="p-eyebrow" id="hl-h">{esc(_hl_title)}</h2>\n'
             '  <div class="p-hl">\n'
             + _rows +
             '\n  </div>\n</section>\n')

@@ -1634,6 +1634,15 @@ blockquote{
    whatever is declared after it. */
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 /* ---- the dots on the plan ----
    A pin sits over the room it belongs to and jumps to that rendering.
@@ -1678,6 +1687,10 @@ blockquote{
 }
 @media (max-width:860px){
   .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
   .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
@@ -1782,20 +1795,39 @@ blockquote{
   </dl>
 </section>
 
-<!-- ================================ GALLERY ===============================
-     Rooms and rows from data/properties.json. gallery.js rebuilds this into
-     a contact sheet with a viewer; with that file missing it stays rooms,
-     frames, and a click that opens the picture. -->
-<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
-  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The House</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2 p-gal__row--tall">
-      <a class="p-shot" href="../../media/stk-ext-1.jpg"><img src="../../media/stk-ext-1.jpg" alt="The front elevation from the drive" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/stk-rear.jpg"><img src="../../media/stk-rear.jpg" alt="The back of the house from the air, the pool below it" loading="lazy" decoding="async"></a>
+<!-- ============================== HIGHLIGHTS ===========================
+     One rendering, one paragraph, alternating sides. The gallery
+     further down still carries all of them; these are the ones
+     worth stopping on. -->
+<section class="p-sec p-sec--tight" aria-labelledby="hl-h">
+  <h2 class="p-eyebrow" id="hl-h">A Closer Look</h2>
+  <div class="p-hl">
+    <div class="p-hl__row p-hl__row--tall" id="hl-front">
+      <figure class="p-hl__fig">
+        <img src="../../media/stk-ext-1.jpg" alt="1618B Stokes Ln from the drive, three storeys of painted brick and panel" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The front</p>
+        <p class="p-hl__p">Three storeys from the street, painted brick below and panel above, with the two car garage set under the house and the front door beside it. The recess under the gable is the covered porch the third floor opens onto.</p>
+      </div>
     </div>
-    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
-      <a class="p-shot" href="../../media/stk-pool.jpg"><img src="../../media/stk-pool.jpg" alt="The heated saltwater pool and the hardscape around it, from above" loading="lazy" decoding="async"></a>
+    <div class="p-hl__row p-hl__row--tall" id="hl-yard">
+      <figure class="p-hl__fig">
+        <img src="../../media/stk-rear.jpg" alt="The back of 1618B Stokes Ln from the air, the pool and the yard below it" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The back</p>
+        <p class="p-hl__p">The yard runs a long way back and is fenced the whole way. The terrace and the covered porch sit against the house, the pool and its deck a step below them, and there is lawn past the end of it. The planting has had the years to fill in.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-pool">
+      <figure class="p-hl__fig">
+        <img src="../../media/stk-pool.jpg" alt="The heated saltwater pool at 1618B Stokes Ln from directly above" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The pool</p>
+        <p class="p-hl__p">Heated saltwater, with a shallow ledge at the near end and hardscape the length of it. Loungers along one side, a seating terrace with a fire table on the other, and clipped planting the whole way along the back.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -2084,7 +2116,5 @@ addEventListener("keydown", e => {
 
 
 </script>
-
-<script defer src="../../gallery.js"></script>
 </body>
 </html>

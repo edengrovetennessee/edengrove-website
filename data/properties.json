@@ -886,42 +886,39 @@
         "A large two car garage under the house, and the cameras are hardwired."
       ],
       "features": null,
-      "gallery": [
-        {
-          "room": "The House",
-          "rows": [
-            {
-              "shape": "tall",
-              "shots": [
-                [
-                  "stk-ext-1.jpg",
-                  "The front elevation from the drive"
-                ],
-                [
-                  "stk-rear.jpg",
-                  "The back of the house from the air, the pool below it"
-                ]
-              ]
-            },
-            {
-              "shape": "wide",
-              "shots": [
-                [
-                  "stk-pool.jpg",
-                  "The heated saltwater pool and the hardscape around it, from above"
-                ]
-              ]
-            }
-          ]
-        }
-      ],
+      "gallery": null,
       "gallery_note": null,
       "film_cap": null,
       "film_note": null,
       "sqft_exact": null,
       "veil": false,
       "film": null,
-      "scrim": null
+      "scrim": null,
+      "highlights": [
+        {
+          "key": "front",
+          "img": "stk-ext-1.jpg",
+          "shape": "tall",
+          "title": "The front",
+          "alt": "1618B Stokes Ln from the drive, three storeys of painted brick and panel",
+          "text": "Three storeys from the street, painted brick below and panel above, with the two car garage set under the house and the front door beside it. The recess under the gable is the covered porch the third floor opens onto."
+        },
+        {
+          "key": "yard",
+          "img": "stk-rear.jpg",
+          "shape": "tall",
+          "title": "The back",
+          "alt": "The back of 1618B Stokes Ln from the air, the pool and the yard below it",
+          "text": "The yard runs a long way back and is fenced the whole way. The terrace and the covered porch sit against the house, the pool and its deck a step below them, and there is lawn past the end of it. The planting has had the years to fill in."
+        },
+        {
+          "key": "pool",
+          "img": "stk-pool.jpg",
+          "title": "The pool",
+          "alt": "The heated saltwater pool at 1618B Stokes Ln from directly above",
+          "text": "Heated saltwater, with a shallow ledge at the near end and hardscape the length of it. Loungers along one side, a seating terrace with a fire table on the other, and clipped planting the whole way along the back."
+        }
+      ]
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."

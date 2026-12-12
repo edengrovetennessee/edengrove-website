@@ -1634,6 +1634,15 @@ blockquote{
    whatever is declared after it. */
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 /* ---- the dots on the plan ----
    A pin sits over the room it belongs to and jumps to that rendering.
@@ -1678,6 +1687,10 @@ blockquote{
 }
 @media (max-width:860px){
   .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
   .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
