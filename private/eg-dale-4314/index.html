@@ -1,4 +1,7 @@
-<!DOCTYPE html>
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <!-- ==========================================================================
      4314 DALE AVE - PRIVATE PAGE
 
@@ -7,35 +10,38 @@
      data/properties.json, and it should not be, because being in that file
      is what puts an address on the grid and on the map.
 
-     IT CARRIES ITS OWN COPY OF THE CHROME. The head, the header bar and
-     everything from the footer down were taken from property/1306-clifton/
-     on 16 Dec 2026 and are frozen here. That is deliberate: the nav is
+     IT CARRIES ITS OWN FROZEN COPY OF THE CHROME, taken from
+     property/1306-clifton/ on 16 Dec 2026. That is deliberate: the nav is
      stripped out of the bar on this page, and a shared chrome would either
      put it back or carry this page's absence of it into every other page.
      If the site's stylesheet moves on, this page does not follow by itself.
 
-     THE NAV IS GONE AND THE SCRIPT KNOWS. The shared script in the footer
-     reads #nav and #burger without checking they exist. With the nav
-     removed it threw on load and everything after it stopped running - the
-     inquiry form included. The two getElementById calls in the copy below
-     fall back to detached elements. Do not "tidy" that away.
+     THE NAV IS GONE AND THE FOOTER SCRIPT KNOWS. That script reads #nav and
+     #burger without checking they exist. With the nav removed it threw on
+     load and everything after it stopped running - the inquiry form handler
+     included, so the form would have looked fine and sent nothing. The two
+     getElementById calls below fall back to detached elements. Do not tidy
+     that away.
 
-     PRIVATE MEANS UNLISTED, NOT PROTECTED. noindex and nofollow are set,
-     the canonical points here, it is in no sitemap and nothing links to it.
+     PRIVATE MEANS UNLISTED, NOT PROTECTED. noindex and nofollow are set, the
+     canonical points here, it is in no sitemap and nothing links to it.
      Anybody holding the link can open it. robots.txt is deliberately left
-     alone: it is a public file, so a Disallow line would publish the path
-     it is meant to hide.
+     alone: it is a public file, so a Disallow line would publish the path it
+     is meant to hide.
 
      NO PLAN OR ELEVATION PDF IS LINKED. Ryan, 16 Dec. The builder's floor
-     plan set still has a previous owner's name recoverable under a raster
-     patch, and the elevation set carries redline markup and an inspiration
-     photograph of a different house. The plates on this page are our own
-     drawings, cut from the construction set; the PDFs stay out.
+     plan set has a previous owner's name recoverable under a raster patch,
+     and the elevation set carries redline markup and an inspiration
+     photograph of a different house. The plates here are our own drawings,
+     cut from the construction set by stroke weight.
+
+     THE PHONE RULES AT THE FOOT OF THE STYLE BLOCK ARE LOAD-BEARING. The
+     stock floor row is a flex pair, the name beside the drawing, which left
+     the plan 145px wide on a 390px screen. They stack it, give the drawing
+     the full width and bring the room labels up to 9px. Each plan is also an
+     anchor to a pre-rendered copy with the names baked in, because the
+     labels on the page are HTML and would not travel into an opened JPEG.
 ========================================================================== -->
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
 <title>4314 Dale Ave, Nashville TN 37204 | Eden Grove</title>
 <meta name="description" content="New construction at 4314 Dale Ave, Green Hills, on the grounds of the old Glendale Park zoo. Platinum Reserve, with Eden Grove at Compass.">
 <link rel="icon" href="../../favicon.ico" sizes="any">
@@ -1874,7 +1880,8 @@ blockquote{
     <div class="p-plan__floor">
       <p class="p-plan__name">Main Floor <span>2,994 SF</span></p>
       <div class="p-plan__img">
-        <img src="../../media/dale-plan-1.jpg" alt="Main floor plan, 4314 Dale Ave" loading="lazy" decoding="async">
+        <a class="p-plan__open" href="../../media/dale-plan-1-named.jpg" aria-label="Open the floor plan at full size">
+        <img src="../../media/dale-plan-1.jpg" alt="Main floor plan, 4314 Dale Ave" loading="lazy" decoding="async"></a>
           <span class="p-plan__lab" style="left:25.6%;top:8.6%">Dining</span>
           <span class="p-plan__lab" style="left:9.7%;top:16.6%">Scullery</span>
           <span class="p-plan__lab" style="left:26.6%;top:39.6%">Kitchen</span>
@@ -1892,7 +1899,8 @@ blockquote{
     <div class="p-plan__floor">
       <p class="p-plan__name">Second Floor <span>2,240 SF</span></p>
       <div class="p-plan__img">
-        <img src="../../media/dale-plan-2.jpg" alt="Second floor plan, 4314 Dale Ave" loading="lazy" decoding="async">
+        <a class="p-plan__open" href="../../media/dale-plan-2-named.jpg" aria-label="Open the floor plan at full size">
+        <img src="../../media/dale-plan-2.jpg" alt="Second floor plan, 4314 Dale Ave" loading="lazy" decoding="async"></a>
           <span class="p-plan__lab" style="left:15.3%;top:9.8%">Bedroom 2</span>
           <span class="p-plan__lab" style="left:48.7%;top:15.2%">Open to Below</span>
           <span class="p-plan__lab" style="left:84.0%;top:18.5%">Bedroom 3</span>
@@ -1904,9 +1912,9 @@ blockquote{
       </div>
     </div>
 
-    <p class="p-plan__note">Drawn on our own ground from the construction set as
-       issued, June 2026. Dimensions, finishes and layout are approximate and
-       subject to change.</p>
+    <p class="p-plan__note">Tap a plan to open it at full size. Drawn on our own
+       ground from the construction set as issued, June 2026. Dimensions,
+       finishes and layout are approximate and subject to change.</p>
 
   </div>
 </section>
@@ -1984,6 +1992,8 @@ blockquote{
      over three lines here. It gets the width it needs and no more. */
   .p-plan--big .p-plan__name{max-width:none;white-space:nowrap}
   .p-plan--big .p-plan__name span{white-space:nowrap}
+  .p-plan__open{display:block;line-height:0}
+
   .p-plan--big .p-plan__img{position:relative;display:block;max-width:100%}
   .p-plan--big .p-plan__img img{width:100%;height:auto;display:block}
   .p-plan__lab{position:absolute;transform:translate(-50%,-50%);
@@ -1996,6 +2006,23 @@ blockquote{
   .p-dev{max-width:34rem;margin-inline:auto;text-align:center}
   .p-dev__mark{width:min(100%,15rem);height:auto;margin:0 auto 1.9rem;display:block}
   .p-dev__link{margin-top:1.4rem}
+
+  /* ---- the phone ----
+     The stock floor row is a flex pair, the name beside the drawing. On a
+     390px screen that left the plan 145px wide, which is a thumbnail of a
+     thing nobody can read. It stacks, the drawing takes the whole width, and
+     the labels come up to a size that survives it. Even then a 5,234 sq ft
+     plan on a phone is something you open rather than something you read in
+     place, which is what the anchor is for. */
+  @media (max-width:760px){
+    .p-plan--big .p-plan__floor{flex-direction:column;align-items:stretch;gap:.7rem}
+    .p-plan--big .p-plan__name{white-space:normal}
+    .p-plan--big .p-plan__img{width:100%}
+    .p-plan__lab{font-size:9.5px;letter-spacing:.1em}
+  }
+  @media (max-width:430px){
+    .p-plan__lab{font-size:9px;letter-spacing:.06em}
+  }
 </style>
 
 <footer class="foot">
