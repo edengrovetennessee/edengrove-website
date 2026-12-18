@@ -1389,13 +1389,21 @@ blockquote{
     </button>
   </div>
 
-    <!-- PROPERTY: the rendering film. Drop the YouTube id into RENDER_ID at
-         the foot of this file and give this frame a poster, the same way the
-         progress update works. Until then it holds its own shape and says
-         what is missing. -->
-    <div class="p-film p-film--wide p-film--soon">
-      <div class="p-film__frame"></div>
-      <p class="p-film__cap--soon">Rendering Film to Come</p>
+    <!-- PROPERTY: the rendering film, youtu.be/uJ5fFa5b7uo. The poster is
+         the film's own thumbnail, saved into media/ rather than pulled from
+         i.ytimg.com, so arriving at this page still asks Google for nothing.
+         The first press is what loads the embed. -->
+    <div class="p-film p-film--wide">
+      <div class="p-film__frame">
+        <img src="../../media/dv715-render-poster.jpg" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+        <button class="p-film__play" type="button" id="renderPlay" aria-label="Watch the rendering film for 715 Davis Dr">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <button class="p-film__cap" type="button" id="renderCap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch the Rendering Film
+      </button>
     </div>
 
   </div>
@@ -1909,6 +1917,31 @@ if (film && YT_ID) {
   };
   document.getElementById("filmPlay").addEventListener("click", openFilm);
   document.getElementById("filmCap").addEventListener("click", openFilm);
+}
+
+/* ---- the rendering film ----
+   Its own id and its own frame. The two films are told apart by the
+   modifier on the block rather than by order, so neither can open into
+   the other's frame if the markup is ever reordered. */
+const RENDER_ID = "uJ5fFa5b7uo";
+
+if (film && RENDER_ID) {
+  const openRender = () => {
+    const frame = film.querySelector(".p-film--wide .p-film__frame");
+    if (!frame || frame.querySelector("iframe")) return;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${RENDER_ID}?autoplay=1&rel=0&modestbranding=1`;
+    f.title = "715 Davis Dr \u2014 the renderings";
+    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+    f.allowFullscreen = true;
+    frame.replaceChildren(f);
+    const cap = document.getElementById("renderCap");
+    if (cap) cap.hidden = true;
+  };
+  const rp = document.getElementById("renderPlay");
+  const rc = document.getElementById("renderCap");
+  if (rp) rp.addEventListener("click", openRender);
+  if (rc) rc.addEventListener("click", openRender);
 }
 </script>
 
