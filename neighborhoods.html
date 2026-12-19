@@ -719,6 +719,25 @@ blockquote{
   *{animation:none !important;transition-duration:.01ms !important}
   .reveal{opacity:1}
 }
+
+/* ---------------------- reduced motion, the phone menu ----------------------
+   `.reveal{opacity:1}` above switches the arrival fades off for a visitor who
+   has asked for reduced motion. On a phone `.nav` is also the full screen menu
+   overlay, held shut with `opacity:0` at the same specificity, so that later
+   rule won the cascade: the menu sat open over every page, with
+   `pointer-events:none` it could not be tapped or dismissed, and the page
+   scrolled along behind it. Doubling the class puts the shut state back on
+   top, whatever the source order. */
+@media (max-width:760px){
+  .nav.nav{
+    opacity:0;pointer-events:none;visibility:hidden;
+    transition:opacity .5s var(--rise),visibility 0s linear .5s;
+  }
+  body.menu-open .nav.nav{
+    opacity:1;pointer-events:auto;visibility:visible;
+    transition:opacity .5s var(--rise),visibility 0s;
+  }
+}
 /* ======================= PROPERTIES · PAGE BANNER =======================
    Same furniture as the home hero — bar, media, scrim — but shorter, and the
    title sits in the middle rather than the mark. An interior page should not
