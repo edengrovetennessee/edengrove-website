@@ -984,6 +984,9 @@ blockquote{
    columns it has and how tall they are. */
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A lone 3:2 rendering. Without this it inherits --1's 21/9 and loses the
+   top and bottom of the room. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/2}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
 .p-shot img{
   width:100%;height:100%;object-fit:cover;display:block;
@@ -1597,9 +1600,8 @@ blockquote{
       <a class="p-shot" href="../../media/dv-kit-2.jpg"><img src="../../media/dv-kit-2.jpg" alt="Four seats at the island" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/dv-kit-3.jpg"><img src="../../media/dv-kit-3.jpg" alt="The island and the range wall" loading="lazy" decoding="async"></a>
     </div>
-    <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
+    <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
       <a class="p-shot" href="../../media/dv-kit-4.jpg"><img src="../../media/dv-kit-4.jpg" alt="The kitchen through to the dining room" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/dv-din-2.jpg"><img src="../../media/dv-din-2.jpg" alt="The dining table" loading="lazy" decoding="async"></a>
     </div>
   </div>
 
@@ -1615,9 +1617,8 @@ blockquote{
 
   <div class="p-gal">
     <div class="p-gal__head"><span>Wellness</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2">
+    <div class="p-gal__row p-gal__row--1 p-gal__row--tall">
       <a class="p-shot" href="../../media/dv-wel-1.jpg"><img src="../../media/dv-wel-1.jpg" alt="The gym" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/dv-wel-2.jpg"><img src="../../media/dv-wel-2.jpg" alt="The sauna" loading="lazy" decoding="async"></a>
     </div>
   </div>
 
