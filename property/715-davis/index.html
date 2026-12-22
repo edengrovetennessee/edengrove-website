@@ -1427,50 +1427,30 @@ blockquote{
   </div>
 </section>
 
-<!-- ================================= FILM =================================
-     High in the page on purpose. This estate is not built yet - the
-     specification says Built 2027 - so the one piece of footage that shows
-     it is actually rising should not sit below the half-bath count.
+<!-- ========================== THE RENDERING FILM =========================
+     The film of the finished house, youtu.be/uJ5fFa5b7uo, in a section of
+     its own. It used to share a row with the progress update and the two
+     were read as one thing; they are not. This one is the house as it will
+     be, so it sits high, straight under the narrative.
 
-     The section carries the hidden attribute, so when YT_ID is empty there
-     is no orphaned heading. It loads through youtube-nocookie on click, so
-     nothing is requested from Google until somebody asks for it. -->
-<section class="p-sec p-sec--tight" id="film" hidden aria-labelledby="film-h">
-  <h2 class="p-eyebrow" id="film-h">Film</h2>
-  <div class="p-films">
-  <div class="p-film p-film--portrait">
+     The poster is the film's own thumbnail, saved into media/ rather than
+     pulled from i.ytimg.com, so arriving at this page asks Google for
+     nothing. The first press is what loads the embed. The section carries
+     the hidden attribute, so an empty RENDER_ID leaves no orphaned
+     heading. -->
+<section class="p-sec p-sec--tight" id="renderfilm" hidden aria-labelledby="rf-h">
+  <h2 class="p-eyebrow" id="rf-h">The Rendering Film</h2>
+  <div class="p-film p-film--wide">
     <div class="p-film__frame">
-      <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
-           red maple and the stacked lumber are all in shot. 720x1280, the
-           film's own size, which is exactly 2x the 22rem column. -->
-      <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
-      <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
+      <img src="../../media/dv715-render-poster.jpg" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
+      <button class="p-film__play" type="button" id="renderPlay" aria-label="Watch the rendering film for 715 Davis Dr">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
     </div>
-    <button class="p-film__cap" type="button" id="filmCap">
+    <button class="p-film__cap" type="button" id="renderCap">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      Watch the Progress Update
+      Watch the Rendering Film
     </button>
-  </div>
-
-    <!-- PROPERTY: the rendering film, youtu.be/uJ5fFa5b7uo. The poster is
-         the film's own thumbnail, saved into media/ rather than pulled from
-         i.ytimg.com, so arriving at this page still asks Google for nothing.
-         The first press is what loads the embed. -->
-    <div class="p-film p-film--wide">
-      <div class="p-film__frame">
-        <img src="../../media/dv715-render-poster.jpg" alt="" aria-hidden="true" width="1280" height="720" loading="lazy" decoding="async">
-        <button class="p-film__play" type="button" id="renderPlay" aria-label="Watch the rendering film for 715 Davis Dr">
-          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-        </button>
-      </div>
-      <button class="p-film__cap" type="button" id="renderCap">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Watch the Rendering Film
-      </button>
-    </div>
-
   </div>
 </section>
 
@@ -1682,6 +1662,33 @@ blockquote{
 </section>
 -->
 
+<!-- ========================== THE PROGRESS UPDATE ========================
+     The drone piece of the frame going up. Separated from the rendering
+     film above and moved down here, beside the builder, because this is
+     the house as it actually stands rather than as it is drawn. 720x1280,
+     so the frame is portrait and the column is 22rem.
+
+     The section carries the hidden attribute, so an empty YT_ID leaves no
+     orphaned heading. -->
+<section class="p-sec p-sec--tight" id="film" hidden aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">The Progress Update</h2>
+  <div class="p-film p-film--portrait">
+    <div class="p-film__frame">
+      <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
+           red maple and the stacked lumber are all in shot. 720x1280, the
+           film's own size, which is exactly 2x the 22rem column. -->
+      <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
+      <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" type="button" id="filmCap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Progress Update
+    </button>
+  </div>
+</section>
+
 <!-- ============================ BEHIND THE BUILD ===========================
      PROPERTY: developer, builder, architect, designer. Swap the name, the copy
      and the image (a portrait or the firm's mark, square). Delete a card if a
@@ -1708,7 +1715,7 @@ blockquote{
          than 1,500,000 square feet of completed property behind the name.</p>
       <a class="p-build__link" href="construction/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Construction Excellence
+        Inside the Design
       </a>
       <a class="p-build__link" href="../../developer/liebo-builders/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -2061,14 +2068,16 @@ if (film && YT_ID) {
 }
 
 /* ---- the rendering film ----
-   Its own id and its own frame. The two films are told apart by the
-   modifier on the block rather than by order, so neither can open into
-   the other's frame if the markup is ever reordered. */
+   Its own section, its own id and its own frame, so neither film can open
+   into the other's frame and each section hides itself when its id is
+   empty. */
 const RENDER_ID = "uJ5fFa5b7uo";
 
-if (film && RENDER_ID) {
+const rfilm = document.getElementById("renderfilm");
+if (rfilm && RENDER_ID) {
+  rfilm.hidden = false;
   const openRender = () => {
-    const frame = film.querySelector(".p-film--wide .p-film__frame");
+    const frame = rfilm.querySelector(".p-film--wide .p-film__frame");
     if (!frame || frame.querySelector("iframe")) return;
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${RENDER_ID}?autoplay=1&rel=0&modestbranding=1`;
