@@ -749,6 +749,70 @@ blockquote{
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
 
+/* ------------------------- the plan and its dots -------------------------
+   New classes rather than the .p-plan sheet above: that one is built as a
+   light paper panel, and these drawings carry their own Canopy ground. */
+.p-floor{max-width:82rem;margin:clamp(2.4rem,5vh,3.6rem) auto 0;display:grid;gap:clamp(2.6rem,6vh,4.2rem)}
+.p-floor__sheet{margin:0}
+.p-floor__cap{
+  margin:0 0 clamp(.9rem,2vh,1.3rem);display:flex;align-items:baseline;gap:.9rem;
+  font-family:var(--ui);font-weight:400;color:var(--t2);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);letter-spacing:.24em;text-transform:uppercase;
+}
+.p-floor__cap::after{content:"";flex:1;height:1px;background:var(--line);order:2}
+.p-floor__cap i{font-style:normal;font-weight:300;color:var(--t3);letter-spacing:.14em;text-transform:none;flex:none;order:3}
+/* the wrapper hugs the drawing and nothing else, because the dots are
+   placed as a percentage of it */
+.p-floor__img{position:relative;display:block}
+.p-floor__img img{width:100%;height:auto;display:block}
+/* DOUBLED CLASS: a bare .p-floor__pin loses to the sheet's own anchor rules,
+   which set width:100% and would draw the dot as a brass bar. */
+.p-floor__pin.p-floor__pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  width:.78rem;height:.78rem;border-radius:50%;
+  background:var(--brass);text-decoration:none;
+  box-shadow:0 0 0 .34rem rgba(157,134,93,.16);
+  transition:box-shadow .4s var(--rise),transform .4s var(--rise);
+}
+.p-floor__pin.p-floor__pin::after{content:"";position:absolute;inset:-.9rem}
+.p-floor__pin.p-floor__pin:hover,.p-floor__pin.p-floor__pin:focus-visible{
+  box-shadow:0 0 0 .62rem rgba(157,134,93,.22);
+  transform:translate(-50%,-50%) scale(1.12);outline:none;
+}
+.p-floor__pin.p-floor__pin b{
+  position:absolute;left:50%;top:calc(100% + .62rem);transform:translateX(-50%);
+  white-space:nowrap;font-family:var(--ui);font-weight:400;font-size:.58rem;line-height:1;
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;color:var(--t2);
+  opacity:0;pointer-events:none;transition:opacity .34s var(--rise);
+}
+.p-floor__pin.p-floor__pin:hover b,.p-floor__pin.p-floor__pin:focus-visible b{opacity:1}
+@media (max-width:860px){
+  /* a hover label is no use on a phone, and the dots want more room to be
+     tapped: the ::after target area already gives each one 44px */
+  .p-floor__pin.p-floor__pin b{display:none}
+  .p-floor__pin.p-floor__pin{width:.92rem;height:.92rem}
+}
+/* where a dot lands */
+.p-hl__row:target .p-hl__fig{box-shadow:0 0 0 2px var(--brass)}
+
+/* ---------------------- every rendering, one panel ----------------------- */
+.p-every{max-width:76rem;margin:clamp(1.6rem,4vh,2.4rem) auto 0}
+.p-every > summary{
+  list-style:none;cursor:pointer;display:flex;align-items:center;gap:1rem;
+  padding:clamp(.9rem,2vh,1.2rem) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  font-family:var(--ui);font-weight:400;color:var(--t2);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);letter-spacing:.24em;text-transform:uppercase;
+}
+.p-every > summary::-webkit-details-marker{display:none}
+.p-every > summary::after{
+  content:"";margin-left:auto;width:.44rem;height:.44rem;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translateY(-.1rem);transition:transform .4s var(--rise);
+}
+.p-every[open] > summary::after{transform:rotate(225deg) translateY(-.1rem)}
+.p-every > summary:hover,.p-every > summary:focus-visible{color:var(--brass);outline:none}
+.p-every__body{padding-top:clamp(1.4rem,3vh,2rem)}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition-duration:.01ms !important}
   .reveal{opacity:1}
@@ -1457,35 +1521,6 @@ blockquote{
   </div>
 </section>
 
-<!-- ============================== THE FACTS ============================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="facts-h">
-  <h2 class="p-eyebrow" id="facts-h">Specification</h2>
-  <!-- PROPERTY: the headline figures, then the registry detail -->
-  <p class="p-specs">1 Private Acre<i>&middot;</i>6 Bed<i>&middot;</i>7 Full, 3 Half<i>&middot;</i>8,600 Sq Ft<i>&middot;</i>4-Car Garage</p>
-  <p class="p-specs p-specs--fine">$6,200,000<i>&middot;</i>Built 2027<i>&middot;</i>Two Stories</p>
-</section>
-
-<!-- ============================== AMENITIES ============================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="amen-h">
-  <h2 class="p-eyebrow" id="amen-h">Amenities</h2>
-  <!-- PROPERTY: the amenity list -->
-  <ul class="p-amen">
-      <li>Resort-Style Pool</li>
-      <li>Outdoor Kitchen</li>
-      <li>Screened Porch</li>
-      <li>Sunken Fireplace</li>
-      <li>Chef's Kitchen</li>
-      <li>Butler's Pantry</li>
-      <li>Library</li>
-      <li>Vaulted-Ceiling Office</li>
-      <li>Theater</li>
-      <li>Rec Room</li>
-      <li>Wellness Suite</li>
-      <li>Mother-in-Law Suite</li>
-      <li>Four-Car Garage</li>
-  </ul>
-</section>
-
 <!-- ============================= THE RENDERINGS ==========================
      PROPERTY: the walk through. One rendering and the paragraph about it,
      the picture changing sides as the page goes down, same component as
@@ -1494,7 +1529,7 @@ blockquote{
      specification above, never from the picture alone.
      ===================================================================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="hl-h">
-  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>
+  <h2 class="p-eyebrow" id="hl-h">Inside the Design</h2>
   <div class="p-hl">
     <div class="p-hl__row" id="hl-arrival">
       <figure class="p-hl__fig">
@@ -1562,6 +1597,43 @@ blockquote{
   </div>
 </section>
 
+<!-- ================================ THE PLAN ===============================
+     PROPERTY: the two sheets, traced off the construction set and redrawn on
+     our own ground. Dimension chains, the column grid, the ceiling tag boxes
+     and the architect's lettering are all off; what is left is the house.
+
+     THE DOTS ARE THE JOIN. Each one sits at the architect's own label
+     position and points at the room's row in Inside the Design above, so the
+     plan and the renderings are one thing rather than two sections. They are
+     plain anchors, so they work with no script at all; :target rings the
+     frame when you land on it.
+     ====================================================================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="plan-h">
+  <h2 class="p-eyebrow" id="plan-h">The Plan</h2>
+  <div class="p-floor">
+    <div class="p-floor__sheet">
+      <p class="p-floor__cap">First Floor<i>Press a dot for the rendering</i></p>
+      <div class="p-floor__img">
+        <img src="../../media/dv715-plan-1.jpg" alt="First floor plan of 715 Davis Dr" width="2000" height="1329" loading="lazy" decoding="async">
+        <a class="p-floor__pin" style="left:45.89%;top:46.37%" href="#hl-kitchen" aria-label="Kitchen, see the rendering"><b>Kitchen</b></a>
+        <a class="p-floor__pin" style="left:63.29%;top:46.37%" href="#hl-great" aria-label="Living, see the rendering"><b>Living</b></a>
+        <a class="p-floor__pin" style="left:88.33%;top:21.39%" href="#hl-primary" aria-label="Primary Bedroom, see the rendering"><b>Primary Bedroom</b></a>
+        <a class="p-floor__pin" style="left:60.44%;top:69.54%" href="#hl-entry" aria-label="Foyer, see the rendering"><b>Foyer</b></a>
+        <a class="p-floor__pin" style="left:48.7%;top:81.42%" href="#hl-porch" aria-label="Covered Porch, see the rendering"><b>Covered Porch</b></a>
+      </div>
+    </div>
+    <div class="p-floor__sheet">
+      <p class="p-floor__cap">Lower Level<i>Press a dot for the rendering</i></p>
+      <div class="p-floor__img">
+        <img src="../../media/dv715-plan-2.jpg" alt="Lower level plan of 715 Davis Dr" width="2000" height="1309" loading="lazy" decoding="async">
+        <a class="p-floor__pin" style="left:44.23%;top:29.37%" href="#hl-lower" aria-label="Gym, see the rendering"><b>Gym</b></a>
+        <a class="p-floor__pin" style="left:53.67%;top:54.53%" href="#hl-lower" aria-label="Recreation, see the rendering"><b>Recreation</b></a>
+        <a class="p-floor__pin" style="left:64.69%;top:56.92%" href="#hl-lower" aria-label="Bar, see the rendering"><b>Bar</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- =============================== GALLERIES =============================
      PROPERTY: every image. Grouped by room so a visitor can find what they
      came for; loading="lazy" so only the first row costs anything on arrival. -->
@@ -1571,6 +1643,14 @@ blockquote{
     <!-- PROPERTY: remove this line once the house is photographed -->
     <p class="p-gal__note">Renderings &middot; Completing Summer 2027</p>
   </div>
+
+  <!-- ONE PANEL, NOT SEVEN. The rooms inside still open and close on their
+       own through gallery.js; this is the single door into all of them, so
+       the page does not hand a visitor seven closed drawers in a row. The
+       frames inside are lazy, so a shut panel costs nothing on arrival. -->
+  <details class="p-every">
+    <summary><span>Every rendering</span></summary>
+    <div class="p-every__body">
 
   <div class="p-gal">
     <div class="p-gal__head"><span>Exteriors</span><i></i></div>
@@ -1638,56 +1718,37 @@ blockquote{
     </div>
   </div>
 
-</section>
-
-<!-- ===================== FLOOR PLAN - OFF FOR NOW =========================
-     Ryan, 29 Oct 2026: take the plan sheets down for the moment. Commented
-     rather than deleted, and media/dv-plan-1.jpg and dv-plan-2.jpg are both
-     still in the repo, so putting it back is removing this wrapper.
-     ====================================================================== -->
-<!--
-<section class="p-plan" aria-labelledby="plan-h">
-  <h2 class="p-eyebrow" id="plan-h">Floor Plan</h2>
-  <div class="p-plans">
-    <figure class="p-plan__sheet">
-      <a href="../../media/dv-plan-1.jpg">
-        <img src="../../media/dv-plan-1.jpg" alt="First floor plan" loading="lazy" decoding="async">
-      </a>
-    </figure>
-    <figure class="p-plan__sheet">
-      <a href="../../media/dv-plan-2.jpg">
-        <img src="../../media/dv-plan-2.jpg" alt="Basement plan" loading="lazy" decoding="async">
-      </a>
-    </figure>
-  </div>
-</section>
--->
-
-<!-- ========================== THE PROGRESS UPDATE ========================
-     The drone piece of the frame going up. Separated from the rendering
-     film above and moved down here, beside the builder, because this is
-     the house as it actually stands rather than as it is drawn. 720x1280,
-     so the frame is portrait and the column is 22rem.
-
-     The section carries the hidden attribute, so an empty YT_ID leaves no
-     orphaned heading. -->
-<section class="p-sec p-sec--tight" id="film" hidden aria-labelledby="film-h">
-  <h2 class="p-eyebrow" id="film-h">The Progress Update</h2>
-  <div class="p-film p-film--portrait">
-    <div class="p-film__frame">
-      <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
-           red maple and the stacked lumber are all in shot. 720x1280, the
-           film's own size, which is exactly 2x the 22rem column. -->
-      <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
-      <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-      </button>
     </div>
-    <button class="p-film__cap" type="button" id="filmCap">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      Watch the Progress Update
-    </button>
-  </div>
+  </details>
+</section>
+
+<!-- ============================== THE FACTS ============================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="facts-h">
+  <h2 class="p-eyebrow" id="facts-h">Specification</h2>
+  <!-- PROPERTY: the headline figures, then the registry detail -->
+  <p class="p-specs">1 Private Acre<i>&middot;</i>6 Bed<i>&middot;</i>7 Full, 3 Half<i>&middot;</i>8,600 Sq Ft<i>&middot;</i>4-Car Garage</p>
+  <p class="p-specs p-specs--fine">$6,200,000<i>&middot;</i>Built 2027<i>&middot;</i>Two Stories</p>
+</section>
+
+<!-- ============================== AMENITIES ============================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="amen-h">
+  <h2 class="p-eyebrow" id="amen-h">Amenities</h2>
+  <!-- PROPERTY: the amenity list -->
+  <ul class="p-amen">
+      <li>Resort-Style Pool</li>
+      <li>Outdoor Kitchen</li>
+      <li>Screened Porch</li>
+      <li>Sunken Fireplace</li>
+      <li>Chef's Kitchen</li>
+      <li>Butler's Pantry</li>
+      <li>Library</li>
+      <li>Vaulted-Ceiling Office</li>
+      <li>Theater</li>
+      <li>Rec Room</li>
+      <li>Wellness Suite</li>
+      <li>Mother-in-Law Suite</li>
+      <li>Four-Car Garage</li>
+  </ul>
 </section>
 
 <!-- ============================ BEHIND THE BUILD ===========================
@@ -1723,6 +1784,33 @@ blockquote{
         Liebo Builders Projects
       </a>
     </div>
+  </div>
+</section>
+
+<!-- ========================== THE PROGRESS UPDATE ========================
+     The drone piece of the frame going up. Separated from the rendering
+     film above and moved down here, beside the builder, because this is
+     the house as it actually stands rather than as it is drawn. 720x1280,
+     so the frame is portrait and the column is 22rem.
+
+     The section carries the hidden attribute, so an empty YT_ID leaves no
+     orphaned heading. -->
+<section class="p-sec p-sec--tight" id="film" hidden aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">The Progress Update</h2>
+  <div class="p-film p-film--portrait">
+    <div class="p-film__frame">
+      <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
+           red maple and the stacked lumber are all in shot. 720x1280, the
+           film's own size, which is exactly 2x the 22rem column. -->
+      <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
+      <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" type="button" id="filmCap">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Progress Update
+    </button>
   </div>
 </section>
 
