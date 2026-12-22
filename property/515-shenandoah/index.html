@@ -1228,12 +1228,23 @@ blockquote{
 .p-partner__more > div{overflow:hidden}
 .p-partner__more[data-on]{grid-template-rows:1fr}
 .p-partner__toggle{
-  margin-top:1.5rem;padding:0;border:0;background:none;cursor:pointer;
+  width:100%;margin-top:1.2rem;padding:.7rem 0 0;border:0;border-top:1px solid var(--line);
+  background:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;text-align:left;
   font-family:var(--ui);font-weight:300;font-size:.58rem;
   letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;
   color:var(--brass);transition:color .3s var(--rise);
 }
+/* the chevron turns over when the card is open. A span rather than a glyph,
+   so it owns its own box and cannot inherit a rule meant for the card. */
+.p-partner__toggle i{
+  margin-left:auto;flex:0 0 auto;width:.42rem;height:.42rem;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translate(-.08rem,-.08rem);
+  transition:transform .4s var(--rise);
+}
+.p-partner__toggle[aria-expanded="true"] i{transform:rotate(-135deg) translate(-.08rem,-.08rem)}
 .p-partner__toggle:hover,.p-partner__toggle:focus-visible{color:#fff;outline:none}
+@media (prefers-reduced-motion:reduce){ .p-partner__toggle i{transition:none} }
 @media (prefers-reduced-motion:reduce){ .p-partner__more{transition:none} }
 
 /* ---- agents ---- */
@@ -1767,73 +1778,100 @@ blockquote{
     <div class="p-partner">
       <p class="p-partner__role">Builder</p>
       <p class="p-partner__name">PW Estates</p>
-      <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
-         strong foundation in faith, family, and service. A proud graduate of
-         Ole Miss, Chase began his professional journey as a real estate agent
-         before transitioning into the building industry, where he spent four
-         years gaining hands-on experience in construction and development.</p>
+      <!-- EVERY WORD IS BEHIND THE CONTROL. The card used to open with a
+           paragraph and offer Read More for the rest, which made four cards
+           into four walls of text before a visitor had chosen to read any of
+           them. Role and name stay out so the choice can be made. -->
       <div class="p-partner__more" id="bio-builder"><div>
+        <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
+           strong foundation in faith, family, and service. A proud graduate of
+           Ole Miss, Chase began his professional journey as a real estate agent
+           before transitioning into the building industry, where he spent four
+           years gaining hands-on experience in construction and development.</p>
         <p>Now combining both worlds, Chase brings a unique perspective to real
-           estate &mdash; blending sales expertise with deep construction
-           knowledge to help clients make smart, informed decisions. He&rsquo;s
-           driven by a passion for people and a commitment to excellence in
-           everything he does.</p>
+             estate &mdash; blending sales expertise with deep construction
+             knowledge to help clients make smart, informed decisions. He&rsquo;s
+             driven by a passion for people and a commitment to excellence in
+             everything he does.</p>
         <p>Chase is happily married to his wife, Halle, and they share life with
-           their two German Shepherds, Emma and Ethel. Outside of work, he&rsquo;s
-           big into fitness, golf, and travel. He also serves as a dedicated
-           volunteer with Team Zeal at Zeal Church, where his faith and community
-           values continue to guide his life and career.</p>
+             their two German Shepherds, Emma and Ethel. Outside of work, he&rsquo;s
+             big into fitness, golf, and travel. He also serves as a dedicated
+             volunteer with Team Zeal at Zeal Church, where his faith and community
+             values continue to guide his life and career.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <p class="p-partner__role">Architect</p>
       <p class="p-partner__name">Andrew King</p>
-      <p>Andrew King is a Nashville-based luxury home architect with more than
-         fifteen years of practice in high-end custom residential design.</p>
+      <!-- EVERY WORD IS BEHIND THE CONTROL. The card used to open with a
+           paragraph and offer Read More for the rest, which made four cards
+           into four walls of text before a visitor had chosen to read any of
+           them. Role and name stay out so the choice can be made. -->
       <div class="p-partner__more" id="bio-architect"><div>
+        <p>Andrew King is a Nashville-based luxury home architect with more than
+           fifteen years of practice in high-end custom residential design.</p>
         <p>His work &mdash; featured in <em>Architectural Digest</em> &mdash; is
-           recognized for the unhurried, site-responsive sensibility that
-           distinguishes true estate architecture from production luxury: rooms
-           scaled to how owners actually live, fa&ccedil;ades calibrated to
-           neighborhood character, and a design discipline that earns its budget
-           at every stage.</p>
+             recognized for the unhurried, site-responsive sensibility that
+             distinguishes true estate architecture from production luxury: rooms
+             scaled to how owners actually live, fa&ccedil;ades calibrated to
+             neighborhood character, and a design discipline that earns its budget
+             at every stage.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <p class="p-partner__role">Interior Design</p>
       <p class="p-partner__name">CG Studios</p>
-      <p>Owner and principal designer of CG Studios. A northwest soul
-         born and raised in Seattle, Washington, Carli has been practicing
-         interior design in the Nashville area since graduating with a B.S. in
-         Interior Design from Abilene Christian University in 2017.</p>
+      <!-- EVERY WORD IS BEHIND THE CONTROL. The card used to open with a
+           paragraph and offer Read More for the rest, which made four cards
+           into four walls of text before a visitor had chosen to read any of
+           them. Role and name stay out so the choice can be made. -->
       <div class="p-partner__more" id="bio-design"><div>
+        <p>Owner and principal designer of CG Studios. A northwest soul
+           born and raised in Seattle, Washington, Carli has been practicing
+           interior design in the Nashville area since graduating with a B.S. in
+           Interior Design from Abilene Christian University in 2017.</p>
         <p>Her professional experience includes everything from architecture and
-           space planning, to interior selections during construction, to
-           styling with furniture and accessories. She has collaborated with
-           clients and builders to design luxury homes in the greater Nashville
-           area and beyond throughout the United States in her time as a
-           designer.</p>
+             space planning, to interior selections during construction, to
+             styling with furniture and accessories. She has collaborated with
+             clients and builders to design luxury homes in the greater Nashville
+             area and beyond throughout the United States in her time as a
+             designer.</p>
         <p>Carli loves the entirety of the design process and how each part
-           plays an integral role in creating the perfect space for her clients.
-           Her personal style can be described as &ldquo;Warm and
-           Organic&rdquo;, marrying natural textures and tones with clean lines
-           and balanced minimalism. Her ideal space is inspired by Pacific
-           Northwest and Nordic landscapes and cultures.</p>
+             plays an integral role in creating the perfect space for her clients.
+             Her personal style can be described as &ldquo;Warm and
+             Organic&rdquo;, marrying natural textures and tones with clean lines
+             and balanced minimalism. Her ideal space is inspired by Pacific
+             Northwest and Nordic landscapes and cultures.</p>
         <p>CG loves neutrals as the main palette for a space, complemented with
-           subtle pops of color and moody motifs as needed for the perfect
-           amount of personality. What she loves most about interior design is
-           the opportunity to get to know her clients and create beautiful
-           spaces that fit their lifestyles and personalities.</p>
+             subtle pops of color and moody motifs as needed for the perfect
+             amount of personality. What she loves most about interior design is
+             the opportunity to get to know her clients and create beautiful
+             spaces that fit their lifestyles and personalities.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-design">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-design">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <p class="p-partner__role">Landscape Architecture</p>
       <p class="p-partner__name">The Addison Group</p>
-      <p>The grounds at 515 Shenandoah, including the planting and the pool and
-         spa surround.</p>
+      <!-- EVERY WORD IS BEHIND THE CONTROL. The card used to open with a
+           paragraph and offer Read More for the rest, which made four cards
+           into four walls of text before a visitor had chosen to read any of
+           them. Role and name stay out so the choice can be made. -->
+      <div class="p-partner__more" id="bio-landscape"><div>
+        <p>The grounds at 515 Shenandoah, including the planting and the pool and
+           spa surround.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-landscape">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </section>
@@ -2242,11 +2280,14 @@ if (accessForm) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN, AND ONLY THE SPAN CHANGES. Writing to the button's
+  // textContent would take the chevron with it.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 
