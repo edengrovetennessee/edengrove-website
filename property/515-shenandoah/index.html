@@ -950,6 +950,25 @@ blockquote{
   filter:blur(30px) saturate(.8) brightness(.48);transform:scale(1.08);
 }
 .p-band__back::after{content:"";position:absolute;inset:0;background:rgba(20,23,15,.34)}
+/* the band with nothing in it yet: a held place, not a broken one. No fill,
+   so it never reads as a frame that failed to load. */
+/* DOUBLED CLASS. The phone rule for .p-band below sets aspect-ratio:auto,
+   it is declared later, and a single class here ties with it and loses, which
+   collapsed the held place to the height of its own caption. */
+.p-band--soon.p-band--soon{
+  background:none;border:1px solid var(--line);
+  aspect-ratio:16/9;display:grid;place-items:center;
+}
+.p-band__soon{
+  margin:0;text-align:center;font-family:var(--ui);font-weight:300;color:var(--t2);
+  font-size:clamp(.62rem,.58rem + .14vw,.7rem);
+  letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;
+}
+.p-band__soon i{
+  display:block;margin-top:.9rem;font-style:normal;color:var(--t3);
+  font-size:.58rem;letter-spacing:.22em;text-indent:.22em;
+}
+@media (max-width:760px){ .p-band--soon.p-band--soon{aspect-ratio:4/3;max-width:none} }
 /* the column takes its height from the band and its width from its own
    shape, so the film is never cropped */
 .p-reel--band{position:relative;height:100%;width:auto;margin:0}
@@ -1539,25 +1558,18 @@ blockquote{
 <section class="p-sec p-sec--tight" aria-labelledby="film-h">
   <h2 class="p-eyebrow" id="film-h">Film</h2>
 
-  <!-- PROPERTY: the rendering film, 1080x1920. It leads the section because
-       it is the finished house; the aerial below it is the site as it stands.
-       Same .p-reel component as that one, so the observer that starts a reel
-       on arrival and the sound button that mutes the others both pick it up
-       with no new script. -->
-  <div class="p-band">
-    <div class="p-band__back" style="background-image:url(../../media/sh-render-poster.jpg)" aria-hidden="true"></div>
-    <figure class="p-reel p-reel--band">
-      <video id="renderfilm" playsinline muted loop preload="none"
-             poster="../../media/sh-render-poster.jpg"
-             aria-label="Rendering film of 515 Shenandoah Dr">
-        <source src="../../media/sh-render-9x16.mp4" type="video/mp4">
-      </video>
-      <button class="p-reel__sound" type="button" aria-pressed="false"
-              aria-label="Unmute this film" data-sound="renderfilm">
-        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
-        <svg class="on"  viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      </button>
-    </figure>
+  <!-- PROPERTY: THE RENDERING FILM IS NOT MADE YET. 22 Dec 2026: the file
+       that went in here, Shendoh-Drive-9x16-exteriors.mp4, turned out to be
+       the same drone aerial already playing below it, frame for frame, so it
+       came out along with its poster.
+
+       The band stays, empty, so the place is held and the page says plainly
+       what is coming rather than quietly pretending the house has no film.
+       When the real one arrives it is a 9:16 that drops straight into this
+       frame: put the figure back, give it the poster, and remove --soon. The
+       backdrop rule below is still in the sheet, waiting for it. -->
+  <div class="p-band p-band--soon">
+    <p class="p-band__soon">The Rendering Film<i>In production</i></p>
   </div>
 
   <div class="p-duo">
