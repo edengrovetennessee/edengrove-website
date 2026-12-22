@@ -1291,6 +1291,22 @@ blockquote{
   padding:.95rem 2.1rem;transition:background-color .4s var(--rise),border-color .4s var(--rise),color .4s var(--rise);
 }
 .p-form button:hover{background:var(--brass);border-color:var(--brass);color:#14170F}
+/* ---- follow the build ----
+   One field, so the form is a single line on a desktop and still legible on
+   a phone. The honeypot is off screen rather than display:none, because a
+   bot that reads styles skips what is not rendered. */
+.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.p-form--one button{justify-self:end}
+@media (max-width:520px){
+  .p-form--one{grid-template-columns:1fr}
+  .p-form--one button{justify-self:start}
+}
+.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms{
+  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
+}
+.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
+.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
 .p-note{
   margin:1.2rem 0 0;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--brass);opacity:0;transition:opacity .4s var(--rise);
@@ -1822,6 +1838,46 @@ blockquote{
   </div>
 </section>
 
+<!-- ============================= FOLLOW THE BUILD ==========================
+     PROPERTY: the project's own list. The house completes in February 2027,
+     so most of the people who care about it today will not be buying it
+     today; this is the one thing on the page that asks them for a way to
+     keep talking.
+
+     Same Worker and the same contract as the 715 Davis timeline: origin
+     locked, throttled, honeypot thrown away server side, and the topic is
+     what tells the inbox which list a sign-up belongs to.
+
+     ⚠ IT MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED. Every
+     path that is not a confirmed 200 says so and gives an address to write
+     to instead. The inquiry form at the foot of this page is still unwired
+     and still says so; this one is live.
+     ====================================================================== -->
+<section class="p-sec p-sec--tight" id="follow" aria-labelledby="follow-h">
+  <h2 class="p-eyebrow" id="follow-h">Follow the Build</h2>
+  <div class="p-lede">
+    <p>The house completes in February 2027. Leave your email and you will get
+       each update as it goes out: the renderings as they are released, the
+       milestones on site, and the week it comes to market.</p>
+  </div>
+
+  <form class="p-form p-form--one" id="followForm" novalidate>
+    <label class="visually-hidden" for="followEmail">Email address</label>
+    <input id="followEmail" name="email" type="email" placeholder="Enter your email"
+           autocomplete="email" required>
+    <div class="p-hp" aria-hidden="true">
+      <label for="followWebsite">Website</label>
+      <input id="followWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit">Follow</button>
+  </form>
+
+  <p class="p-terms p-lede">We will use it for these updates and nothing else.
+     See our <a href="../../privacy.html">Privacy Policy</a> and
+     <a href="../../terms.html">Terms</a>.</p>
+  <p class="p-note p-lede" id="followNote" role="status"></p>
+</section>
+
 <!-- ================================ LOCATION ============================== -->
 <section class="p-sec" aria-labelledby="hood-h">
   <h2 class="p-eyebrow" id="hood-h">Brentwood</h2>
@@ -1987,6 +2043,57 @@ blockquote{
 /* ---- inquiry form ----
    No endpoint yet, so it says so rather than showing a thank-you for a message
    that was never sent. */
+/* ---- follow the build ----
+   The one path that shows a thank-you is a confirmed 200 with ok:true. Every
+   other path, including an offline browser, says it did not go through and
+   gives somewhere to write instead. */
+const FOLLOW_ENDPOINT = "https://dashboard.edengrovetennessee.com/__contact";
+
+const followForm = document.getElementById("followForm");
+if (followForm) {
+  const fnote = document.getElementById("followNote");
+  const fbtn  = followForm.querySelector("button[type=submit]");
+  const fsay  = msg => { fnote.textContent = msg; fnote.setAttribute("data-on", ""); };
+
+  followForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(followForm));
+    const email = String(data.email || "").trim();
+    if (!email || !email.includes("@")) return fsay("Please add an email address.");
+
+    data.name    = "Project updates sign-up";
+    data.topic   = "515 Shenandoah project updates";
+    data.message = "Sign-up from the 515 Shenandoah property page.";
+
+    fbtn.disabled = true;
+    const was = fbtn.textContent;
+    fbtn.textContent = "Sending";
+    fsay("Sending\u2026");
+
+    try {
+      const res = await fetch(FOLLOW_ENDPOINT, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        followForm.reset();
+        fsay("You are on the list \u2014 the next update comes to you.");
+        fbtn.textContent = "Done";
+        return;                      // leave it disabled: one sign-up per visit
+      }
+      fsay(out.error || "That did not go through. Please email " +
+                        "connect@edengrovetennessee.com and we will add you.");
+    } catch {
+      fsay("That did not go through \u2014 you may be offline. Please email " +
+           "connect@edengrovetennessee.com and we will add you.");
+    }
+    fbtn.disabled = false;
+    fbtn.textContent = was;
+  });
+}
+
 const enq = document.getElementById("enqForm");
 if (enq) {
   const note = document.getElementById("enqNote");
