@@ -1579,42 +1579,19 @@ blockquote{
   </div>
 </section>
 
-<!-- ================================ THE PLAN ===============================
-     PROPERTY: the two sheets, traced off the construction set and redrawn on
-     our own ground. Dimension chains, the column grid, the ceiling tag boxes
-     and the architect's lettering are all off; what is left is the house.
+<!-- ============================== THE PLAN - OFF ==========================
+     Ryan, 22 Dec 2026: take the plans off, he does not love them.
 
-     THE DOTS ARE THE JOIN. Each one sits at the architect's own label
-     position and points at the room's row in Inside the Design above, so the
-     plan and the renderings are one thing rather than two sections. They are
-     plain anchors, so they work with no script at all; :target rings the
-     frame when you land on it.
+     The section went in at 019c76f with both floors and eight brass pins
+     wired to the walk-through rows. Nothing else was removed with it: the
+     drawings are still media/dv715-plan-1.jpg and dv715-plan-2.jpg, the
+     .p-floor rules are still in the sheet above, and every pin position is
+     in that commit. Putting it back is reverting this one.
+
+     The walk-through rows keep their ids (hl-arrival, hl-entry, hl-great,
+     hl-kitchen, hl-primary, hl-lower, hl-porch) so anything that linked to
+     a room still lands.
      ====================================================================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="plan-h">
-  <h2 class="p-eyebrow" id="plan-h">The Plan</h2>
-  <div class="p-floor">
-    <div class="p-floor__sheet">
-      <p class="p-floor__cap">First Floor<i>Press a dot for the rendering</i></p>
-      <div class="p-floor__img">
-        <img src="../../media/dv715-plan-1.jpg" alt="First floor plan of 715 Davis Dr" width="2000" height="1329" loading="lazy" decoding="async">
-        <a class="p-floor__pin" style="left:45.89%;top:46.37%" href="#hl-kitchen" aria-label="Kitchen, see the rendering"><b>Kitchen</b></a>
-        <a class="p-floor__pin" style="left:63.29%;top:46.37%" href="#hl-great" aria-label="Living, see the rendering"><b>Living</b></a>
-        <a class="p-floor__pin" style="left:88.33%;top:21.39%" href="#hl-primary" aria-label="Primary Bedroom, see the rendering"><b>Primary Bedroom</b></a>
-        <a class="p-floor__pin" style="left:60.44%;top:69.54%" href="#hl-entry" aria-label="Foyer, see the rendering"><b>Foyer</b></a>
-        <a class="p-floor__pin" style="left:48.7%;top:81.42%" href="#hl-porch" aria-label="Covered Porch, see the rendering"><b>Covered Porch</b></a>
-      </div>
-    </div>
-    <div class="p-floor__sheet">
-      <p class="p-floor__cap">Lower Level<i>Press a dot for the rendering</i></p>
-      <div class="p-floor__img">
-        <img src="../../media/dv715-plan-2.jpg" alt="Lower level plan of 715 Davis Dr" width="2000" height="1309" loading="lazy" decoding="async">
-        <a class="p-floor__pin" style="left:44.23%;top:29.37%" href="#hl-lower" aria-label="Gym, see the rendering"><b>Gym</b></a>
-        <a class="p-floor__pin" style="left:53.67%;top:54.53%" href="#hl-lower" aria-label="Recreation, see the rendering"><b>Recreation</b></a>
-        <a class="p-floor__pin" style="left:64.69%;top:56.92%" href="#hl-lower" aria-label="Bar, see the rendering"><b>Bar</b></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- =============================== RENDERINGS =============================
      PROPERTY: every rendering, as one contact sheet.
