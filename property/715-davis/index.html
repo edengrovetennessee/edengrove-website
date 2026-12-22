@@ -703,6 +703,52 @@ blockquote{
   .foot__cols .foot__list li{margin-bottom:.8rem}
 }
 
+/* ------------------------- the walk-through ------------------------------
+   Lifted from 1306 Clifton, where a rendering and the paragraph about it
+   sit side by side and the picture changes sides every other row. The
+   gallery below is still the whole set; this is the walk through.
+
+   DOUBLED CLASSES throughout, as on Clifton: the even-row rule and the two
+   shape modifiers have to beat each other in a fixed order, and a single
+   class would be at the mercy of whatever is declared after it. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+  scroll-margin-top:clamp(2rem,9vh,5rem);
+}
+/* `order` moves where the picture is drawn, not which track it lands in, so
+   the tracks swap with it or the right hand picture comes out a third
+   smaller than the rows either side of it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr suits a 16:9 frame; a
+   3:2 given the same column runs tall and strands the writing in air
+   beside it. Three classes, so both the odd and the even form hold. */
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
+
 @media (prefers-reduced-motion:reduce){
   *{animation:none !important;transition-duration:.01ms !important}
   .reveal{opacity:1}
@@ -1455,6 +1501,82 @@ blockquote{
       <li>Mother-in-Law Suite</li>
       <li>Four-Car Garage</li>
   </ul>
+</section>
+
+<!-- ============================= THE RENDERINGS ==========================
+     PROPERTY: the walk through. One rendering and the paragraph about it,
+     the picture changing sides as the page goes down, same component as
+     1306 Clifton. The gallery below is still the whole set; this is the
+     route through the house. Facts here come from the narrative and the
+     specification above, never from the picture alone.
+     ===================================================================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="hl-h">
+  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>
+  <div class="p-hl">
+    <div class="p-hl__row" id="hl-arrival">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-hero.jpg" alt="The front elevation of 715 Davis Dr, limestone between stained board and batten" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The arrival</p>
+        <p class="p-hl__p">Limestone through the middle of the house with stained board and batten either side of it, and an arched door set into the stone. The garage wing is held back on the left, so the entry is the first thing you see from the drive.</p>
+      </div>
+    </div>
+    <div class="p-hl__row p-hl__row--sq" id="hl-entry">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-foy-1.jpg" alt="The entry at 715 Davis Dr, herringbone oak under a barrel ceiling" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The entry</p>
+        <p class="p-hl__p">A barrel ceiling in stained wood over herringbone oak, and an arched window wall at the end of it looking straight through to the back lawn. Everything else in the room is kept quiet, because the window is what you walk toward.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-great">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-liv-2.jpg" alt="The great room at 715 Davis Dr, vaulted to the beams" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The great room</p>
+        <p class="p-hl__p">Vaulted to the beams, with a linear fireplace under a walnut panel and windows down both walls. It stays open to the kitchen at one end, so the middle of the house reads as one room rather than three.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-kitchen">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-kit-2.jpg" alt="The kitchen at 715 Davis Dr, the range in a stone arch under a brass hood" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The kitchen</p>
+        <p class="p-hl__p">The range sits in an arched alcove lined in the same stone as the counters, with a brass hood in the middle of it. Four seats at the island, Sub-Zero appliances, cabinetry run to the ceiling, and the butler&rsquo;s pantry through the door beside it.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-primary">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-pri-1.jpg" alt="The primary bedroom at 715 Davis Dr, vaulted with a stone fireplace wall" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary suite</p>
+        <p class="p-hl__p">Vaulted in stained wood, with a long fire set into a stone chimney and windows down two walls. There is room for a sitting area at the window without crowding the bed, and the suite carries two separate closets, heated floors, an oversized soaking tub and a spa-like shower.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-lower">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-rec-1.jpg" alt="The rec room at 715 Davis Dr, with a bar and a pool table" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The lower level</p>
+        <p class="p-hl__p">The bar and the pool table at one end, the lounge at the other, and a glass wall that gives the floor real daylight. The theater and the wellness suite open off the same hall, and the flex room is drawn here as a golf simulator.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-porch">
+      <figure class="p-hl__fig">
+        <img src="../../media/dv-out-1.jpg" alt="The screened porch at 715 Davis Dr, open to the outdoor kitchen and the pool" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The porch and the pool</p>
+        <p class="p-hl__p">Bifold doors fold the screened porch open to the outdoor kitchen, and the arch at the end frames the pool. The fireplace sits at the far end of the porch, so the room keeps working once the evenings turn.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- =============================== GALLERIES =============================
