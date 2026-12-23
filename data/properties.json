@@ -146,7 +146,35 @@
       "sqft_exact": null,
       "story": null,
       "film": null,
-      "gallery": null,
+      "gallery": [
+        {
+          "room": "The Property",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "dm-aerial-wide.jpg",
+                  "2495 Deer Meadow Ln: the house, the drive and the fence line from the air at dusk"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "dm-aerial.jpg",
+                  "2495 Deer Meadow Ln: the terrace and the lit drive from above"
+                ],
+                [
+                  "dm-day.jpg",
+                  "2495 Deer Meadow Ln: the cedar elevation in daylight"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "features": null,
       "team": [
         {

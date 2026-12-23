@@ -1988,6 +1988,28 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================ GALLERY ===============================
+     Rooms and rows from data/properties.json. gallery.js rebuilds this into
+     a contact sheet with a viewer; with that file missing it stays rooms,
+     frames, and a click that opens the picture. -->
+<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
+  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
+  <div class="p-lede">
+    <p class="p-gal__note">Renderings</p>
+  </div>
+
+  <div class="p-gal">
+    <div class="p-gal__head"><span>The Property</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1">
+      <a class="p-shot" href="../../media/dm-aerial-wide.jpg"><img src="../../media/dm-aerial-wide.jpg" alt="2495 Deer Meadow Ln: the house, the drive and the fence line from the air at dusk" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/dm-aerial.jpg"><img src="../../media/dm-aerial.jpg" alt="2495 Deer Meadow Ln: the terrace and the lit drive from above" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/dm-day.jpg"><img src="../../media/dm-day.jpg" alt="2495 Deer Meadow Ln: the cedar elevation in daylight" loading="lazy" decoding="async"></a>
+    </div>
+  </div>
+</section>
+
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
@@ -2328,6 +2350,8 @@ addEventListener("keydown", e => {
   } else if (document.body.classList.contains("menu-open")) closeMenu();
 });
 </script>
+
+<script defer src="../../gallery.js"></script>
 
 <script>
 /* The follow-the-build signup. One endpoint for every property; the topic
