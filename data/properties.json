@@ -908,6 +908,209 @@
     },
     {
       "slug": "804-wilson-pike",
+      "gallery": [
+        {
+          "room": "The Entry",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-foyer.jpg",
+                  "804 Wilson Pike: the foyer, the stair and the steel door to the garden"
+                ],
+                [
+                  "wp804-entry-gallery.jpg",
+                  "804 Wilson Pike: the entry gallery, looking through to the great room"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-stair-landing.jpg",
+                  "804 Wilson Pike: the stair landing under the two storey window"
+                ],
+                [
+                  "wp804-gallery-foyer.jpg",
+                  "804 Wilson Pike: the gallery looking back to the foyer"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Great Room",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-great-room.jpg",
+                  "804 Wilson Pike: the great room fireplace between its bookcases"
+                ],
+                [
+                  "wp804-great-room-kitchen.jpg",
+                  "804 Wilson Pike: the great room, open to the kitchen and the pool beyond"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Kitchen",
+          "rows": [
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "wp804-kitchen-great-room.jpg",
+                  "804 Wilson Pike: the kitchen island looking through to the great room"
+                ],
+                [
+                  "wp804-kitchen-island.jpg",
+                  "804 Wilson Pike: the island under the vaulted ceiling, seating ten"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-kitchen-range.jpg",
+                  "804 Wilson Pike: the range wall in walnut, with the fluted island"
+                ],
+                [
+                  "wp804-prep-kitchen.jpg",
+                  "804 Wilson Pike: the prep kitchen behind the main run"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Dining Room",
+          "rows": [
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "wp804-dining.jpg",
+                  "804 Wilson Pike: the dining room between the terrace doors and the hearth"
+                ],
+                [
+                  "wp804-dining-kitchen.jpg",
+                  "804 Wilson Pike: the dining room looking through to the kitchen"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Primary Suite",
+          "rows": [
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "wp804-vanity.jpg",
+                  "804 Wilson Pike: the double vanity in the primary bath"
+                ],
+                [
+                  "wp804-tub.jpg",
+                  "804 Wilson Pike: the soaking tub between the two windows"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-dressing.jpg",
+                  "804 Wilson Pike: the dressing room, with its island and garden window"
+                ],
+                [
+                  "wp804-dressing-shelves.jpg",
+                  "804 Wilson Pike: the dressing room shelving, lit from within"
+                ],
+                [
+                  "wp804-dressing-wardrobes.jpg",
+                  "804 Wilson Pike: the dressing room wardrobes"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Office",
+          "rows": [
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "wp804-office.jpg",
+                  "804 Wilson Pike: the office, panelled dark, with its walnut desk"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Lounge",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-lounge-hall.jpg",
+                  "804 Wilson Pike: the upstairs lounge under the vault, looking to the hall"
+                ],
+                [
+                  "wp804-lounge-window.jpg",
+                  "804 Wilson Pike: the upstairs lounge, looking to the dormer window"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Gym",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-gym.jpg",
+                  "804 Wilson Pike: the gym under the vaulted ceiling"
+                ],
+                [
+                  "wp804-gym-2.jpg",
+                  "804 Wilson Pike: the gym from the far corner"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "room": "The Laundry",
+          "rows": [
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "wp804-laundry.jpg",
+                  "804 Wilson Pike: the laundry, with its checkerboard floor"
+                ],
+                [
+                  "wp804-laundry-folding.jpg",
+                  "804 Wilson Pike: the folding station under the window"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "address": "804 Wilson Pike",
       "town": null,
       "state": "TN",
@@ -941,7 +1144,6 @@
         "Developed by Shepherd Group Development, built by PW Estates, designed by Andrew King, with interiors by CG Studios."
       ],
       "film": "wp804-film",
-      "gallery": null,
       "features": null,
       "team": [
         {
