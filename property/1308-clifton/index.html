@@ -1878,6 +1878,31 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================== FILM ================================
+     Self hosted. The source is in media/ and the poster beside it; nothing
+     is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm" playsinline preload="none"
+             poster="../../media/clifton-framing-poster.jpg"
+             aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
+        <source src="../../media/clifton-framing.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" id="pFilmPlay" type="button"
+              aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" id="pFilmCap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Framing Film
+    </button>
+    <p class="p-film__note">Both houses from the air, at framing.</p>
+  </div>
+</section>
+
 <!-- ============================== FLOOR PLAN =============================
      The drawings are cut out of the construction sheet; the address,
      the areas and the floor names are rebuilt here in our own type on
@@ -1912,31 +1937,6 @@ blockquote{
   <p class="p-plan__foot">Drawn on our own ground from the construction set as issued, January 2026. Dimensions, finishes and layout are approximate and subject to change. <a href="../../media/cl1308-plan.jpg">Open the sheet as issued</a></p>
 </section>
 
-<!-- ================================== FILM ================================
-     Self hosted. The source is in media/ and the poster beside it; nothing
-     is fetched until somebody presses play. -->
-<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
-  <h2 class="p-eyebrow" id="film-h">Film</h2>
-  <div class="p-film">
-    <div class="p-film__frame">
-      <video id="pFilm" playsinline preload="none"
-             poster="../../media/clifton-framing-poster.jpg"
-             aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
-        <source src="../../media/clifton-framing.mp4" type="video/mp4">
-      </video>
-      <button class="p-film__play" id="pFilmPlay" type="button"
-              aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-      </button>
-    </div>
-    <button class="p-film__cap" id="pFilmCap" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      Watch the Framing Film
-    </button>
-    <p class="p-film__note">Both houses from the air, at framing.</p>
-  </div>
-</section>
-
 <!-- ================================ GALLERY ===============================
      Rooms and rows from data/properties.json. gallery.js rebuilds this into
      a contact sheet with a viewer; with that file missing it stays rooms,
@@ -1948,7 +1948,7 @@ blockquote{
   </div>
 
   <div class="p-gal">
-    <div class="p-gal__head"><span>Exteriors</span><i></i></div>
+    <div class="p-gal__head"><span>All Renderings</span><i></i></div>
     <div class="p-gal__row p-gal__row--1 p-gal__row--pano">
       <a class="p-shot" href="../../media/cl1308-hero.jpg"><img src="../../media/cl1308-hero.jpg" alt="1308 and 1306 Clifton Ln from the street, 1308 nearest" loading="lazy" decoding="async"></a>
     </div>

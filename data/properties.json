@@ -350,7 +350,8 @@
           }
         ],
         "dark": true
-      }
+      },
+      "gallery_one": true
     },
     {
       "slug": "1308-clifton",
@@ -488,7 +489,8 @@
           }
         ],
         "dark": true
-      }
+      },
+      "gallery_one": true
     },
     {
       "slug": "706-davis",

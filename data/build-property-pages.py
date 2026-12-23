@@ -902,16 +902,34 @@ def page(p, agents, head, bar, tail):
                     for f, alt in r["shots"])
                 rows.append(f'    <div class="p-gal__row p-gal__row--{len(r["shots"])}{shape}">\n{shots}\n    </div>')
             body_rows = "\n".join(rows)
-            rooms.append(f'  <div class="p-gal">\n'
-                         f'    <div class="p-gal__head"><span>{esc(room["room"])}</span><i></i></div>\n'
-                         f'{body_rows}\n  </div>')
+            if p.get("gallery_one"):
+                # ONE GROUP, NOT ONE PER ROOM. Ryan, 22 Dec: all the
+                # renderings in one block. The walk-through above a page
+                # like this already does the storytelling room by room, so
+                # the gallery is simply all of it at a size you can take in
+                # at once. It matters to gallery.js too: it builds its
+                # contact sheet and viewer from .p-gal groups and opens the
+                # first, so a single group arrives open with its arrows.
+                rooms.append(body_rows)
+            else:
+                rooms.append(f'  <div class="p-gal">\n'
+                             f'    <div class="p-gal__head"><span>{esc(room["room"])}</span><i></i></div>\n'
+                             f'{body_rows}\n  </div>')
         # Photographs of a finished house are not renderings.
         note = p.get("gallery_note") or (
             "" if p.get("kind") == "resale" else "Renderings")
         note_html = (f'  <div class="p-lede">\n'
                      f'    <p class="p-gal__note">{esc(note)}</p>\n'
                      f'  </div>\n\n') if note else ""
-        rooms_html = "\n\n".join(rooms)
+        if p.get("gallery_one"):
+            _head = (p["gallery_one"] if isinstance(p["gallery_one"], str)
+                     else "All Photographs" if p.get("kind") == "resale"
+                     else "All Renderings")
+            rooms_html = (f'  <div class="p-gal">\n'
+                          f'    <div class="p-gal__head"><span>{esc(_head)}</span><i></i></div>\n'
+                          + "\n".join(rooms) + "\n  </div>")
+        else:
+            rooms_html = "\n\n".join(rooms)
         gal = f'''
 <!-- ================================ GALLERY ===============================
      Rooms and rows from data/properties.json. gallery.js rebuilds this into
@@ -1319,7 +1337,7 @@ def page(p, agents, head, bar, tail):
 {facts_block(p)}
   </dl>
 </section>
-{hl}{plan}{film}{gal}{builder}{loc}{close}
+{film}{hl}{plan}{gal}{builder}{loc}{close}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>

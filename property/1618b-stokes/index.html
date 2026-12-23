@@ -1877,6 +1877,28 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================== FILM ================================
+     Shot in portrait, so it keeps the shape it was shot in. Nothing is
+     fetched until it comes into view, and it plays without sound until
+     somebody presses the button. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-solo">
+    <figure class="p-reel">
+      <video id="reel1" playsinline muted loop preload="none"
+             poster="../../media/stk-reel-poster.jpg"
+             aria-label="Short film of 1618B Stokes Ln, Nashville">
+        <source src="../../media/stk-reel.mp4" type="video/mp4">
+      </video>
+      <button class="p-reel__sound" type="button" aria-pressed="false"
+              aria-label="Unmute this film" data-sound="reel1">
+        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+        <svg class="on"  viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+      </button>
+    </figure>
+  </div>
+</section>
+
 <!-- ============================== HIGHLIGHTS ===========================
      One rendering, one paragraph, alternating sides. The gallery
      further down still carries all of them; these are the ones
@@ -1911,28 +1933,6 @@ blockquote{
         <p class="p-hl__p">Heated saltwater, with a shallow ledge at the near end and hardscape the length of it. Loungers along one side, a seating terrace with a fire table on the other, and clipped planting the whole way along the back.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ================================== FILM ================================
-     Shot in portrait, so it keeps the shape it was shot in. Nothing is
-     fetched until it comes into view, and it plays without sound until
-     somebody presses the button. -->
-<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
-  <h2 class="p-eyebrow" id="film-h">Film</h2>
-  <div class="p-solo">
-    <figure class="p-reel">
-      <video id="reel1" playsinline muted loop preload="none"
-             poster="../../media/stk-reel-poster.jpg"
-             aria-label="Short film of 1618B Stokes Ln, Nashville">
-        <source src="../../media/stk-reel.mp4" type="video/mp4">
-      </video>
-      <button class="p-reel__sound" type="button" aria-pressed="false"
-              aria-label="Unmute this film" data-sound="reel1">
-        <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
-        <svg class="on"  viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
-      </button>
-    </figure>
   </div>
 </section>
 
