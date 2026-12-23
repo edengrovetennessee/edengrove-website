@@ -1182,7 +1182,7 @@ def page(p, agents, head, bar, tail):
 {facts_block(p)}
   </dl>
 </section>
-{hl}{plan}{gal}{film}{builder}{loc}{follow}{presented}
+{hl}{plan}{film}{gal}{builder}{loc}{follow}{presented}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>

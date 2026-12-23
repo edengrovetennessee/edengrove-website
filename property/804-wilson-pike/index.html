@@ -856,6 +856,32 @@ blockquote{
 }
 .p-story p:last-child{margin-bottom:0}
 
+/* ---- the facts, blanks included ----
+   Lifted from the generated property pages so this hand-built one matches
+   them rather than inventing a table of its own. A dash is not decoration.
+   It is the page saying this is a real question with no answer yet, which
+   is different from the page forgetting. */
+.p-facts{
+  max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+.p-facts > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);padding:.95rem 0;
+}
+.p-facts dt{
+  font-family:var(--ui);font-weight:400;
+  font-size:clamp(.58rem,.55rem + .14vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--warm);
+}
+.p-facts dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.86rem,.82rem + .2vw,.98rem);letter-spacing:.08em;
+}
+.p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
+@media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
+
+
 
 /* The specification, set as the email sets it: one line, middot separated,
    with the registry detail demoted to a second, quieter line beneath. Nine
@@ -1225,7 +1251,7 @@ blockquote{
    film is up. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
-.p-film__frame img,.p-film__frame iframe{
+.p-film__frame img,.p-film__frame iframe,.p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
 .p-film__play{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
@@ -1323,12 +1349,22 @@ blockquote{
 
    Only unveiled heroes need any of this, and only these generated pages
    have it. */
+/* THE FOOT IS A KNOB, the band across the nav is not. The band solves a
+   problem that lives in the top 160 pixels and every hero has the same
+   nav; the foot has to carry type over whatever that page's photograph
+   puts under it, and that varies. The defaults below are the numbers this
+   rule has always had, so a page that sets nothing renders exactly as it
+   did. A page whose picture is brighter sets "scrim" in properties.json.
+   Opt in, not a new default: Ryan has said twice that a heavier wash costs
+   the picture, and three of the four heroes do not need one. */
 .p-hero:not(.p-hero--veil) .hero__scrim{
   background:
     linear-gradient(180deg, rgba(8,10,7,.92) 0px, rgba(8,10,7,.64) 85px,
                     rgba(8,10,7,0) 160px),
-    linear-gradient(to top, rgba(8,10,7,.84) 0%, rgba(8,10,7,.52) 18%,
-                    rgba(8,10,7,0) 42%);
+    linear-gradient(to top, rgba(8,10,7,var(--foot-a,.84)) 0%,
+                    rgba(8,10,7,var(--foot-b,.52)) var(--foot-mid,18%),
+                    rgba(8,10,7,var(--foot-c,0)) var(--foot-far,42%),
+                    rgba(8,10,7,0) var(--foot-end,42%));
 }
 /* WHOSE CROP IS THIS? The donor page these pages borrow their chrome from
    carries a phone rule tuned to its own hero: object-position 34%, chosen
@@ -1442,6 +1478,23 @@ blockquote{
    nothing. preload="none" so the weight is only paid by somebody who
    presses play; the poster is what loads. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
@@ -1502,6 +1555,181 @@ blockquote{
   max-width:52rem;margin:clamp(2rem,4vh,2.8rem) auto 0;padding:0;list-style:none;
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
 }
+
+/* ---- the highlights ----
+   One rendering, one paragraph, side by side, alternating down the page.
+   The gallery below is the contact sheet; this is the three or four frames
+   worth stopping on, each with the sentence that says what is in it.
+
+   Wider than the text columns on purpose. A rendering at 52rem reads as an
+   illustration beside the prose; at 76 it reads as the room. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+
+/* ---- one plan sheet rather than two ----
+   .p-plans is two across for 715 Davis, which has a first floor and a
+   basement on separate sheets. A drawing that carries both floors is one
+   sheet, and it sat in the left column with half the paper empty.
+
+   DOUBLED CLASS: the base is in the donor stylesheet above this, so source
+   order would carry a single class today and would stop carrying it the
+   day anything moves. */
+/* The sheets stack rather than sitting side by side. Each drawing is a wide
+   band, two and a half times as wide as it is tall, and two of those in a
+   row are too small to read. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:62rem}
+
+/* ---- the plan, in our own type ----
+   Everything around the drawings is rebuilt here: the architect's sheet
+   carries its own header and footer in its own typeface, and dropping that
+   whole sheet on the page put their document on our site. The drawings are
+   cut out of it; this is the rest, in Jost on the paper ground. Dark ink,
+   because .p-plan is the one light panel on these pages. */
+.p-plan__addr{
+  margin:clamp(1.1rem,2.4vh,1.6rem) 0 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.95rem,.88rem + .34vw,1.24rem);
+  letter-spacing:.17em;text-transform:uppercase;
+}
+.p-plan__figs{
+  max-width:52rem;margin:clamp(1.4rem,3vh,2rem) auto 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.5rem clamp(1.4rem,4vw,3.2rem);
+}
+.p-plan__figs > div{display:flex;align-items:baseline;gap:.55rem}
+.p-plan__figs dt{
+  font-family:var(--ui);font-weight:400;color:#8a7f57;
+  font-size:clamp(.55rem,.53rem + .1vw,.62rem);
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.p-plan__figs dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.82rem,.78rem + .18vw,.95rem);letter-spacing:.06em;
+}
+.p-plan__floor{
+  margin:0 0 clamp(.9rem,2vh,1.3rem);
+  display:flex;align-items:baseline;gap:.9rem;
+  font-family:var(--ui);font-weight:400;color:var(--ink);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.p-plan__floor::after{content:"";flex:1;height:1px;background:rgba(20,23,15,.14)}
+.p-plan__floor i{
+  font-style:normal;font-weight:300;color:rgba(20,23,15,.55);
+  letter-spacing:.14em;text-transform:none;flex:none;order:3;
+}
+/* The sheet holds a caption now, so it stops centring its one child. */
+.p-plan__sheet.p-plan__sheet{display:block}
+.p-plan__foot{
+  max-width:46rem;margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:rgba(20,23,15,.5);
+  font-size:clamp(.6rem,.57rem + .1vw,.66rem);line-height:1.9;letter-spacing:.04em;
+}
+.p-plan__foot a{color:#8a7f57;text-decoration:none;border-bottom:1px solid currentColor}
+.p-plan__foot a:hover,.p-plan__foot a:focus-visible{color:var(--ink);outline:none}
+
+/* ---- the plan on the page's own ground ----
+   The donor's .p-plan is the one light panel on a property page, built
+   for a drawing that is black on white. These drawings are gradient mapped
+   the other way, paper to --ink and ink to just under Bone, so the panel
+   has to go with them: a white card under a dark drawing is the two-tone
+   again, the other way round.
+
+   DOUBLED CLASS throughout. Every one of these overrides a .p-plan rule in
+   the donor stylesheet at the same specificity, and today they win on
+   source order alone because this block is appended below it. 0,3,0 wins
+   wherever it sits. */
+.p-plan.p-plan--dark{background:transparent}
+.p-plan--dark.p-plan--dark .p-eyebrow{color:var(--brass)}
+.p-plan--dark.p-plan--dark h2{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__addr{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__figs dt{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__figs dd{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__floor{color:var(--t2)}
+.p-plan--dark.p-plan--dark .p-plan__floor::after{background:var(--line)}
+.p-plan--dark.p-plan--dark .p-plan__floor i{color:var(--t3)}
+/* No card: the drawing is the sheet now. */
+.p-plan--dark.p-plan--dark .p-plan__sheet{background:transparent;padding:0}
+.p-plan--dark.p-plan--dark .p-plan__foot{color:var(--t3)}
+.p-plan--dark.p-plan--dark .p-plan__foot a{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__foot a:hover,
+.p-plan--dark.p-plan--dark .p-plan__foot a:focus-visible{color:var(--t1)}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+/* The picture changes sides every other row, and the even rows swap their
+   tracks with it. `order` moves where an item is drawn, not which track it
+   lands in, so moving the picture to the right without this put it in the
+   1fr column and drew it a third smaller than the rows either side of it.
+
+   DOUBLED CLASS, and the phone rule that cancels both is doubled too and
+   sits directly below: a single class here would be at the mercy of
+   whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+/* ---- the dots on the plan ----
+   A pin sits over the room it belongs to and jumps to that rendering.
+   The wrapper is what the percentages are measured against, so it has
+   to hug the drawing and nothing else. */
+.p-plan__img{position:relative;display:block}
+.p-plan__img > a{display:block}
+/* doubled, or .p-plan__sheet a (declared later, and a class plus a type)
+   takes the width back to 100% and the dot becomes a brass bar. */
+.p-plan__pin.p-plan__pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  width:.78rem;height:.78rem;border-radius:50%;
+  background:var(--brass);text-decoration:none;
+  box-shadow:0 0 0 .34rem rgba(157,134,93,.16);
+  transition:box-shadow .4s var(--rise),transform .4s var(--rise)}
+.p-plan__pin.p-plan__pin::after{
+  content:"";position:absolute;inset:-.9rem}
+.p-plan__pin.p-plan__pin:hover,.p-plan__pin.p-plan__pin:focus-visible{
+  box-shadow:0 0 0 .62rem rgba(157,134,93,.22);
+  transform:translate(-50%,-50%) scale(1.12)}
+.p-plan__pin.p-plan__pin b{
+  position:absolute;left:50%;top:calc(100% + .62rem);
+  transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--ui);font-weight:400;font-size:.58rem;line-height:1;
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
+  color:var(--t2);opacity:0;pointer-events:none;
+  transition:opacity .34s var(--rise)}
+.p-plan__pin.p-plan__pin:hover b,.p-plan__pin.p-plan__pin:focus-visible b{opacity:1}
+@media (max-width:860px){.p-plan__pin.p-plan__pin b{display:none}}
+/* where a pin lands */
+.p-hl__row{scroll-margin-top:clamp(2rem,9vh,5rem)}
+.p-hl__row:target .p-hl__fig{box-shadow:0 0 0 2px var(--brass)}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
 @media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
 @media (max-width:460px){ .p-feat{grid-template-columns:1fr;max-width:26rem} }
 .p-feat li{
@@ -1513,7 +1741,11 @@ blockquote{
 .p-gal__row--1{grid-template-columns:1fr}
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 <body>
 
@@ -1567,7 +1799,6 @@ blockquote{
 
   <div class="p-hero__body">
     <div class="reveal" style="animation-delay:.5s">
-      <span class="p-hero__soon">Coming Soon</span>
       <span class="p-hero__status">Private Exclusive</span>
       <h1>804 Wilson Pike</h1>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>

@@ -1251,7 +1251,7 @@ blockquote{
    film is up. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
-.p-film__frame img,.p-film__frame iframe{
+.p-film__frame img,.p-film__frame iframe,.p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
 .p-film__play{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
@@ -1478,6 +1478,23 @@ blockquote{
    nothing. preload="none" so the weight is only paid by somebody who
    presses play; the poster is what loads. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
@@ -1653,6 +1670,15 @@ blockquote{
    whatever is declared after it. */
 .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
 .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
 /* ---- the dots on the plan ----
    A pin sits over the room it belongs to and jumps to that rendering.
@@ -1697,6 +1723,10 @@ blockquote{
 }
 @media (max-width:860px){
   .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
   .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
   .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
 }
@@ -1711,7 +1741,11 @@ blockquote{
 .p-gal__row--1{grid-template-columns:1fr}
 .p-gal__row--pano .p-shot{aspect-ratio:2/1}
 .p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
 @media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 <body>
 
@@ -1832,27 +1866,6 @@ blockquote{
   <p class="p-plan__foot">Drawn on our own ground from the construction set as issued, January 2026. Dimensions, finishes and layout are approximate and subject to change. <a href="../../media/cl1308-plan.jpg">Open the sheet as issued</a></p>
 </section>
 
-<!-- ================================ GALLERY ===============================
-     Rooms and rows from data/properties.json. gallery.js rebuilds this into
-     a contact sheet with a viewer; with that file missing it stays rooms,
-     frames, and a click that opens the picture. -->
-<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
-  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
-  <div class="p-lede">
-    <p class="p-gal__note">Renderings</p>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>Exteriors</span><i></i></div>
-    <div class="p-gal__row p-gal__row--1 p-gal__row--pano">
-      <a class="p-shot" href="../../media/cl1308-hero.jpg"><img src="../../media/cl1308-hero.jpg" alt="1308 and 1306 Clifton Ln from the street, 1308 nearest" loading="lazy" decoding="async"></a>
-    </div>
-    <div class="p-gal__row p-gal__row--1">
-      <a class="p-shot" href="../../media/cl1308-ext-1.jpg"><img src="../../media/cl1308-ext-1.jpg" alt="The front elevation" loading="lazy" decoding="async"></a>
-    </div>
-  </div>
-</section>
-
 <!-- ================================== FILM ================================
      Self hosted. The source is in media/ and the poster beside it; nothing
      is fetched until somebody presses play. -->
@@ -1875,6 +1888,27 @@ blockquote{
       Watch the Framing Film
     </button>
     <p class="p-film__note">Both houses from the air, at framing.</p>
+  </div>
+</section>
+
+<!-- ================================ GALLERY ===============================
+     Rooms and rows from data/properties.json. gallery.js rebuilds this into
+     a contact sheet with a viewer; with that file missing it stays rooms,
+     frames, and a click that opens the picture. -->
+<section class="p-sec p-sec--tight" aria-labelledby="gal-h">
+  <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
+  <div class="p-lede">
+    <p class="p-gal__note">Renderings</p>
+  </div>
+
+  <div class="p-gal">
+    <div class="p-gal__head"><span>Exteriors</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1 p-gal__row--pano">
+      <a class="p-shot" href="../../media/cl1308-hero.jpg"><img src="../../media/cl1308-hero.jpg" alt="1308 and 1306 Clifton Ln from the street, 1308 nearest" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--1">
+      <a class="p-shot" href="../../media/cl1308-ext-1.jpg"><img src="../../media/cl1308-ext-1.jpg" alt="The front elevation" loading="lazy" decoding="async"></a>
+    </div>
   </div>
 </section>
 
