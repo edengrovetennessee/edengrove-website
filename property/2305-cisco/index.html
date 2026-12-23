@@ -856,6 +856,32 @@ blockquote{
 }
 .p-story p:last-child{margin-bottom:0}
 
+/* ---- the facts, blanks included ----
+   Lifted from the generated property pages so this hand-built one matches
+   them rather than inventing a table of its own. A dash is not decoration.
+   It is the page saying this is a real question with no answer yet, which
+   is different from the page forgetting. */
+.p-facts{
+  max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+.p-facts > div{
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+  border-top:1px solid var(--line);padding:.95rem 0;
+}
+.p-facts dt{
+  font-family:var(--ui);font-weight:400;
+  font-size:clamp(.58rem,.55rem + .14vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;color:var(--warm);
+}
+.p-facts dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.86rem,.82rem + .2vw,.98rem);letter-spacing:.08em;
+}
+.p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
+@media (max-width:620px){ .p-facts{grid-template-columns:1fr;max-width:26rem} }
+
+
 
 /* The specification, set as the email sets it: one line, middot separated,
    with the registry detail demoted to a second, quieter line beneath. Nine
@@ -1140,7 +1166,103 @@ blockquote{
   color:var(--brass);transition:color .3s var(--rise);
 }
 .p-partner__toggle:hover,.p-partner__toggle:focus-visible{color:#fff;outline:none}
+/* ---- the face beside the name ----
+   A small round portrait on the left and the role and name stacked beside
+   it, so a card is a person before it is a paragraph. Left aligned here,
+   which is why .p-partner__who undoes the centring the role and name carry
+   for the solo developer block above. */
+.p-partner__who{display:flex;align-items:center;gap:.95rem;text-align:left}
+.p-partner__who > div{min-width:0}
+.p-partner__who .p-partner__role{text-align:left}
+.p-partner__who .p-partner__name{margin:.45rem 0 0;text-align:left}
+.p-partner__face{
+  flex:0 0 auto;width:3.1rem;height:3.1rem;border-radius:50%;overflow:hidden;
+  background:#1b1f19;border:1px solid rgba(182,169,124,.22);
+}
+.p-partner__face img{width:100%;height:100%;object-fit:cover;display:block}
+.p-partner__face--mark{display:grid;place-items:center}
+.p-partner__face--mark span{
+  font-family:var(--ui);font-weight:300;font-size:.6rem;
+  letter-spacing:.16em;text-indent:.16em;color:var(--brass);
+}
+/* A head one line taller than its neighbours drops that card's control
+   below the rest of the row, and the long roles wrap in a multi column
+   grid, so above 901px the role and the name each reserve two lines
+   whether they use them or not. */
+@media (min-width:901px){
+  .p-build__grid .p-partner__role,
+  .p-build__grid .p-partner__name{min-height:3em;min-height:2lh}
+}
+/* ---- the control, with a chevron ----
+   Full width with a rule over it, so a row of cards has a row of controls
+   rather than three loose lines of brass. The chevron is a span rather
+   than a glyph: it owns its own box and cannot inherit a rule meant for
+   the card. */
+.p-partner__toggle{
+  width:100%;margin-top:1.2rem;padding:.7rem 0 0;border:0;border-top:1px solid var(--line);
+  background:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;text-align:left;
+}
+.p-partner__toggle i{
+  margin-left:auto;flex:0 0 auto;width:.42rem;height:.42rem;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translate(-.08rem,-.08rem);
+  transition:transform .4s var(--rise);
+}
+.p-partner__toggle[aria-expanded="true"] i{transform:rotate(-135deg) translate(-.08rem,-.08rem)}
+@media (prefers-reduced-motion:reduce){ .p-partner__toggle i{transition:none} }
 @media (prefers-reduced-motion:reduce){ .p-partner__more{transition:none} }
+
+/* ------------------------- the walk-through ------------------------------
+   Lifted from 715 Davis, which took it from 1306 Clifton: a rendering and
+   the paragraph about it side by side, the picture changing sides every
+   other row. The gallery below is still the whole set; this is the route
+   through the house.
+
+   DOUBLED CLASSES throughout: the even-row rule and the shape modifier have
+   to beat each other in a fixed order, and a single class would be at the
+   mercy of whatever is declared after it. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+  scroll-margin-top:clamp(2rem,9vh,5rem);
+}
+/* `order` moves where the picture is drawn, not which track it lands in, so
+   the tracks swap with it or the right hand picture comes out a third
+   smaller than the rows either side of it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr suits a 16:9 frame; a
+   square given the same column runs tall and strands the writing in air
+   beside it. */
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
+/* TWO RENDERINGS ARE NOT LANDSCAPE: the great room is square and the powder
+   room is a 9:16 portrait. A row of two square frames holds both without
+   taking the ceiling off one and the mirror off the other. */
+.p-gal__row--sq{grid-template-columns:repeat(2,1fr)}
+.p-gal__row--sq .p-shot{aspect-ratio:1/1}
 
 /* ---- agents ---- */
 .p-agents{
@@ -1175,6 +1297,22 @@ blockquote{
 @media (max-width:860px){
   .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
 }
+/* ---- the sign-up's own parts ----
+   One field, so the form is a single line on a desktop and still legible on
+   a phone. The honeypot is off screen rather than display:none, because a
+   bot that reads styles skips what is not rendered. */
+.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.p-form--one button{justify-self:end}
+@media (max-width:520px){
+  .p-form--one{grid-template-columns:1fr}
+  .p-form--one button{justify-self:start}
+}
+.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms{
+  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
+}
+.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
+.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
 /* 4:5, not square. Ryan, 8 Nov: the square was cropping these down to a
    head on a background. A portrait frame is the same shape the team page
    uses and it lets the photograph be a person rather than a face. */
@@ -1249,12 +1387,17 @@ blockquote{
    film is up. */
 .p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
-.p-film__frame img,.p-film__frame iframe{
+.p-film__frame img,.p-film__frame iframe,.p-film__frame video{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
 .p-film__play{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
   border:0;background:rgba(20,23,15,.3);cursor:pointer;color:#fff;
   transition:background .3s var(--rise)}
+/* THE MARK HAS TO GO WHEN THE FILM STARTS. The handler sets hidden on it,
+   but hidden is only a default display:none and this is a grid, so without
+   this the play mark sat over the playing film. Ryan, 22 Dec: the play
+   button on the film is not going away. */
+.p-film__play[hidden]{display:none}
 .p-film__play:hover,.p-film__play:focus-visible{background:rgba(20,23,15,.14);outline:none}
 .p-film__play span{
   display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;
@@ -1324,6 +1467,73 @@ blockquote{
     radial-gradient(130% 80% at 50% 38%, #23271d 0%, #171a12 55%, #0f1209 100%);
 }
 .p-hero--noimg .hero__media{display:none}
+/* A SHARP HERO HAS TO CARRY THE NAV BY ITSELF, AND ONLY THE NAV.
+
+   First attempt washed the top 40% of the picture, which protected the
+   links and cost the photograph: Ryan, twice, that it was too dark. The
+   wash was solving a problem that lives in the top 160 pixels by darkening
+   a third of the image.
+
+   So: a band, measured in pixels because that is where the nav is,
+   whatever the hero's height. The middle of the picture is left alone.
+   Swept on all three unveiled heroes, worst case of the three:
+
+     wash .72, top 40%     nav 5.04   sky 0.224
+     band 160px, a .92     nav 6.77   sky 0.311   +39% brighter
+
+   Lighter picture and better legibility at the same time, because the ink
+   is where the type is instead of spread thin over the whole frame.
+
+   The foot is shortened too, .84 to nothing by 42% rather than 60%, which
+   is all the headline and the Register Interest button need: measured at
+   8.07 against a 4.5 floor.
+
+   Only unveiled heroes need any of this, and only these generated pages
+   have it. */
+/* THE FOOT IS A KNOB, the band across the nav is not. The band solves a
+   problem that lives in the top 160 pixels and every hero has the same
+   nav; the foot has to carry type over whatever that page's photograph
+   puts under it, and that varies. The defaults below are the numbers this
+   rule has always had, so a page that sets nothing renders exactly as it
+   did. A page whose picture is brighter sets "scrim" in properties.json.
+   Opt in, not a new default: Ryan has said twice that a heavier wash costs
+   the picture, and three of the four heroes do not need one. */
+.p-hero:not(.p-hero--veil) .hero__scrim{
+  background:
+    linear-gradient(180deg, rgba(8,10,7,.92) 0px, rgba(8,10,7,.64) 85px,
+                    rgba(8,10,7,0) 160px),
+    linear-gradient(to top, rgba(8,10,7,var(--foot-a,.84)) 0%,
+                    rgba(8,10,7,var(--foot-b,.52)) var(--foot-mid,18%),
+                    rgba(8,10,7,var(--foot-c,0)) var(--foot-far,42%),
+                    rgba(8,10,7,0) var(--foot-end,42%));
+}
+/* WHOSE CROP IS THIS? The donor page these pages borrow their chrome from
+   carries a phone rule tuned to its own hero: object-position 34%, chosen
+   because 515 Shenandoah is a 2.17 panorama and dead centre landed on a run
+   of windows that could be any elevation. Every generated page inherited
+   it, so a portrait phone has been cropping each rendering by a rule
+   written for a different photograph.
+
+   The middle is the right default for a hero that is composed around its
+   own centre, which most elevations are. A hero that wants another point
+   sets "focus" in properties.json and it arrives as a custom property on
+   the image itself. */
+@media (max-aspect-ratio:1/1){
+  .p-hero:not(.p-hero--veil) .hero__media{object-position:var(--hero-focus,50% 50%)}
+}
+/* ---- the figures, under the address ----
+   Lifted from the hand-built property pages, which all carry this and
+   which is what "built like the other pages" means at the top of one.
+   The donor's stylesheet had the separator rule for this class and not
+   the class itself, so a generated page that tried to use it got
+   unstyled text. */
+.p-hero__price{
+  margin:1.5rem 0 0;padding:1rem 0;
+  border-top:1px solid var(--wline);border-bottom:1px solid var(--wline);
+  font-size:clamp(.66rem,.6rem + .24vw,.8rem);
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
+  color:var(--w1);text-shadow:0 1px 20px rgba(0,0,0,.5);
+}
 .p-hero__soon{
   display:block;margin:0 0 clamp(1.2rem,3vh,1.8rem);
   font-family:var(--ui);font-weight:300;
@@ -1362,10 +1572,283 @@ blockquote{
 }
 .p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
 
-/* The bordered signup panel that used to live here is gone with the
-   closing band: this page has no listing agent set, so it prints who to
-   call rather than a form. Set "agent" in data/properties.json and the
-   one field form on every other property arrives with it. */
+
+/* ---- the film ----
+   THE SAME FILM THE HAND-BUILT PAGES HAVE, lifted out of 715 Davis so a
+   generated page can carry one too. Difference: that one is a YouTube
+   embed, this is the file itself, because what Liebo send is an mp4 and
+   putting it through a third party to play it back is a round trip for
+   nothing. preload="none" so the weight is only paid by somebody who
+   presses play; the poster is what loads. */
+.p-film{max-width:58rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A vertical film stands on its own and takes its own width. Full bleed
+   a 9:16 frame is a column of video two thirds of the way down a 27 inch
+   screen, so it is held to something nearer the shape a phone shot it in. */
+.p-solo{max-width:24rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0}
+/* A listing agent whose headshot is not taken yet. The frame keeps its
+   ground and its hairline and carries 2:3, which is what the headshots
+   are (1200x1800, whatever the comment in the donor sheet says), so
+   the row does not go lopsided while one of them waits. */
+.p-agent__photo--soon.p-agent__photo--soon{
+  aspect-ratio:2/3;display:grid;place-content:center;text-align:center;
+  padding:0 1.2rem;
+}
+.p-agent__photo--soon span{
+  font-family:var(--ui);font-weight:300;font-size:.58rem;
+  letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;
+  color:var(--t3);line-height:2;
+}
+.p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
+.p-film__frame video{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.p-film__play{
+  position:absolute;inset:0;z-index:2;display:grid;place-items:center;
+  border:0;background:rgba(20,23,15,.3);cursor:pointer;color:#fff;
+  transition:background .3s var(--rise)}
+.p-film__play[hidden]{display:none}
+.p-film__play:hover,.p-film__play:focus-visible{background:rgba(20,23,15,.14);outline:none}
+.p-film__play span{
+  display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;
+  border:1px solid var(--w2);background:rgba(20,23,15,.32);
+  transition:border-color .3s var(--rise),background .3s var(--rise)}
+.p-film__play:hover span{border-color:var(--brass);background:rgba(20,23,15,.5)}
+.p-film__play svg{width:1.15rem;height:1.15rem;fill:currentColor;margin-left:.18rem}
+/* The caption is the second way in: a visitor who does not read a bare
+   circle as a control reads words. */
+.p-film__cap{
+  display:flex;align-items:center;justify-content:center;gap:.7rem;
+  width:fit-content;margin:1.15rem auto 0;padding:0 0 .55rem;
+  border:0;background:none;cursor:pointer;
+  border-bottom:1px solid var(--brass);
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.74rem,.7rem + .18vw,.86rem);
+  letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;
+  color:var(--t1);
+  transition:color .4s var(--rise),border-color .4s var(--rise)}
+.p-film__cap svg{
+  width:.62rem;height:.62rem;fill:currentColor;flex:none;
+  color:var(--brass);transition:transform .4s var(--rise)}
+.p-film__cap:hover,.p-film__cap:focus-visible{color:var(--brass);outline:none}
+.p-film__cap:hover svg{transform:translateX(.22rem)}
+.p-film__note{
+  margin:1.1rem auto 0;max-width:34rem;text-align:center;font-weight:300;
+  font-size:clamp(.7rem,.68rem + .12vw,.78rem);line-height:1.8;color:var(--warm);
+}
+@media (prefers-reduced-motion:reduce){
+  .p-film__play,.p-film__play span,.p-film__cap,.p-film__cap svg{transition:none}
+}
+
+/* ---- the gallery, the three rules the donor sheet is missing ----
+   THE SHEET SETS --1'S ASPECT AND NEVER ITS COLUMNS, so a lone full-width
+   frame sits a third of the width wide with two holes beside it. That has
+   bitten Liebo Builders, 515 Shenandoah and 715 Davis; it is written down
+   here so it cannot bite a generated page as well.
+
+   The shape modifiers come after the --1/--2 aspect rules on purpose: same
+   specificity, later wins, so one row can say both how many columns it has
+   and how tall they are. Renderings arrive in four or five ratios and
+   forcing them into one slot crops the roofline off the elevations. */
+/* ---- what the house has ----
+   The facts list answers how big. This answers what is in it, which is the
+   question a Private Exclusive actually gets asked, and it is a list rather
+   than a paragraph because that is how it arrives from the builder. Same
+   hairline and same spaced caps as the facts above it, one weight quieter,
+   so the two read as one block and not as two ideas. */
+.p-feat{
+  max-width:52rem;margin:clamp(2rem,4vh,2.8rem) auto 0;padding:0;list-style:none;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
+}
+
+/* ---- the highlights ----
+   One rendering, one paragraph, side by side, alternating down the page.
+   The gallery below is the contact sheet; this is the three or four frames
+   worth stopping on, each with the sentence that says what is in it.
+
+   Wider than the text columns on purpose. A rendering at 52rem reads as an
+   illustration beside the prose; at 76 it reads as the room. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+
+/* ---- one plan sheet rather than two ----
+   .p-plans is two across for 715 Davis, which has a first floor and a
+   basement on separate sheets. A drawing that carries both floors is one
+   sheet, and it sat in the left column with half the paper empty.
+
+   DOUBLED CLASS: the base is in the donor stylesheet above this, so source
+   order would carry a single class today and would stop carrying it the
+   day anything moves. */
+/* The sheets stack rather than sitting side by side. Each drawing is a wide
+   band, two and a half times as wide as it is tall, and two of those in a
+   row are too small to read. */
+.p-plans.p-plans--1{grid-template-columns:minmax(0,1fr);max-width:62rem}
+
+/* ---- the plan, in our own type ----
+   Everything around the drawings is rebuilt here: the architect's sheet
+   carries its own header and footer in its own typeface, and dropping that
+   whole sheet on the page put their document on our site. The drawings are
+   cut out of it; this is the rest, in Jost on the paper ground. Dark ink,
+   because .p-plan is the one light panel on these pages. */
+.p-plan__addr{
+  margin:clamp(1.1rem,2.4vh,1.6rem) 0 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.95rem,.88rem + .34vw,1.24rem);
+  letter-spacing:.17em;text-transform:uppercase;
+}
+.p-plan__figs{
+  max-width:52rem;margin:clamp(1.4rem,3vh,2rem) auto 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;
+  gap:.5rem clamp(1.4rem,4vw,3.2rem);
+}
+.p-plan__figs > div{display:flex;align-items:baseline;gap:.55rem}
+.p-plan__figs dt{
+  font-family:var(--ui);font-weight:400;color:#8a7f57;
+  font-size:clamp(.55rem,.53rem + .1vw,.62rem);
+  letter-spacing:.22em;text-transform:uppercase;
+}
+.p-plan__figs dd{
+  margin:0;font-family:var(--ui);font-weight:300;color:var(--ink);
+  font-size:clamp(.82rem,.78rem + .18vw,.95rem);letter-spacing:.06em;
+}
+.p-plan__floor{
+  margin:0 0 clamp(.9rem,2vh,1.3rem);
+  display:flex;align-items:baseline;gap:.9rem;
+  font-family:var(--ui);font-weight:400;color:var(--ink);
+  font-size:clamp(.58rem,.55rem + .12vw,.66rem);
+  letter-spacing:.24em;text-transform:uppercase;
+}
+.p-plan__floor::after{content:"";flex:1;height:1px;background:rgba(20,23,15,.14)}
+.p-plan__floor i{
+  font-style:normal;font-weight:300;color:rgba(20,23,15,.55);
+  letter-spacing:.14em;text-transform:none;flex:none;order:3;
+}
+/* The sheet holds a caption now, so it stops centring its one child. */
+.p-plan__sheet.p-plan__sheet{display:block}
+.p-plan__foot{
+  max-width:46rem;margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;text-align:center;
+  font-family:var(--ui);font-weight:300;color:rgba(20,23,15,.5);
+  font-size:clamp(.6rem,.57rem + .1vw,.66rem);line-height:1.9;letter-spacing:.04em;
+}
+.p-plan__foot a{color:#8a7f57;text-decoration:none;border-bottom:1px solid currentColor}
+.p-plan__foot a:hover,.p-plan__foot a:focus-visible{color:var(--ink);outline:none}
+
+/* ---- the plan on the page's own ground ----
+   The donor's .p-plan is the one light panel on a property page, built
+   for a drawing that is black on white. These drawings are gradient mapped
+   the other way, paper to --ink and ink to just under Bone, so the panel
+   has to go with them: a white card under a dark drawing is the two-tone
+   again, the other way round.
+
+   DOUBLED CLASS throughout. Every one of these overrides a .p-plan rule in
+   the donor stylesheet at the same specificity, and today they win on
+   source order alone because this block is appended below it. 0,3,0 wins
+   wherever it sits. */
+.p-plan.p-plan--dark{background:transparent}
+.p-plan--dark.p-plan--dark .p-eyebrow{color:var(--brass)}
+.p-plan--dark.p-plan--dark h2{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__addr{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__figs dt{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__figs dd{color:var(--t1)}
+.p-plan--dark.p-plan--dark .p-plan__floor{color:var(--t2)}
+.p-plan--dark.p-plan--dark .p-plan__floor::after{background:var(--line)}
+.p-plan--dark.p-plan--dark .p-plan__floor i{color:var(--t3)}
+/* No card: the drawing is the sheet now. */
+.p-plan--dark.p-plan--dark .p-plan__sheet{background:transparent;padding:0}
+.p-plan--dark.p-plan--dark .p-plan__foot{color:var(--t3)}
+.p-plan--dark.p-plan--dark .p-plan__foot a{color:var(--brass)}
+.p-plan--dark.p-plan--dark .p-plan__foot a:hover,
+.p-plan--dark.p-plan--dark .p-plan__foot a:focus-visible{color:var(--t1)}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+}
+/* The picture changes sides every other row, and the even rows swap their
+   tracks with it. `order` moves where an item is drawn, not which track it
+   lands in, so moving the picture to the right without this put it in the
+   1fr column and drew it a third smaller than the rows either side of it.
+
+   DOUBLED CLASS, and the phone rule that cancels both is doubled too and
+   sits directly below: a single class here would be at the mercy of
+   whatever is declared after it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr is right for a
+   landscape frame; a portrait given the same column runs a thousand pixels
+   tall and leaves the writing stranded in air beside it. The column
+   narrows rather than the picture being cropped. Three classes beat the
+   two of the nth-child rule above, so the odd and even forms both hold. */
+.p-hl__row.p-hl__row--tall.p-hl__row{grid-template-columns:minmax(0,.82fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,.82fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:var(--panel)}
+/* ---- the dots on the plan ----
+   A pin sits over the room it belongs to and jumps to that rendering.
+   The wrapper is what the percentages are measured against, so it has
+   to hug the drawing and nothing else. */
+.p-plan__img{position:relative;display:block}
+.p-plan__img > a{display:block}
+/* doubled, or .p-plan__sheet a (declared later, and a class plus a type)
+   takes the width back to 100% and the dot becomes a brass bar. */
+.p-plan__pin.p-plan__pin{
+  position:absolute;z-index:2;transform:translate(-50%,-50%);
+  width:.78rem;height:.78rem;border-radius:50%;
+  background:var(--brass);text-decoration:none;
+  box-shadow:0 0 0 .34rem rgba(157,134,93,.16);
+  transition:box-shadow .4s var(--rise),transform .4s var(--rise)}
+.p-plan__pin.p-plan__pin::after{
+  content:"";position:absolute;inset:-.9rem}
+.p-plan__pin.p-plan__pin:hover,.p-plan__pin.p-plan__pin:focus-visible{
+  box-shadow:0 0 0 .62rem rgba(157,134,93,.22);
+  transform:translate(-50%,-50%) scale(1.12)}
+.p-plan__pin.p-plan__pin b{
+  position:absolute;left:50%;top:calc(100% + .62rem);
+  transform:translateX(-50%);white-space:nowrap;
+  font-family:var(--ui);font-weight:400;font-size:.58rem;line-height:1;
+  letter-spacing:.2em;text-indent:.2em;text-transform:uppercase;
+  color:var(--t2);opacity:0;pointer-events:none;
+  transition:opacity .34s var(--rise)}
+.p-plan__pin.p-plan__pin:hover b,.p-plan__pin.p-plan__pin:focus-visible b{opacity:1}
+@media (max-width:860px){.p-plan__pin.p-plan__pin b{display:none}}
+/* where a pin lands */
+.p-hl__row{scroll-margin-top:clamp(2rem,9vh,5rem)}
+.p-hl__row:target .p-hl__fig{box-shadow:0 0 0 2px var(--brass)}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--tall.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
+@media (max-width:760px){ .p-feat{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:460px){ .p-feat{grid-template-columns:1fr;max-width:26rem} }
+.p-feat li{
+  border-top:1px solid var(--line);padding:.95rem 0;
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.7rem,.67rem + .14vw,.8rem);
+  letter-spacing:.14em;text-transform:uppercase;color:var(--t2);
+}
+.p-gal__row--1{grid-template-columns:1fr}
+.p-gal__row--pano .p-shot{aspect-ratio:2/1}
+.p-gal__row--wide .p-shot{aspect-ratio:16/9}
+/* A photograph taken in portrait keeps its shape. Without this an elevation
+   shot loses its roof to a 4:3 crop. */
+.p-gal__row--tall .p-shot{aspect-ratio:3/4}
+@media (max-width:760px){ .p-gal__row--pano .p-shot{aspect-ratio:16/9} }
+@media (max-width:760px){ .p-gal__row--tall .p-shot{aspect-ratio:4/3} }
 </style>
 <body>
 
@@ -1419,7 +1902,6 @@ blockquote{
 
   <div class="p-hero__body">
     <div class="reveal" style="animation-delay:.5s">
-      <span class="p-hero__soon">Coming Soon</span>
       <span class="p-hero__status">Private Exclusive</span>
       <h1>2305 Cisco St</h1>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>
@@ -1441,6 +1923,7 @@ blockquote{
     <div><dt>Square Feet</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Bedrooms</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Bathrooms</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Acreage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
@@ -1448,13 +1931,10 @@ blockquote{
 </section>
 
 <!-- ====================== PRESENTED BY, AND THE LIST ======================
-     Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
-     right, to condense the page. The agents and the sign-up were two full
-     height sections on every property; now they are one band at the foot of
-     the page, where somebody who has read it is deciding what to do next:
-     call, or stay in touch.
+     The agents and the signup, side by side, at the point where somebody who
+     has read the page is deciding what to do next: call, or stay in touch.
 
-     THE SIGN-UP MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED.
+     THE SIGNUP MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED.
      The one path to a thank-you is a confirmed 200 with ok:true; every other
      path says it did not go through and gives an address to write to. -->
 <section class="p-sec p-sec--tight" aria-label="Presented by, and follow the build">
@@ -1483,8 +1963,8 @@ blockquote{
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
   <div class="p-lede">
-    <p>This is a Private Exclusive and is not on the open market. To ask about
-       it, call or text <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or
+    <p>This is a Private Exclusive and is not on the open market. To ask about it, call or text
+       <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or
        email <a href="mailto:connect@edengrovetennessee.com?subject=2305%20Cisco%20St">connect@edengrovetennessee.com</a>.</p>
   </div>
 </section>
@@ -1706,11 +2186,16 @@ if (accessForm) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN WHERE THERE IS A CHEVRON BESIDE IT, AND ONLY THE
+  // SPAN CHANGES. Writing to the button's textContent would take the
+  // chevron with it. A card built before the chevron has no span and the
+  // button itself is the label, which is what the fallback is for.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 
@@ -1723,8 +2208,6 @@ addEventListener("keydown", e => {
     open.querySelector(".nav__link").focus();
   } else if (document.body.classList.contains("menu-open")) closeMenu();
 });
-
-
 </script>
 </body>
 </html>
