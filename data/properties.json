@@ -1398,7 +1398,10 @@
       "kind": "new",
       "garage": null,
       "completion": null,
-      "story": null
+      "story": null,
+      "team": [
+        { "role": "Developer", "name": "Hudson Peak Development" }
+      ]
     },
     {
       "slug": "712-clematis",

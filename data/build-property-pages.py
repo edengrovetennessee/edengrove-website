@@ -40,6 +40,19 @@ DATA  = os.path.join(ROOT, "data/properties.json")
 # this moves from the contact endpoint to the CRM one, it moves here only.
 FOLLOW_ENDPOINT = "https://dashboard.edengrovetennessee.com/__contact"
 
+# A firm with a page of its own on this site. The partner card links to it,
+# so a listing is a way into the developer's whole record rather than a dead
+# end at a name. Shepherd Group is in the list for completeness; it never
+# reaches a card, because it is pulled out above the row as the solo block.
+PARTNER_PAGES = {
+    "Shepherd Group Development":  "shepherd-group",
+    "Liebo Builders":              "liebo-builders",
+    "Ark Development Group":       "ark-development-group",
+    "Lakeland Building Partners":  "lakeland-building-partners",
+    "Campi Development":           "campi-development",
+    "Hudson Peak Development":     "hudson-peak-development",
+}
+
 def esc(s): return (s.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
                      .replace('"',"&quot;"))
 
@@ -738,6 +751,13 @@ def page(p, agents, head, bar, tail):
                          f'aria-controls="bio-{_key}">\n'
                          f'        <span>Read More</span><i aria-hidden="true"></i>\n'
                          f'      </button>')
+            _page = PARTNER_PAGES.get(t["name"])
+            _to = ""
+            if _page:
+                _to = (f'\n      <a class="p-build__link" href="../../developer/{_page}/">'
+                       f'\n        <svg viewBox="0 0 24 24" aria-hidden="true">'
+                       f'<path d="M8 5v14l11-7z"/></svg>'
+                       f'\n        Their Projects\n      </a>')
             return (f'    <div class="p-partner">\n'
                     f'      <div class="p-partner__who">\n'
                     f'{_face}\n'
@@ -745,7 +765,7 @@ def page(p, agents, head, bar, tail):
                     f'          <p class="p-partner__role">{esc(t["role"])}</p>\n'
                     f'          <p class="p-partner__name">{esc(t["name"])}</p>\n'
                     f'        </div>\n'
-                    f'      </div>{_more}\n'
+                    f'      </div>{_more}{_to}\n'
                     f'    </div>')
 
         _rows = "\n".join(_pcard(t) for t in _rest)
