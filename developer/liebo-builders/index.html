@@ -1431,6 +1431,11 @@ blockquote{
   font-size:clamp(.86rem,.82rem + .2vw,.98rem);
   letter-spacing:.1em;text-transform:uppercase;
 }
+/* THREE OF THE NINE HAVE A PAGE, and those three are links. No underline:
+   the row is a line of a list rather than a sentence with a link in it, and
+   the brass on hover is what says it can be pressed. */
+.lb-soon__a[href]{text-decoration:none;transition:color .3s var(--rise)}
+.lb-soon__a[href]:hover,.lb-soon__a[href]:focus-visible{color:var(--brass);outline:none}
 .lb-soon__a--tbc{color:var(--t2);letter-spacing:.14em}  /* --t3 composites to
   4.24:1 on the ink, under the 4.5 floor, and on these three rows the words are
   the row's content rather than a label. --t2 is 8.7:1 and still reads quieter
@@ -1778,7 +1783,10 @@ blockquote{
          landscape with a real address is worse than an empty frame. The
          Liebo Builders Spotlight carried the real rendering, so the frame is
          filled and that note is answered. -->
-    <a class="sg-work" href="../../properties.html">
+    <!-- IT POINTED AT THE PROPERTIES INDEX. The page for this address exists,
+         so the card goes to the house rather than to a list with the house
+         somewhere in it. -->
+    <a class="sg-work" href="../../property/735-clematis/">
       <div class="sg-work__frame">
         <img src="../../media/lb-clematis.jpg" alt="Rendering: 735 Clematis Dr, West Meade"
              loading="lazy" decoding="async">
@@ -1787,7 +1795,7 @@ blockquote{
       <h3 class="sg-work__addr">735 Clematis Dr<br>West Meade &middot; Nashville, TN 37205</h3>
       <p class="sg-work__line">The second Liebo home here, and the first in West
          Meade.</p>
-      <p class="sg-work__more">Register interest</p>
+      <p class="sg-work__more">View the property</p>
     </a>
 
   </div>
@@ -1804,12 +1812,12 @@ blockquote{
      Brentwood, West Meade and Nashville. Three are not yet ready to be named.</p>
 
   <ul class="lb-soon">
-    <li><span class="lb-soon__a">607 Davis Dr</span><span class="lb-soon__b">Brentwood</span></li>
+    <li><a class="lb-soon__a" href="../../property/607-davis/">607 Davis Dr</a><span class="lb-soon__b">Brentwood</span></li>
     <li><span class="lb-soon__a">702 Lynnbrook</span><span class="lb-soon__b">Nashville</span></li>
     <li><span class="lb-soon__a">704 Lynnbrook</span><span class="lb-soon__b">Nashville</span></li>
     <li><span class="lb-soon__a">712 Clematis</span><span class="lb-soon__b">West Meade</span></li>
-    <li><span class="lb-soon__a">1310 Lavada Pl</span><span class="lb-soon__b">Brentwood</span></li>
-    <li><span class="lb-soon__a">795 Rhonda Ln</span><span class="lb-soon__b">Brentwood</span></li>
+    <li><a class="lb-soon__a" href="../../property/1310-lavada/">1310 Lavada Pl</a><span class="lb-soon__b">Brentwood</span></li>
+    <li><a class="lb-soon__a" href="../../property/795-rhonda/">795 Rhonda Ln</a><span class="lb-soon__b">Brentwood</span></li>
     <li><span class="lb-soon__a lb-soon__a--tbc">To be announced</span><span class="lb-soon__b">Brentwood</span></li>
     <li><span class="lb-soon__a lb-soon__a--tbc">To be announced</span><span class="lb-soon__b">West Meade</span></li>
     <li><span class="lb-soon__a lb-soon__a--tbc">To be announced</span><span class="lb-soon__b">West Meade</span></li>
