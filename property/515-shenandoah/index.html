@@ -1295,6 +1295,37 @@ blockquote{
 }
 /* A single agent should not inherit the width of two. */
 .p-agents--1{max-width:20rem}
+/* ---- the closing band: who to call, and how to keep up ----
+   Two columns of one idea each, so the end of the page is one screen rather
+   than two. The children keep their own widths on a page where they stand
+   alone, so the band unsets the ones that would leave a half empty column:
+   the agents grid is 50rem on its own and the signup 30rem.
+   Below 861px there is not room for two columns of names and a field, so
+   they stack in the order they are read: who is selling it, then how to
+   follow it. */
+.p-close{
+  max-width:72rem;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2.4rem,5vw,5rem);align-items:start;
+}
+.p-close .p-agents{
+  max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem);
+  /* 14rem is the right floor for a grid that owns the page. In half of one
+     it drops the second agent onto a second row and the portraits go to
+     full column width, which put a column of two faces 1800px deep beside
+     a form 280px deep. Two across at any width this band is ever given. */
+  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:clamp(1.2rem,2.5vw,2rem);
+}
+.p-close .p-agents--1{max-width:20rem;margin-inline:auto}
+/* The portraits are the page's largest faces when the agents own a section
+   of their own. Beside a form they are one of two things on a line, so they
+   come down to 11rem and the two columns finish within a hundred pixels of
+   each other instead of one running twice the other's depth. */
+.p-close .p-agent__photo{max-width:11rem;margin-inline:auto}
+.p-close .p-form{max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem)}
+@media (max-width:860px){
+  .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
+}
 .p-agent{text-align:center}
 /* 4:5, not square. Ryan, 8 Nov: the square was cropping these down to a
    head on a background. A portrait frame is the same shape the team page
@@ -1961,46 +1992,6 @@ blockquote{
   </div>
 </section>
 
-<!-- ============================= FOLLOW THE BUILD ==========================
-     PROPERTY: the project's own list. The house completes in February 2027,
-     so most of the people who care about it today will not be buying it
-     today; this is the one thing on the page that asks them for a way to
-     keep talking.
-
-     Same Worker and the same contract as the 715 Davis timeline: origin
-     locked, throttled, honeypot thrown away server side, and the topic is
-     what tells the inbox which list a sign-up belongs to.
-
-     ⚠ IT MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED. Every
-     path that is not a confirmed 200 says so and gives an address to write
-     to instead. The inquiry form at the foot of this page is still unwired
-     and still says so; this one is live.
-     ====================================================================== -->
-<section class="p-sec p-sec--tight" id="follow" aria-labelledby="follow-h">
-  <h2 class="p-eyebrow" id="follow-h">Follow the Build</h2>
-  <div class="p-lede">
-    <p>The house completes in February 2027. Leave your email and you will get
-       each update as it goes out: the renderings as they are released, the
-       milestones on site, and the week it comes to market.</p>
-  </div>
-
-  <form class="p-form p-form--one" id="followForm" novalidate>
-    <label class="visually-hidden" for="followEmail">Email address</label>
-    <input id="followEmail" name="email" type="email" placeholder="Enter your email"
-           autocomplete="email" required>
-    <div class="p-hp" aria-hidden="true">
-      <label for="followWebsite">Website</label>
-      <input id="followWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-    </div>
-    <button type="submit">Follow</button>
-  </form>
-
-  <p class="p-terms p-lede">We will use it for these updates and nothing else.
-     See our <a href="../../privacy.html">Privacy Policy</a> and
-     <a href="../../terms.html">Terms</a>.</p>
-  <p class="p-note p-lede" id="followNote" role="status"></p>
-</section>
-
 <!-- ================================ LOCATION ============================== -->
 <section class="p-sec" aria-labelledby="hood-h">
   <h2 class="p-eyebrow" id="hood-h">Brentwood</h2>
@@ -2038,37 +2029,79 @@ blockquote{
   </div>
 </section>
 
-<!-- =============================== PRESENTED ============================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="agents-h">
-  <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-  <!-- Two listing agents, so the base .p-agents grid rather than --1. It is
-       auto-fit at minmax(14rem,1fr), so two sit side by side and collapse on
-       a phone without a new rule. -->
-  <div class="p-agents">
-    <div class="p-agent">
-      <div class="p-agent__photo">
-        <img src="../../media/agent-blake.jpg" alt="Blake Barker" loading="lazy" decoding="async">
+<!-- ====================== PRESENTED BY, AND THE LIST ======================
+     Ryan, 22 Dec: the agents on the left and Follow the Build on the right,
+     to condense the page. They were two full height sections, one of them
+     up near the builder; a visitor met the signup before they had seen the
+     house and met the agents a screen later. One band, two columns, at the
+     foot of the page where somebody who has read it is deciding what to do
+     next: call, or stay in touch.
+
+     THE SIGNUP STILL NEVER THANKS SOMEBODY FOR AN ADDRESS THAT WAS NOT
+     STORED. The one path to a thank-you is a confirmed 200 with ok:true;
+     every other path says it did not go through and gives an address to
+     write to. The inquiry form at the foot of the page is still unwired and
+     still says so.
+     ====================================================================== -->
+<section class="p-sec p-sec--tight" aria-label="Presented by, and follow the build">
+  <div class="p-close">
+  <section class="p-close__col" aria-labelledby="agents-h">
+    <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
+    <!-- Two listing agents, so the base .p-agents grid rather than --1. It is
+         auto-fit at minmax(14rem,1fr), so two sit side by side and collapse on
+         a phone without a new rule. -->
+    <div class="p-agents">
+      <div class="p-agent">
+        <div class="p-agent__photo">
+          <img src="../../media/agent-blake.jpg" alt="Blake Barker" loading="lazy" decoding="async">
+        </div>
+        <p class="p-agent__name">Blake Barker</p>
+        <ul>
+          <li>Eden Grove at Compass</li>
+          <li><a href="tel:+16157234844">(615) 723-4844</a></li>
+          <li><a href="mailto:blake@edengrovetennessee.com">blake@edengrovetennessee.com</a></li>
+          <li><a href="../../team.html">edengrovetennessee.com</a></li>
+        </ul>
       </div>
-      <p class="p-agent__name">Blake Barker</p>
-      <ul>
-        <li>Eden Grove at Compass</li>
-        <li><a href="tel:+16157234844">(615) 723-4844</a></li>
-        <li><a href="mailto:blake@edengrovetennessee.com">blake@edengrovetennessee.com</a></li>
-        <li><a href="../../team.html">edengrovetennessee.com</a></li>
-      </ul>
-    </div>
-    <div class="p-agent">
-      <div class="p-agent__photo">
-        <img src="../../media/agent-joe.jpg" alt="Joe Archer" loading="lazy" decoding="async">
+      <div class="p-agent">
+        <div class="p-agent__photo">
+          <img src="../../media/agent-joe.jpg" alt="Joe Archer" loading="lazy" decoding="async">
+        </div>
+        <p class="p-agent__name">Joe Archer</p>
+        <ul>
+          <li>Eden Grove at Compass</li>
+          <li><a href="tel:+16153593522">(615) 359-3522</a></li>
+          <li><a href="mailto:joe@edengrovetennessee.com">joe@edengrovetennessee.com</a></li>
+          <li><a href="../../team.html">edengrovetennessee.com</a></li>
+        </ul>
       </div>
-      <p class="p-agent__name">Joe Archer</p>
-      <ul>
-        <li>Eden Grove at Compass</li>
-        <li><a href="tel:+16153593522">(615) 359-3522</a></li>
-        <li><a href="mailto:joe@edengrovetennessee.com">joe@edengrovetennessee.com</a></li>
-        <li><a href="../../team.html">edengrovetennessee.com</a></li>
-      </ul>
     </div>
+  </section>
+
+  <section class="p-close__col" id="follow" aria-labelledby="follow-h">
+    <h2 class="p-eyebrow" id="follow-h">Follow the Build</h2>
+    <div class="p-lede">
+      <p>The house completes in February 2027. Leave your email and you will get
+         each update as it goes out: the renderings as they are released, the
+         milestones on site, and the week it comes to market.</p>
+    </div>
+
+    <form class="p-form p-form--one" id="followForm" novalidate>
+      <label class="visually-hidden" for="followEmail">Email address</label>
+      <input id="followEmail" name="email" type="email" placeholder="Enter your email"
+             autocomplete="email" required>
+      <div class="p-hp" aria-hidden="true">
+        <label for="followWebsite">Website</label>
+        <input id="followWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit">Follow</button>
+    </form>
+
+    <p class="p-terms p-lede">We will use it for these updates and nothing else.
+       See our <a href="../../privacy.html">Privacy Policy</a> and
+       <a href="../../terms.html">Terms</a>.</p>
+    <p class="p-note p-lede" id="followNote" role="status"></p>
+  </section>
   </div>
 </section>
 
