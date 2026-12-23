@@ -1093,9 +1093,9 @@
       "hood": null,
       "status": "Private Exclusive",
       "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
+      "sqft": "7,000+",
+      "beds": 5,
+      "baths": "5 Full, 2 Half",
       "acres": null,
       "mls": null,
       "builder": "liebo",
@@ -1106,11 +1106,12 @@
       "kind": "new",
       "film_cap": null,
       "garage": null,
-      "completion": null,
+      "completion": "Winter 2027",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
       "sqft_exact": null,
+      "story_note": "Square footage, layout and features are Ark Development Group's, published before construction, and are subject to change.",
       "story": null,
       "film": null,
       "gallery": [
@@ -1129,7 +1130,14 @@
           ]
         }
       ],
-      "features": null,
+      "features": [
+        "Pool and Hot Tub",
+        "Sun Room",
+        "In-Law Suite",
+        "Outdoor Kitchen",
+        "Wellness Room with Gym and Sauna",
+        "Theater Room"
+      ],
       "team": [
         {
           "role": "Developer",
