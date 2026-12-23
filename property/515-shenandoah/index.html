@@ -945,11 +945,6 @@ blockquote{
   aspect-ratio:16/9;overflow:hidden;background:#1b1f19;
   display:grid;place-items:center;
 }
-.p-band__back{
-  position:absolute;inset:-8%;background-size:cover;background-position:center;
-  filter:blur(30px) saturate(.8) brightness(.48);transform:scale(1.08);
-}
-.p-band__back::after{content:"";position:absolute;inset:0;background:rgba(20,23,15,.34)}
 /* the cover. object-position sits above centre because the room is vaulted
    and the ceiling is the half worth keeping when a 4:3 rendering is cropped
    into a 16:9 band. */
@@ -957,28 +952,22 @@ blockquote{
   position:absolute;inset:0;width:100%;height:100%;
   object-fit:cover;object-position:center 46%;filter:brightness(.92);
 }
-/* once it is playing: the column takes its height from the band and its
-   width from the film's own shape, and the cover goes behind it blurred */
-.p-band__col{position:relative;height:100%;aspect-ratio:9/16;max-width:100%}
-.p-band__frame{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* the cover keeps its 16:9 shape at every width: it is a still, not the
+   film, and pressing it leaves the page. */
 @media (max-width:760px){
   /* DOUBLED CLASS: the phone rule for .p-band is declared later and would
      otherwise take the shape away from the cover. */
   .p-band--film.p-band--film{aspect-ratio:16/9;max-width:none}
-  /* there is no room beside a 9:16 film on a phone, so once it is playing
-     the band takes the film's shape and the backdrop has nothing to do */
-  .p-band--film.p-band--film[data-playing]{aspect-ratio:9/16;max-width:24rem;margin-inline:auto}
-  .p-band--film[data-playing] .p-band__col{height:100%;width:100%;aspect-ratio:auto}
-  .p-band--film[data-playing] .p-band__back{display:none}
 }
+/* the play mark and the line under it are links here, not buttons */
+.p-film__play,.p-film__cap{text-decoration:none}
 /* the column takes its height from the band and its width from its own
    shape, so the film is never cropped */
 .p-reel--band{position:relative;height:100%;width:auto;margin:0}
 @media (max-width:760px){
   /* no room either side of a 9:16 film on a phone: it takes the width at its
-     own shape and the backdrop has nothing left to do */
+     own shape */
   .p-band{aspect-ratio:auto;max-width:24rem;background:none}
-  .p-band__back{display:none}
   .p-reel--band{height:auto;width:100%}
 }
 .p-reel{position:relative;margin:0;background:#1b1f19;overflow:hidden;aspect-ratio:9/16}
@@ -1191,6 +1180,22 @@ blockquote{
   background:#1b1f19;border:1px solid rgba(182,169,124,.22);
 }
 .p-partner__face img{width:100%;height:100%;object-fit:cover;display:block}
+.p-partner__face--mark{display:grid;place-items:center}
+/* LANDSCAPE ARCHITECTURE is 22 letters and THE ADDISON GROUP is 17, and in
+   a four column row they wrap: both did even before a circle took 50px off
+   the line, which is why these controls have never sat level between 901
+   and 1280. A head one line taller than its neighbours drops that card's
+   Read More below the rest, so at four columns the role and the name each
+   reserve two lines whether they use them or not. Below 901px the columns
+   are wide enough that nothing wraps and nothing is reserved. */
+@media (min-width:901px){
+  .p-build__grid .p-partner__role,
+  .p-build__grid .p-partner__name{min-height:3em;min-height:2lh}
+}
+.p-partner__face--mark span{
+  font-family:var(--ui);font-weight:300;font-size:.6rem;
+  letter-spacing:.16em;text-indent:.16em;color:var(--brass);
+}
 /* Role and name stay centered; the bio sets left. A paragraph of ragged-center
    text in a 280px column is hard work to read. */
 .p-partner p{
@@ -1574,31 +1579,29 @@ blockquote{
 <section class="p-sec p-sec--tight" aria-labelledby="film-h">
   <h2 class="p-eyebrow" id="film-h">Film</h2>
 
-  <!-- PROPERTY: the rendering film, youtube.com/shorts/yDPU7GKRoZE.
+  <!-- PROPERTY: the rendering film, https://www.youtube.com/shorts/yDPU7GKRoZE.
 
-       THE COVER IS A STILL AND THE FILM IS VERTICAL, so the band does two
-       things. Before the press it is 16:9 and shows the cover Ryan chose,
-       the primary bedroom rendering, which was already in media as
-       sh-pri-2.jpg and already in the gallery below: nothing new was added
-       for it. On the press the cover becomes the blurred backdrop and the
-       player takes its own 9:16 column in the middle, so a Short is never
-       letterboxed into a wide frame.
+       IT LINKS OUT RATHER THAN EMBEDDING. Ryan, 22 Dec: send them straight
+       to YouTube. So this is a cover and a play mark over an anchor, and
+       nothing on this page loads a player. The cover is the primary bedroom
+       rendering, already in media as sh-pri-2.jpg and already in the gallery
+       below: nothing new was added for it.
 
-       Nothing is requested from YouTube until that press, through
-       youtube-nocookie, with rel=0 so the end card cannot offer a
-       competitor's listing video. -->
+       The film is a Short, so it is 9:16 and would letterbox inside this
+       16:9 frame anyway. YouTube shows it at its own shape, which is the
+       other half of why this is a link rather than a player. -->
   <div class="p-band p-band--film">
     <img class="p-band__cover" src="../../media/sh-pri-2.jpg" alt="" aria-hidden="true"
          width="1448" height="1086" loading="lazy" decoding="async">
-    <button class="p-film__play" type="button" id="renderPlay"
-            aria-label="Watch the rendering film for 515 Shenandoah Dr">
+    <a class="p-film__play" href="https://www.youtube.com/shorts/yDPU7GKRoZE" target="_blank" rel="noopener"
+       aria-label="Watch the rendering film for 515 Shenandoah Dr on YouTube">
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
-    </button>
+    </a>
   </div>
-  <button class="p-film__cap" type="button" id="renderCap">
+  <a class="p-film__cap" href="https://www.youtube.com/shorts/yDPU7GKRoZE" target="_blank" rel="noopener">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
     Watch the Rendering Film
-  </button>
+  </a>
 
   <div class="p-duo">
     <figure class="p-reel">
@@ -1933,6 +1936,11 @@ blockquote{
            four columns in a row and a square portrait at the top of each one
            turns the band into a contact sheet of strangers. -->
       <div class="p-partner__who">
+        <!-- FILLER UNTIL THERE IS A PORTRAIT. A monogram in the same circle
+             as the three faces beside it, so the row keeps its rhythm
+             without inventing a photograph of somebody. Swap the div for an
+             img the day one arrives. -->
+        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>AG</span></div>
         <div>
           <p class="p-partner__role">Landscape Architecture</p>
           <p class="p-partner__name">The Addison Group</p>
@@ -2162,45 +2170,6 @@ blockquote{
    The one path that shows a thank-you is a confirmed 200 with ok:true. Every
    other path, including an offline browser, says it did not go through and
    gives somewhere to write instead. */
-/* ---- the rendering film ----
-   A YouTube Short, so 9:16. The press swaps the cover for a blurred copy of
-   itself and drops the player into a column of the film's own shape, which
-   is the only way a vertical film sits in a wide frame without bars. */
-const SHEN_FILM_ID = "yDPU7GKRoZE";
-
-const rband = document.querySelector(".p-band--film");
-if (rband && SHEN_FILM_ID) {
-  const rplay = document.getElementById("renderPlay");
-  const rcap  = document.getElementById("renderCap");
-  const cover = rband.querySelector(".p-band__cover");
-
-  const openRender = () => {
-    if (rband.querySelector("iframe")) return;
-
-    const back = document.createElement("div");
-    back.className = "p-band__back";
-    back.setAttribute("aria-hidden", "true");
-    if (cover) back.style.backgroundImage = `url(${cover.getAttribute("src")})`;
-
-    const col = document.createElement("div");
-    col.className = "p-band__col";
-    const f = document.createElement("iframe");
-    f.className = "p-band__frame";
-    f.src = `https://www.youtube-nocookie.com/embed/${SHEN_FILM_ID}?autoplay=1&rel=0&modestbranding=1`;
-    f.title = "515 Shenandoah Dr \u2014 the rendering film";
-    f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
-    f.allowFullscreen = true;
-    col.appendChild(f);
-
-    rband.replaceChildren(back, col);
-    rband.setAttribute("data-playing", "");
-    if (rcap) rcap.hidden = true;
-  };
-
-  rplay.addEventListener("click", openRender);
-  if (rcap) rcap.addEventListener("click", openRender);
-}
-
 const FOLLOW_ENDPOINT = "https://dashboard.edengrovetennessee.com/__contact";
 
 const followForm = document.getElementById("followForm");
