@@ -1212,6 +1212,58 @@ blockquote{
 @media (prefers-reduced-motion:reduce){ .p-partner__toggle i{transition:none} }
 @media (prefers-reduced-motion:reduce){ .p-partner__more{transition:none} }
 
+/* ------------------------- the walk-through ------------------------------
+   Lifted from 715 Davis, which took it from 1306 Clifton: a rendering and
+   the paragraph about it side by side, the picture changing sides every
+   other row. The gallery below is still the whole set; this is the route
+   through the house.
+
+   DOUBLED CLASSES throughout: the even-row rule and the shape modifier have
+   to beat each other in a fixed order, and a single class would be at the
+   mercy of whatever is declared after it. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+  scroll-margin-top:clamp(2rem,9vh,5rem);
+}
+/* `order` moves where the picture is drawn, not which track it lands in, so
+   the tracks swap with it or the right hand picture comes out a third
+   smaller than the rows either side of it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr suits a 16:9 frame; a
+   square given the same column runs tall and strands the writing in air
+   beside it. */
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
+/* TWO RENDERINGS ARE NOT LANDSCAPE: the great room is square and the powder
+   room is a 9:16 portrait. A row of two square frames holds both without
+   taking the ceiling off one and the mirror off the other. */
+.p-gal__row--sq{grid-template-columns:repeat(2,1fr)}
+.p-gal__row--sq .p-shot{aspect-ratio:1/1}
+
 /* ---- agents ---- */
 .p-agents{
   max-width:50rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
@@ -1341,6 +1393,11 @@ blockquote{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
   border:0;background:rgba(20,23,15,.3);cursor:pointer;color:#fff;
   transition:background .3s var(--rise)}
+/* THE MARK HAS TO GO WHEN THE FILM STARTS. The handler sets hidden on it,
+   but hidden is only a default display:none and this is a grid, so without
+   this the play mark sat over the playing film. Ryan, 22 Dec: the play
+   button on the film is not going away. */
+.p-film__play[hidden]{display:none}
 .p-film__play:hover,.p-film__play:focus-visible{background:rgba(20,23,15,.14);outline:none}
 .p-film__play span{
   display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;
@@ -1848,6 +1905,7 @@ blockquote{
     <div class="reveal" style="animation-delay:.5s">
       <span class="p-hero__status">Private Exclusive</span>
       <h1>6212 Bridlewood Ln</h1>
+      <p class="p-hero__price">$7,000,000<i>&middot;</i>8,682 Sq Ft<i>&middot;</i>5 Bed<i>&middot;</i>6.3 Bath</p>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>
     </div>
   </div>
@@ -1863,15 +1921,72 @@ blockquote{
 
   <dl class="p-facts">
     <div><dt>Status</dt><dd>Private Exclusive</dd></div>
-    <div><dt>Price</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Square Feet</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Bedrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Bathrooms</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Acreage</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Price</dt><dd>$7,000,000</dd></div>
+    <div><dt>Square Feet</dt><dd>8,682</dd></div>
+    <div><dt>Bedrooms</dt><dd>5</dd></div>
+    <div><dt>Bathrooms</dt><dd>6 Full, 3 Half</dd></div>
+    <div><dt>Garage</dt><dd>4 Car</dd></div>
+    <div><dt>Acreage</dt><dd>1.03</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Completion</dt><dd>2028</dd></div>
   </dl>
+</section>
+
+<!-- ============================ BEHIND THE BUILD ========================== -->
+<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+  <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
+  <!-- THE TEAM THE WAY 515 SHENANDOAH DOES IT: a face beside the name and
+       everything else behind a control, which is the shape that works
+       whether or not there is a photograph or a word of bio to put in it.
+       It was a dl of names, which was itself a fix for a row of empty
+       portrait frames. -->
+  <div class="p-build__grid p-build__grid--3">
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-chase.jpg" alt="Chase Pasternak of PW Estates" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Builder</p>
+          <p class="p-partner__name">PW Estates</p>
+        </div>
+      </div>
+      <div class="p-partner__more" id="bio-builder"><div>
+        <p>Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.</p>
+        <p>Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-andrew.jpg" alt="Andrew King" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Architect</p>
+          <p class="p-partner__name">Andrew King</p>
+        </div>
+      </div>
+      <div class="p-partner__more" id="bio-architect"><div>
+        <p>Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.</p>
+        <p>His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>CZ</span></div>
+        <div>
+          <p class="p-partner__role">Interior Design</p>
+          <p class="p-partner__name">Catherine Zelnick</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ====================== PRESENTED BY, AND THE LIST ======================
@@ -2152,63 +2267,6 @@ addEventListener("keydown", e => {
     open.querySelector(".nav__link").focus();
   } else if (document.body.classList.contains("menu-open")) closeMenu();
 });
-
-
-
-/* ---- follow the build ----
-   One endpoint for every property; the topic is what says which house, and
-   therefore whose book the sign-up lands in.
-
-   THE ONE PATH TO A THANK-YOU is a confirmed 200 with ok:true. Every other
-   path, an offline browser included, says it did not go through and gives
-   an address to write to. Thanking somebody for an address that was never
-   stored is the one failure this form must not have. */
-(() => {
-  const form = document.getElementById("followForm");
-  if (!form) return;
-  const note = document.getElementById("followNote");
-  const btn  = form.querySelector("button[type=submit]");
-  const say  = msg => { note.textContent = msg; note.setAttribute("data-on", ""); };
-
-  form.addEventListener("submit", async e => {
-    e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
-    if (data.website) return;                     // a bot filled the honeypot
-    const email = String(data.email || "").trim();
-    if (!email || !email.includes("@")) return say("Please add an email address.");
-
-    data.name    = "Project updates sign-up";
-    data.topic   = "1211 Jefferson Davis Dr project updates";
-    data.message = "Sign-up from the 1211 Jefferson Davis Dr property page.";
-
-    btn.disabled = true;
-    const was = btn.textContent;
-    btn.textContent = "Sending";
-    say("Sending\u2026");
-
-    try {
-      const res = await fetch("https://dashboard.edengrovetennessee.com/__contact", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(data),
-      });
-      const out = await res.json().catch(() => ({}));
-      if (res.ok && out.ok) {
-        form.reset();
-        say("You are on the list \u2014 the next update comes to you.");
-        btn.textContent = "Done";
-        return;                      // leave it disabled: one sign-up per visit
-      }
-      say(out.error || "That did not go through. Please email " +
-                       "connect@edengrovetennessee.com and we will add you.");
-    } catch {
-      say("That did not go through \u2014 you may be offline. Please email " +
-          "connect@edengrovetennessee.com and we will add you.");
-    }
-    btn.disabled = false;
-    btn.textContent = was;
-  });
-})();
 </script>
 </body>
 </html>

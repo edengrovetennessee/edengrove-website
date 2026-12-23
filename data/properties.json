@@ -498,23 +498,26 @@
       "town": "Brentwood",
       "state": "TN",
       "zip": "37027",
-      "hood": "Brentwood",
+      "hood": "Carondelet",
       "status": "Private Exclusive",
-      "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
-      "acres": null,
+      "price": "$5,400,000",
+      "sqft": "7,812",
+      "beds": 6,
+      "baths": "6 Full, 2 Half",
+      "acres": 0.9,
       "mls": null,
       "builder": null,
-      "agent": null,
+      "agent": [
+        "blake",
+        "joe"
+      ],
       "hero": null,
       "veil": true,
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
-      "completion": null,
+      "garage": "4 Car",
+      "completion": "2027",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
@@ -522,7 +525,27 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Guy Land"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Catherine Zelnick"
+        }
+      ]
     },
     {
       "slug": "607-davis",
@@ -702,13 +725,13 @@
       "town": null,
       "state": "TN",
       "zip": null,
-      "hood": null,
+      "hood": "Carondelet",
       "status": "Private Exclusive",
-      "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
-      "acres": null,
+      "price": "$5,250,000",
+      "sqft": "7,299",
+      "beds": 5,
+      "baths": "6 Full, 2 Half",
+      "acres": 1.79,
       "mls": null,
       "builder": null,
       "agent": null,
@@ -717,8 +740,8 @@
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
-      "completion": null,
+      "garage": "4 Car",
+      "completion": "2027",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
@@ -726,7 +749,40 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Andrew King",
+          "photo": "build-andrew.jpg",
+          "alt": "Andrew King",
+          "bio": [
+            "Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.",
+            "His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage."
+          ]
+        },
+        {
+          "role": "Interior Design",
+          "name": "CG Studios",
+          "photo": "build-carli.jpg",
+          "alt": "Carli of CG Studios",
+          "bio": [
+            "Owner and principal designer of CG Studios. A northwest soul born and raised in Seattle, Washington, Carli has been practicing interior design in the Nashville area since graduating with a B.S. in Interior Design from Abilene Christian University in 2017.",
+            "Her professional experience includes everything from architecture and space planning, to interior selections during construction, to styling with furniture and accessories. She has collaborated with clients and builders to design luxury homes in the greater Nashville area and beyond.",
+            "Her personal style can be described as warm and organic, marrying natural textures and tones with clean lines and balanced minimalism. Her ideal space is inspired by Pacific Northwest and Nordic landscapes."
+          ]
+        }
+      ]
     },
     {
       "slug": "9003-carondelet",
@@ -734,13 +790,13 @@
       "town": null,
       "state": "TN",
       "zip": null,
-      "hood": null,
+      "hood": "Carondelet",
       "status": "Private Exclusive",
-      "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
-      "acres": null,
+      "price": "$5,750,000",
+      "sqft": "8,673",
+      "beds": 6,
+      "baths": "6 Full, 3 Half",
+      "acres": 1.01,
       "mls": null,
       "builder": null,
       "agent": null,
@@ -749,8 +805,8 @@
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
-      "completion": null,
+      "garage": "4 Car",
+      "completion": "2028",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
@@ -758,7 +814,33 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Andrew King",
+          "photo": "build-andrew.jpg",
+          "alt": "Andrew King",
+          "bio": [
+            "Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.",
+            "His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage."
+          ]
+        },
+        {
+          "role": "Interior Design",
+          "name": "Catherine Zelnick"
+        }
+      ]
     },
     {
       "slug": "6212-bridlewood",
@@ -766,13 +848,13 @@
       "town": null,
       "state": "TN",
       "zip": null,
-      "hood": null,
+      "hood": "River Oaks",
       "status": "Private Exclusive",
-      "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
-      "acres": null,
+      "price": "$7,000,000",
+      "sqft": "8,682",
+      "beds": 5,
+      "baths": "6 Full, 3 Half",
+      "acres": 1.03,
       "mls": null,
       "builder": null,
       "agent": null,
@@ -781,8 +863,8 @@
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
-      "completion": null,
+      "garage": "4 Car",
+      "completion": "2028",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
@@ -790,7 +872,33 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Andrew King",
+          "photo": "build-andrew.jpg",
+          "alt": "Andrew King",
+          "bio": [
+            "Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.",
+            "His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage."
+          ]
+        },
+        {
+          "role": "Interior Design",
+          "name": "Catherine Zelnick"
+        }
+      ]
     },
     {
       "slug": "216-long-valley",
@@ -798,13 +906,13 @@
       "town": null,
       "state": "TN",
       "zip": null,
-      "hood": null,
+      "hood": "River Oaks",
       "status": "Private Exclusive",
-      "price": null,
-      "sqft": null,
-      "beds": null,
-      "baths": null,
-      "acres": null,
+      "price": "$7,000,000",
+      "sqft": "9,042",
+      "beds": 6,
+      "baths": "7 Full, 2 Half",
+      "acres": 1.07,
       "mls": null,
       "builder": null,
       "agent": null,
@@ -813,8 +921,8 @@
       "follow": true,
       "kind": "new",
       "film_cap": null,
-      "garage": null,
-      "completion": null,
+      "garage": "4 Car",
+      "completion": "2028",
       "gallery_note": null,
       "focus": null,
       "film_note": null,
@@ -822,7 +930,27 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "Hyde Construction"
+        },
+        {
+          "role": "Architect",
+          "name": "Andrew King",
+          "photo": "build-andrew.jpg",
+          "alt": "Andrew King",
+          "bio": [
+            "Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.",
+            "His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage."
+          ]
+        },
+        {
+          "role": "Interior Design",
+          "name": "Catherine Zelnick"
+        }
+      ]
     },
     {
       "slug": "795-rhonda",

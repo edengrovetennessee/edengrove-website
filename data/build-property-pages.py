@@ -1066,7 +1066,12 @@ def page(p, agents, head, bar, tail):
     # worth saying out loud, but the flag has always been the right place.
     if not p["follow"]:
         follow = follow_js = ""
-    elif A:
+    # ONE AGENT OR TWO. A is only set when there is exactly one, because the
+    # sentence that asks for the call cannot choose between two names. The
+    # signup has no such problem: it needs somebody to land with, and two
+    # listing agents are two people it can land with. 706 Davis is the first
+    # property here with a pair, and it was printing the no-form notice.
+    elif _AGS:
         # The house's own completion date if we have one. A signup that says
         # when the house is done is asking for a year of somebody's inbox
         # with the end of it in view.
@@ -1127,7 +1132,7 @@ def page(p, agents, head, bar, tail):
 
     data.name    = "Project updates sign-up";
     data.topic   = {json.dumps(p["address"] + " project updates")};
-    data.message = {json.dumps("Sign-up from the " + full + " property page. Listing agent: " + (A["name"] if A else "unassigned") + ".")};
+    data.message = {json.dumps("Sign-up from the " + full + " property page. Listing agent: " + (" and ".join(a["name"] for a in _AGS) if _AGS else "unassigned") + ".")};
 
     btn.disabled = true;
     const was = btn.textContent;
