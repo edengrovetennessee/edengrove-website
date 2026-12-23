@@ -60,7 +60,7 @@ FIRMS = [
            "two half, on 0.97 acres. Pool, spa, sauna, gym and a theater. "
            "Built by Liebo Builders, architecture and interiors by Mark Lynn "
            "Designs."},
-   {"href":"../../property/795-rhonda/", "img":None,
+   {"href":"../../property/795-rhonda/", "img":"../../media/rh-hero.jpg", "alt":"Rendering: 795 Rhonda Ln, Nashville",
     "addr":"795 Rhonda Ln<br>Nashville, TN",
     "state":"Private Exclusive &middot; Pre-Construction",
     "line":"West Nashville. Built by Liebo Builders, designed by Mark Lynn "
@@ -143,19 +143,19 @@ FIRMS = [
          "Nashville and around the city.",
 
  "work": [
-   {"href":"../../property/828-belton/", "img":None,
+   {"href":"../../property/828-belton/", "img":"../../media/bel828-hero.jpg", "alt":"Rendering: 828 Belton Dr, Nashville",
     "addr":"828 Belton Dr<br>Nashville, TN",
     "state":"Private Exclusive &middot; Completion 2027",
     "line":"West Meade. 6,980 square feet, five bedrooms, five full baths "
            "and two half, on 0.91 acres. Developed by Hudson Peak "
            "Development, designed by Ann Jost of Jost Architecture."},
-   {"href":"../../property/604-s-15th/", "img":None,
+   {"href":"../../property/604-s-15th/", "img":"../../media/s15-hero.jpg", "alt":"Rendering: 604 S 15th St, Nashville",
     "addr":"604 S 15th St<br>Nashville, TN",
     "state":"Private Exclusive &middot; Completion 2027",
     "line":"East Nashville. 3,597 square feet, four bedrooms, three full "
            "baths and one half, on 0.2 acres. Developed by Hudson Peak "
            "Development, designed by Mark Lynn Designs."},
-   {"href":"../../property/2305-cisco/", "img":None,
+   {"href":"../../property/2305-cisco/", "img":"../../media/cis-hero.jpg", "alt":"Rendering: 2305 Cisco St, Nashville",
     "addr":"2305 Cisco St<br>Nashville, TN",
     "state":"Private Exclusive",
     "line":"Developed by Hudson Peak Development. Figures to come."},
@@ -222,7 +222,7 @@ FIRMS = [
          "Leiper&rsquo;s Fork and across Williamson County.",
 
  "work": [
-   {"href":"../../property/2495-deer-meadow/", "img":None,
+   {"href":"../../property/2495-deer-meadow/", "img":"../../media/dm-hero.jpg", "alt":"Rendering: 2495 Deer Meadow Ln, Arrington",
     "addr":"2495 Deer Meadow Ln<br>Arrington, TN 37014",
     "state":"Private Exclusive &middot; Completion 2027",
     "line":"8.73 acres in Arrington. 3,000 square feet, three bedrooms, two "
@@ -288,19 +288,19 @@ FIRMS = [
          "on one side, twenty years of design and detail on the other.",
 
  "work": [
-   {"href":"../../property/828-belton/", "img":None,
+   {"href":"../../property/828-belton/", "img":"../../media/bel828-hero.jpg", "alt":"Rendering: 828 Belton Dr, Nashville",
     "addr":"828 Belton Dr<br>Nashville, TN",
     "state":"Private Exclusive &middot; Completion 2027",
     "line":"West Meade. 6,980 square feet, five bedrooms, five full baths "
            "and two half, on 0.91 acres. Built by Lakeland Building "
            "Partners, designed by Ann Jost of Jost Architecture."},
-   {"href":"../../property/604-s-15th/", "img":None,
+   {"href":"../../property/604-s-15th/", "img":"../../media/s15-hero.jpg", "alt":"Rendering: 604 S 15th St, Nashville",
     "addr":"604 S 15th St<br>Nashville, TN",
     "state":"Private Exclusive &middot; Completion 2027",
     "line":"East Nashville. 3,597 square feet, four bedrooms, three full "
            "baths and one half, on 0.2 acres. Built by Lakeland Building "
            "Partners, designed by Mark Lynn Designs."},
-   {"href":"../../property/2305-cisco/", "img":None,
+   {"href":"../../property/2305-cisco/", "img":"../../media/cis-hero.jpg", "alt":"Rendering: 2305 Cisco St, Nashville",
     "addr":"2305 Cisco St<br>Nashville, TN",
     "state":"Private Exclusive",
     "line":"The third of the three Hudson Peak houses Eden Grove "
