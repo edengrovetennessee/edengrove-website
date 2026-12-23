@@ -291,10 +291,16 @@
       ],
       "features": null,
       "team": [
-        [
-          "Developer",
-          "Shepherd Group Development"
-        ],
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -307,7 +313,13 @@
         },
         {
           "role": "Architect",
-          "name": "Tarl LaRocco"
+          "name": "Tarl LaRocco",
+          "photo": "build-tarl.jpg",
+          "alt": "Tarl LaRocco of Tarl LaRocco Designs",
+          "bio": [
+            "Tarl started in construction and residential design in Florence, Oregon, then moved to Middle Tennessee, worked in operations and design with a Gallatin builder, and opened his own Nashville practice in 2005.",
+            "Two decades on, Tarl LaRocco Designs draws custom homes, historic renovations, lake houses, townhomes and mixed use infill around Nashville, working regularly with local builders and developers. The Nashville Historical Commission gave him an Infill Preservation Award."
+          ]
         },
         {
           "role": "Interior Design",
@@ -475,10 +487,16 @@
       ],
       "features": null,
       "team": [
-        [
-          "Developer",
-          "Shepherd Group Development"
-        ],
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -491,7 +509,13 @@
         },
         {
           "role": "Architect",
-          "name": "Tarl LaRocco"
+          "name": "Tarl LaRocco",
+          "photo": "build-tarl.jpg",
+          "alt": "Tarl LaRocco of Tarl LaRocco Designs",
+          "bio": [
+            "Tarl started in construction and residential design in Florence, Oregon, then moved to Middle Tennessee, worked in operations and design with a Gallatin builder, and opened his own Nashville practice in 2005.",
+            "Two decades on, Tarl LaRocco Designs draws custom homes, historic renovations, lake houses, townhomes and mixed use infill around Nashville, working regularly with local builders and developers. The Nashville Historical Commission gave him an Infill Preservation Award."
+          ]
         },
         {
           "role": "Interior Design",
@@ -594,7 +618,13 @@
       "team": [
         {
           "role": "Developer",
-          "name": "Shepherd Group Development"
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
         },
         {
           "role": "Builder",
@@ -689,7 +719,13 @@
         },
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architect",
@@ -752,7 +788,12 @@
         {
           "role": "Architect",
           "name": "Jost Architecture",
-          "alt": "Ann Jost of Jost Architecture"
+          "photo": "build-anne.jpg",
+          "alt": "Anne Jost of Jost Architecture",
+          "bio": [
+            "Anne was born and raised in the Nashville area and has worked since 2012 with clients across Middle Tennessee, alongside local architects, builders and developers. Her experience working closely with general contractors makes her an advocate for her clients, and she is committed to positive working relationships on every project.",
+            "She has planned residential new builds, large remodels and additions, including work on historic properties, as well as commercial builds, institutional projects, master plans and retail build-outs across Tennessee. Anne is a licensed architect in Tennessee and a member of the AIA, NCARB and the ICAA, through which she is pursuing her Certificate in Classical Architecture. She lives in Williamson County with her husband and three children."
+          ]
         }
       ]
     },
@@ -844,7 +885,13 @@
       "team": [
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architecture and Interiors",
@@ -895,7 +942,13 @@
         },
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architect",
@@ -1199,7 +1252,13 @@
       "team": [
         {
           "role": "Developer",
-          "name": "Shepherd Group Development"
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
         },
         {
           "role": "Builder",
@@ -1495,7 +1554,13 @@
         },
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architect",
@@ -1747,7 +1812,12 @@
         {
           "role": "Architect",
           "name": "Jost Architecture",
-          "alt": "Ann Jost of Jost Architecture"
+          "photo": "build-anne.jpg",
+          "alt": "Anne Jost of Jost Architecture",
+          "bio": [
+            "Anne was born and raised in the Nashville area and has worked since 2012 with clients across Middle Tennessee, alongside local architects, builders and developers. Her experience working closely with general contractors makes her an advocate for her clients, and she is committed to positive working relationships on every project.",
+            "She has planned residential new builds, large remodels and additions, including work on historic properties, as well as commercial builds, institutional projects, master plans and retail build-outs across Tennessee. Anne is a licensed architect in Tennessee and a member of the AIA, NCARB and the ICAA, through which she is pursuing her Certificate in Classical Architecture. She lives in Williamson County with her husband and three children."
+          ]
         }
       ]
     },
@@ -1808,7 +1878,13 @@
         },
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architect",
@@ -1912,7 +1988,13 @@
         },
         {
           "role": "Builder",
-          "name": "Liebo Builders"
+          "name": "Liebo Builders",
+          "photo": "build-joe.jpg",
+          "alt": "Joe Liebowitz, founder of Liebo Builders",
+          "bio": [
+            "Joe Liebowitz built Liebo Builders into one of Southern California's custom home and luxury remodeling firms over more than twenty years. It is a design and build practice: one firm carries a house from the first conversation through permitting, construction and handover, working from a standing bench of architects, designers and specialty trades rather than handing the job between companies.",
+            "In 2024 they opened a Middle Tennessee office and we represent their first homes here. They build in Brentwood, Franklin, Nashville and Williamson County, and carry a lifetime workmanship warranty."
+          ]
         },
         {
           "role": "Architecture and Interiors",

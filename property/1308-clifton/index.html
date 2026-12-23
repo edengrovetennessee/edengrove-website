@@ -1590,6 +1590,12 @@ blockquote{
    closing band or the inquiry comes next. */
 .p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+/* A lead card with no photograph. .p-build--solo is a two column grid and
+   it lives in the donor page's style block, not here, so this variant has
+   to ship from the generator's own CSS or it never reaches a page: the same
+   trap the Behind the Build padding fell into. One column, so the words do
+   not sit in the narrow half with a hole beside them. */
+.p-build--solo--text{grid-template-columns:1fr;max-width:44rem}
 @media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
    Clipped to about a screen of text with the ink fading over the cut, and a
@@ -2101,13 +2107,8 @@ blockquote{
     <div class="p-partner">
       <p class="p-partner__role">Developer</p>
       <p class="p-partner__name">Shepherd Group Development</p>
-      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
-         build a fully integrated real estate business rooted in purpose
-         &mdash; one that serves people, fosters community, and creates lasting
-         value through thoughtful development and service.</p>
-      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
-         Estate Development from Auburn University. Shepherd Group develops
-         across Greater Nashville and South Central Kentucky.</p>
+      <p>Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.</p>
+      <p>Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky.</p>
       <a class="p-build__link" href="../../developer/shepherd-group/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         Shepherd Group Projects
@@ -2141,12 +2142,21 @@ blockquote{
     </div>
     <div class="p-partner">
       <div class="p-partner__who">
-        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>TL</span></div>
+        <div class="p-partner__face">
+          <img src="../../media/build-tarl.jpg" alt="Tarl LaRocco of Tarl LaRocco Designs" loading="lazy" decoding="async">
+        </div>
         <div>
           <p class="p-partner__role">Architect</p>
           <p class="p-partner__name">Tarl LaRocco</p>
         </div>
       </div>
+      <div class="p-partner__more" id="bio-architect"><div>
+        <p>Tarl started in construction and residential design in Florence, Oregon, then moved to Middle Tennessee, worked in operations and design with a Gallatin builder, and opened his own Nashville practice in 2005.</p>
+        <p>Two decades on, Tarl LaRocco Designs draws custom homes, historic renovations, lake houses, townhomes and mixed use infill around Nashville, working regularly with local builders and developers. The Nashville Historical Commission gave him an Infill Preservation Award.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <div class="p-partner__who">

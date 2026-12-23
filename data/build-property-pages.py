@@ -44,6 +44,10 @@ FOLLOW_ENDPOINT = "https://dashboard.edengrovetennessee.com/__contact"
 # so a listing is a way into the developer's whole record rather than a dead
 # end at a name. Shepherd Group is in the list for completeness; it never
 # reaches a card, because it is pulled out above the row as the solo block.
+# Ryan, 23 Dec: these two lead Behind the Build on every property they are
+# on, ahead of a developer who is also named.
+LEAD_FIRST = ("Lakeland Building Partners", "Liebo Builders")
+
 PARTNER_PAGES = {
     "Shepherd Group Development":  "shepherd-group",
     "Liebo Builders":              "liebo-builders",
@@ -325,6 +329,12 @@ VEIL_CSS = '''<style>
    closing band or the inquiry comes next. */
 .p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+/* A lead card with no photograph. .p-build--solo is a two column grid and
+   it lives in the donor page's style block, not here, so this variant has
+   to ship from the generator's own CSS or it never reaches a page: the same
+   trap the Behind the Build padding fell into. One column, so the words do
+   not sit in the narrow half with a hole beside them. */
+.p-build--solo--text{grid-template-columns:1fr;max-width:44rem}
 @media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
    Clipped to about a screen of text with the ink fading over the cut, and a
@@ -745,7 +755,34 @@ def page(p, agents, head, bar, tail):
         def _norm(t):
             return dict(t) if isinstance(t, dict) else {"role": t[0], "name": t[1]}
         _team = [_norm(t) for t in p["team"]]
-        _solo = next((t for t in _team if t["name"] == "Shepherd Group Development"), None)
+        # THE LEAD CARD. Ryan, 23 Dec: every new construction page gets one
+        # firm above the row rather than a flat line of equals.
+        #
+        # His rule, in his words: Lakeland and Liebo "are going to lead on
+        # all of theirs". So those two take it wherever they appear, ahead
+        # of a developer who is also named, which is why Lakeland leads over
+        # Hudson Peak on Cisco and Liebo leads over Ark on Rhonda. Anywhere
+        # neither is on the job the developer leads, as Shepherd Group does
+        # on Jefferson Davis; failing that the builder.
+        #
+        # Ryan is skipped: he is the developer on 607 Davis and 801 Belton
+        # and he is also the listing agent, so leading here would put his
+        # face twice on one page. He asked for Liebo on those two.
+        _solo = None
+        for _n in LEAD_FIRST:
+            _solo = next((t for t in _team if t["name"] == _n), None)
+            if _solo:
+                break
+        if not _solo:
+            for _r in ("Developer", "Builder"):
+                _solo = next((t for t in _team if t["role"] == _r
+                              and t["name"] != "Ryan Stonehouse"), None)
+                if _solo:
+                    break
+        # A lead card with no face and nothing to say is thinner than the
+        # small card it replaces, so in that case there is no lead card.
+        if _solo and not (_solo.get("photo") or _solo.get("bio")):
+            _solo = None
         _rest = [t for t in _team if t is not _solo]
 
         # NO PHOTOGRAPH IS NOT AN EMPTY FRAME. A firm with no portrait gets
@@ -811,32 +848,55 @@ def page(p, agents, head, bar, tail):
         # Shepherd Group keeps the block above the row: it is the one on
         # these projects with a photograph and a page of its own to send
         # somebody to.
+        # The lead card is built from the firm's own row in properties.json
+        # now, not written out by hand. It carried Blake's photograph and two
+        # paragraphs about Shepherd Group as literal text, which is why it
+        # could only ever be Shepherd Group; those words are in the data with
+        # everybody else's as of 23 Dec.
         _big = ""
         if _solo:
-            _big = f"""  <div class="p-build--solo">
-    <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
-      </div>
-    </div>
-    <div class="p-partner">
-      <p class="p-partner__role">{esc(_solo["role"])}</p>
-      <p class="p-partner__name">{esc(_solo["name"])}</p>
-      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
-         build a fully integrated real estate business rooted in purpose
-         &mdash; one that serves people, fosters community, and creates lasting
-         value through thoughtful development and service.</p>
-      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
-         Estate Development from Auburn University. Shepherd Group develops
-         across Greater Nashville and South Central Kentucky.</p>
-      <a class="p-build__link" href="../../developer/shepherd-group/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Shepherd Group Projects
-      </a>
-    </div>
-  </div>
+            _lphoto = ""
+            if _solo.get("photo"):
+                _lphoto = (f'    <div class="p-partner">\n'
+                           f'      <div class="p-partner__photo">\n'
+                           f'        <img src="../../media/{_solo["photo"]}" '
+                           f'alt="{esc(_solo.get("alt") or _solo["name"])}" '
+                           f'loading="lazy" decoding="async">\n'
+                           f'      </div>\n'
+                           f'    </div>\n')
+            _lbio = _solo.get("bio") or []
+            if isinstance(_lbio, str):
+                _lbio = [_lbio]
+            _lbody = "".join(f'      <p>{esc(x)}</p>\n' for x in _lbio)
+            _lpage = PARTNER_PAGES.get(_solo["name"])
+            _llink = ""
+            if _lpage:
+                # "Shepherd Group Projects", not the row's "Their Projects":
+                # this card names the firm, so the control can too.
+                _short = _solo["name"]
+                for _suffix in (" Development", " Building Partners", " Builders",
+                                " Development Group"):
+                    if _short.endswith(_suffix) and len(_short) > len(_suffix) + 4:
+                        _short = _short[:-len(_suffix)]
+                        break
+                _llink = (f'      <a class="p-build__link" '
+                          f'href="../../developer/{_lpage}/">\n'
+                          f'        <svg viewBox="0 0 24 24" aria-hidden="true">'
+                          f'<path d="M8 5v14l11-7z"/></svg>\n'
+                          f'        {esc(_short)} Projects\n'
+                          f'      </a>\n')
+            # With no photograph the text column would sit in the narrow half
+            # of a two column grid with a hole beside it.
+            _lmod = "" if _lphoto else " p-build--solo--text"
+            _big = (f'  <div class="p-build--solo{_lmod}">\n'
+                    f'{_lphoto}'
+                    f'    <div class="p-partner">\n'
+                    f'      <p class="p-partner__role">{esc(_solo["role"])}</p>\n'
+                    f'      <p class="p-partner__name">{esc(_solo["name"])}</p>\n'
+                    f'{_lbody}{_llink}'
+                    f'    </div>\n'
+                    f'  </div>\n\n')
 
-"""
         _link = ""
         _link = ""
         builder = f'''

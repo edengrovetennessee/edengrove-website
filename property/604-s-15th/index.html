@@ -1590,6 +1590,12 @@ blockquote{
    closing band or the inquiry comes next. */
 .p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+/* A lead card with no photograph. .p-build--solo is a two column grid and
+   it lives in the donor page's style block, not here, so this variant has
+   to ship from the generator's own CSS or it never reaches a page: the same
+   trap the Behind the Build padding fell into. One column, so the words do
+   not sit in the narrow half with a hole beside them. */
+.p-build--solo--text{grid-template-columns:1fr;max-width:44rem}
 @media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
    Clipped to about a screen of text with the ink fading over the cut, and a
@@ -2013,12 +2019,30 @@ blockquote{
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight p-sec--build" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
+  <div class="p-build--solo">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/build-bryan.jpg" alt="Bryan Montufar Morales of Lakeland Building Partners" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="p-partner">
+      <p class="p-partner__role">Builder</p>
+      <p class="p-partner__name">Lakeland Building Partners</p>
+      <p>A licensed general contractor for residential and small commercial work, in construction since 2011. Bryan Montufar Morales runs the building side of Lakeland, and the relationships with suppliers, engineers and subcontractors that keep a job moving.</p>
+      <p>He has lived in Nashville since 1999, in Donelson and Hermitage, and builds with the neighborhoods he grew up in in mind. He runs the firm with Caleb Gaw.</p>
+      <a class="p-build__link" href="../../developer/lakeland-building-partners/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Lakeland Projects
+      </a>
+    </div>
+  </div>
+
   <!-- THE TEAM THE WAY 515 SHENANDOAH DOES IT: a face beside the name and
        everything else behind a control, which is the shape that works
        whether or not there is a photograph or a word of bio to put in it.
        It was a dl of names, which was itself a fix for a row of empty
        portrait frames. -->
-  <div class="p-build__grid p-build__grid--3">
+  <div class="p-build__grid p-build__grid--2">
     <div class="p-partner">
       <div class="p-partner__who">
         <div class="p-partner__face">
@@ -2037,28 +2061,6 @@ blockquote{
         <span>Read More</span><i aria-hidden="true"></i>
       </button>
       <a class="p-build__link" href="../../developer/hudson-peak-development/">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        Their Projects
-      </a>
-    </div>
-    <div class="p-partner">
-      <div class="p-partner__who">
-        <div class="p-partner__face">
-          <img src="../../media/build-bryan.jpg" alt="Bryan Montufar Morales of Lakeland Building Partners" loading="lazy" decoding="async">
-        </div>
-        <div>
-          <p class="p-partner__role">Builder</p>
-          <p class="p-partner__name">Lakeland Building Partners</p>
-        </div>
-      </div>
-      <div class="p-partner__more" id="bio-builder"><div>
-        <p>A licensed general contractor for residential and small commercial work, in construction since 2011. Bryan Montufar Morales runs the building side of Lakeland, and the relationships with suppliers, engineers and subcontractors that keep a job moving.</p>
-        <p>He has lived in Nashville since 1999, in Donelson and Hermitage, and builds with the neighborhoods he grew up in in mind. He runs the firm with Caleb Gaw.</p>
-      </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">
-        <span>Read More</span><i aria-hidden="true"></i>
-      </button>
-      <a class="p-build__link" href="../../developer/lakeland-building-partners/">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
         Their Projects
       </a>
