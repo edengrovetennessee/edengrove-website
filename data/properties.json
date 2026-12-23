@@ -1187,7 +1187,10 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        { "role": "Builder", "name": "Lakeland Building Partners" }
+      ]
     },
     {
       "slug": "1618b-stokes",
@@ -1448,7 +1451,8 @@
       "completion": null,
       "story": null,
       "team": [
-        { "role": "Developer", "name": "Hudson Peak Development" }
+        { "role": "Developer", "name": "Hudson Peak Development" },
+        { "role": "Builder", "name": "Lakeland Building Partners" }
       ]
     },
     {

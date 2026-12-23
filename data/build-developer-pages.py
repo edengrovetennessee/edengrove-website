@@ -155,6 +155,14 @@ FIRMS = [
     "line":"East Nashville. 3,597 square feet, four bedrooms, three full "
            "baths and one half, on 0.2 acres. Developed by Hudson Peak "
            "Development, designed by Mark Lynn Designs."},
+   {"href":"../../property/2305-cisco/", "img":None,
+    "addr":"2305 Cisco St<br>Nashville, TN",
+    "state":"Private Exclusive",
+    "line":"Developed by Hudson Peak Development. Figures to come."},
+   {"href":"../../property/2112-eastwood/", "img":None,
+    "addr":"2112 Eastwood Ave<br>Nashville, TN",
+    "state":"Private Exclusive",
+    "line":"East Nashville. Figures to come."},
    {"href":"../../property/842-brook-hollow/", "img":None,
     "addr":"842 Brook Hollow Rd<br>Nashville, TN 37205",
     "state":"Private Exclusive",
@@ -296,7 +304,7 @@ FIRMS = [
     "addr":"2305 Cisco St<br>Nashville, TN",
     "state":"Private Exclusive",
     "line":"The third of the three Hudson Peak houses Eden Grove "
-           "represents. Figures to come."},
+           "represents. Built by Lakeland Building Partners. Figures to come."},
  ],
 
  "people_h": "The Founders",
