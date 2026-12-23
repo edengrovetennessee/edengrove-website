@@ -119,6 +119,18 @@
     },
     {
       "slug": "2495-deer-meadow",
+      "films": [
+        {
+          "stem": "dm-exterior",
+          "cap": "Watch the Exterior Film",
+          "note": "Flown over the house and the land it sits on, in winter."
+        },
+        {
+          "stem": "dm-interior",
+          "cap": "Watch the Interior Film",
+          "note": "Walked through the finished house, room by room."
+        }
+      ],
       "address": "2495 Deer Meadow Ln",
       "town": "Arrington",
       "state": "TN",

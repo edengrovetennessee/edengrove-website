@@ -1993,23 +1993,24 @@ blockquote{
 </section>
 
 <!-- ================================== FILM ================================
-     Self hosted. The source is in media/ and the poster beside it; nothing
-     is fetched until somebody presses play. -->
+     Self hosted. The sources are in media/ and a poster beside each;
+     nothing is fetched until somebody presses play. -->
 <section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
   <h2 class="p-eyebrow" id="film-h">Film</h2>
+
   <div class="p-film">
     <div class="p-film__frame">
-      <video id="pFilm" playsinline preload="none"
+      <video id="pFilm1" playsinline preload="none"
              poster="../../media/clifton-framing-poster.jpg"
              aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
         <source src="../../media/clifton-framing.mp4" type="video/mp4">
       </video>
-      <button class="p-film__play" id="pFilmPlay" type="button"
+      <button class="p-film__play" type="button"
               aria-label="Watch the Framing Film &mdash; 1308 Clifton Ln">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
     </div>
-    <button class="p-film__cap" id="pFilmCap" type="button">
+    <button class="p-film__cap" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       Watch the Framing Film
     </button>
@@ -2518,15 +2519,25 @@ addEventListener("keydown", e => {
 /* The film. The frame holds a poster and a single mark until it is asked
    for; the first press is what hands the browser its own controls and
    starts the file downloading. Two ways in, the mark and the line of
-   words, because a bare circle is not a control to everybody. */
-(() => {
-  const v = document.getElementById("pFilm");
-  if (!v) return;
-  const b = document.getElementById("pFilmPlay"), c = document.getElementById("pFilmCap");
+   words, because a bare circle is not a control to everybody. Every
+   frame on the page is wired, because a page may carry more than one,
+   and starting one stops the others. */
+const films = [...document.querySelectorAll(".p-film")];
+films.forEach(box => {
+  const v = box.querySelector("video");
+  const b = box.querySelector(".p-film__play");
+  const c = box.querySelector(".p-film__cap");
+  if (!v || !b) return;
   const go = () => { b.hidden = true; v.controls = true; v.play(); };
   b.addEventListener("click", go);
   if (c) c.addEventListener("click", go);
-})();
+  /* One at a time. A page may hold an exterior film and an interior one,
+     and two soundtracks over each other is nobody's idea of a tour. */
+  v.addEventListener("play", () => films.forEach(o => {
+    const w = o.querySelector("video");
+    if (w && w !== v && !w.paused) w.pause();
+  }));
+});
 </script>
 
 <script>

@@ -1034,51 +1034,73 @@ def page(p, agents, head, bar, tail):
     # "film" in properties.json is a stem, not a path: "cm735-film" wants
     # media/cm735-film.mp4 beside media/cm735-film-poster.jpg. One value,
     # two files, and no way to set a poster that belongs to another film.
+    # One film is a stem; several are a list of them. 2495 Deer Meadow was
+    # the first to need two, an interior walk and an exterior flight, so the
+    # frame is written once and repeated rather than widened.
     film, film_js = "", ""
-    if p.get("film"):
-        stem = p["film"]
-        cap  = p.get("film_cap") or "Watch the Project Update"
-        note = p.get("film_note") or ""
-        note_html = f'\n    <p class="p-film__note">{esc(note)}</p>' if note else ""
-        film = f'''
-<!-- ================================== FILM ================================
-     Self hosted. The source is in media/ and the poster beside it; nothing
-     is fetched until somebody presses play. -->
-<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
-  <h2 class="p-eyebrow" id="film-h">Film</h2>
+    reels = []
+    if p.get("films"):
+        reels = list(p["films"])
+    elif p.get("film"):
+        reels = [{"stem": p["film"], "cap": p.get("film_cap"),
+                  "note": p.get("film_note")}]
+    if reels:
+        blocks = []
+        for i, r in enumerate(reels, 1):
+            stem = r["stem"]
+            cap  = r.get("cap") or "Watch the Project Update"
+            note = r.get("note") or ""
+            note_html = f'\n    <p class="p-film__note">{esc(note)}</p>' if note else ""
+            blocks.append(f'''
   <div class="p-film">
     <div class="p-film__frame">
-      <video id="pFilm" playsinline preload="none"
+      <video id="pFilm{i}" playsinline preload="none"
              poster="../../media/{stem}-poster.jpg"
              aria-label="{esc(cap)} &mdash; {esc(p["address"])}">
         <source src="../../media/{stem}.mp4" type="video/mp4">
       </video>
-      <button class="p-film__play" id="pFilmPlay" type="button"
+      <button class="p-film__play" type="button"
               aria-label="{esc(cap)} &mdash; {esc(p["address"])}">
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
       </button>
     </div>
-    <button class="p-film__cap" id="pFilmCap" type="button">
+    <button class="p-film__cap" type="button">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       {esc(cap)}
     </button>{note_html}
   </div>
-</section>
-'''
+''')
+        _h = "Film" if len(blocks) == 1 else "Films"
+        film = (f'\n<!-- ================================== FILM ================================\n'
+                f'     Self hosted. The sources are in media/ and a poster beside each;\n'
+                f'     nothing is fetched until somebody presses play. -->\n'
+                f'<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">\n'
+                f'  <h2 class="p-eyebrow" id="film-h">{_h}</h2>\n'
+                + "".join(blocks) + '</section>\n')
         film_js = '''
 <script>
 /* The film. The frame holds a poster and a single mark until it is asked
    for; the first press is what hands the browser its own controls and
    starts the file downloading. Two ways in, the mark and the line of
-   words, because a bare circle is not a control to everybody. */
-(() => {
-  const v = document.getElementById("pFilm");
-  if (!v) return;
-  const b = document.getElementById("pFilmPlay"), c = document.getElementById("pFilmCap");
+   words, because a bare circle is not a control to everybody. Every
+   frame on the page is wired, because a page may carry more than one,
+   and starting one stops the others. */
+const films = [...document.querySelectorAll(".p-film")];
+films.forEach(box => {
+  const v = box.querySelector("video");
+  const b = box.querySelector(".p-film__play");
+  const c = box.querySelector(".p-film__cap");
+  if (!v || !b) return;
   const go = () => { b.hidden = true; v.controls = true; v.play(); };
   b.addEventListener("click", go);
   if (c) c.addEventListener("click", go);
-})();
+  /* One at a time. A page may hold an exterior film and an interior one,
+     and two soundtracks over each other is nobody's idea of a tour. */
+  v.addEventListener("play", () => films.forEach(o => {
+    const w = o.querySelector("video");
+    if (w && w !== v && !w.paused) w.pause();
+  }));
+});
 </script>
 '''
 
