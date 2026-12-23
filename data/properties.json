@@ -881,12 +881,12 @@
       "veil": true,
       "follow": true,
       "kind": "new",
-      "film_cap": null,
+      "film_cap": "Watch the Framing Film",
       "garage": "4 Car",
       "completion": "2027",
       "gallery_note": null,
       "focus": null,
-      "film_note": null,
+      "film_note": "Filmed over the house at framing, in autumn.",
       "sqft_exact": null,
       "story": [
         "Nearly two acres of rolling Brentwood land, held privately and set apart from everything around it. Opportunities like this rarely come to market. 804 Wilson Pike is a new estate built for this setting, with stone, painted brick, and Hardie board giving it a timeless presence.",
@@ -895,7 +895,7 @@
         "Five bedrooms. Six full and two half baths. Nearly two acres in Brentwood.",
         "Developed by Shepherd Group Development, built by PW Estates, designed by Andrew King, with interiors by CG Studios."
       ],
-      "film": null,
+      "film": "wp804-film",
       "gallery": null,
       "features": null,
       "team": [
