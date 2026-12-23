@@ -1573,6 +1573,22 @@ blockquote{
 /* Two partners, or one, in a grid built for four. The row narrows rather
    than stranding the cards against the left edge with a hole beside them. */
 .p-build__grid--2{max-width:38rem;grid-template-columns:repeat(2,1fr)}
+
+/* ---- the gap below Behind the Build ----
+   Ryan, 23 Dec: the team and what follows it were crammed. Both sections
+   carry p-sec--tight, so .p-sec--tight:has(+ .p-sec--tight) halved the
+   bottom padding as well as the top, and the gap under the cards came out
+   at the same 90px as the gap above them, against roughly 186px at every
+   other join on the page. Presented By read as one more row of the build
+   team rather than as the next thing to do.
+
+   Three classes, because the :has() rule it has to beat is worth two and
+   wins a tie on source order.
+
+   The padding goes on the build section rather than on whatever follows,
+   so the gap is identical on every page whether the location map, the
+   closing band or the inquiry comes next. */
+.p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
 @media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
@@ -1997,7 +2013,7 @@ blockquote{
 </section>
 
 <!-- ============================ BEHIND THE BUILD ========================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+<section class="p-sec p-sec--tight p-sec--build" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
   <!-- THE TEAM THE WAY 515 SHENANDOAH DOES IT: a face beside the name and
        everything else behind a control, which is the shape that works

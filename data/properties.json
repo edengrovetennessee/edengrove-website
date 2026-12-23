@@ -850,7 +850,10 @@
           "role": "Architecture and Interiors",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         }
       ]
     },
@@ -898,7 +901,10 @@
           "role": "Architect",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         },
         {
           "role": "Interior Design",
@@ -908,6 +914,51 @@
     },
     {
       "slug": "804-wilson-pike",
+      "highlights": [
+        {
+          "img": "wp804-great-room-kitchen.jpg",
+          "title": "The great room",
+          "key": "great-room",
+          "alt": "The great room at 804 Wilson Pike, open to the kitchen with the pool beyond",
+          "text": "A ring chandelier over the seating, and a wall of glass that slides back to the pool. Nothing divides it from the kitchen and the dining room past that, so the whole of the main floor reads as one room with three things going on in it."
+        },
+        {
+          "img": "wp804-kitchen-range.jpg",
+          "title": "The kitchen",
+          "key": "kitchen",
+          "alt": "The kitchen at 804 Wilson Pike, walnut cabinetry against a fluted island",
+          "text": "Walnut to the ceiling on the range wall, with open shelves either side of the hood and brass at the taps. The island is fluted and pale against it, long enough to seat four, and the prep kitchen behind takes the work that should not be on show."
+        },
+        {
+          "img": "wp804-dining.jpg",
+          "title": "The dining room",
+          "key": "dining",
+          "alt": "The dining room at 804 Wilson Pike, between the terrace doors and the hearth",
+          "text": "A linear chandelier down the length of the table, a hearth at one end and glass doors to the terrace along one side. The built in cabinetry runs the opposite wall, so the room holds a table for eight without needing a sideboard."
+        },
+        {
+          "img": "wp804-tub.jpg",
+          "title": "The primary bath",
+          "key": "primary-bath",
+          "alt": "The soaking tub at 804 Wilson Pike, between the two windows",
+          "text": "The tub sits on its own between two windows, with the double vanity across the room and the dressing room through the door. It is the quietest room in the house, and it was drawn that way."
+        },
+        {
+          "img": "wp804-office.jpg",
+          "title": "The office",
+          "key": "office",
+          "alt": "The office at 804 Wilson Pike, panelled dark around a walnut desk",
+          "text": "The one dark room. Panelling on every wall, an alabaster pendant over a walnut desk, and a single landscape on the long wall. It shuts, which is the point of it in a house this open."
+        },
+        {
+          "img": "wp804-lounge-hall.jpg",
+          "title": "The upstairs lounge",
+          "key": "lounge",
+          "alt": "The upstairs lounge at 804 Wilson Pike, under the vault",
+          "text": "Under the vault at the top of the stair, with a curved sofa and leather swivels around a low table. It is the room the bedrooms open on to, and it is big enough to be somewhere rather than a landing."
+        }
+      ],
+      "gallery_one": true,
       "gallery": [
         {
           "room": "The Entry",
@@ -1450,7 +1501,10 @@
           "role": "Architect",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         },
         {
           "role": "Interior Design",
@@ -1629,7 +1683,10 @@
           "role": "Architect",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         }
       ]
     },
@@ -1757,7 +1814,10 @@
           "role": "Architect",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         },
         {
           "role": "Interior Design",
@@ -1858,7 +1918,10 @@
           "role": "Architecture and Interiors",
           "name": "Mark Lynn Designs",
           "photo": "build-marklynn.jpg",
-          "alt": "Mark Lynn of Mark Lynn Designs"
+          "alt": "Mark Lynn of Mark Lynn Designs",
+          "bio": [
+            "Mark founded the practice in Nashville in 1991. He still sits down with families and builders to go over the drawings, room by room, and a suggestion from either side of the table can change the plan."
+          ]
         }
       ]
     }

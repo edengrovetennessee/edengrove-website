@@ -1573,6 +1573,22 @@ blockquote{
 /* Two partners, or one, in a grid built for four. The row narrows rather
    than stranding the cards against the left edge with a hole beside them. */
 .p-build__grid--2{max-width:38rem;grid-template-columns:repeat(2,1fr)}
+
+/* ---- the gap below Behind the Build ----
+   Ryan, 23 Dec: the team and what follows it were crammed. Both sections
+   carry p-sec--tight, so .p-sec--tight:has(+ .p-sec--tight) halved the
+   bottom padding as well as the top, and the gap under the cards came out
+   at the same 90px as the gap above them, against roughly 186px at every
+   other join on the page. Presented By read as one more row of the build
+   team rather than as the next thing to do.
+
+   Three classes, because the :has() rule it has to beat is worth two and
+   wins a tie on source order.
+
+   The padding goes on the build section rather than on whatever follows,
+   so the gap is identical on every page whether the location map, the
+   closing band or the inquiry comes next. */
+.p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
 @media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
@@ -2018,6 +2034,70 @@ blockquote{
   </div>
 </section>
 
+<!-- ============================== HIGHLIGHTS ===========================
+     One rendering, one paragraph, alternating sides. The gallery
+     further down still carries all of them; these are the ones
+     worth stopping on. -->
+<section class="p-sec p-sec--tight" aria-labelledby="hl-h">
+  <h2 class="p-eyebrow" id="hl-h">The Renderings</h2>
+  <div class="p-hl">
+    <div class="p-hl__row" id="hl-great-room">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-great-room-kitchen.jpg" alt="The great room at 804 Wilson Pike, open to the kitchen with the pool beyond" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The great room</p>
+        <p class="p-hl__p">A ring chandelier over the seating, and a wall of glass that slides back to the pool. Nothing divides it from the kitchen and the dining room past that, so the whole of the main floor reads as one room with three things going on in it.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-kitchen">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-kitchen-range.jpg" alt="The kitchen at 804 Wilson Pike, walnut cabinetry against a fluted island" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The kitchen</p>
+        <p class="p-hl__p">Walnut to the ceiling on the range wall, with open shelves either side of the hood and brass at the taps. The island is fluted and pale against it, long enough to seat four, and the prep kitchen behind takes the work that should not be on show.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-dining">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-dining.jpg" alt="The dining room at 804 Wilson Pike, between the terrace doors and the hearth" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The dining room</p>
+        <p class="p-hl__p">A linear chandelier down the length of the table, a hearth at one end and glass doors to the terrace along one side. The built in cabinetry runs the opposite wall, so the room holds a table for eight without needing a sideboard.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-primary-bath">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-tub.jpg" alt="The soaking tub at 804 Wilson Pike, between the two windows" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary bath</p>
+        <p class="p-hl__p">The tub sits on its own between two windows, with the double vanity across the room and the dressing room through the door. It is the quietest room in the house, and it was drawn that way.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-office">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-office.jpg" alt="The office at 804 Wilson Pike, panelled dark around a walnut desk" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The office</p>
+        <p class="p-hl__p">The one dark room. Panelling on every wall, an alabaster pendant over a walnut desk, and a single landscape on the long wall. It shuts, which is the point of it in a house this open.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-lounge">
+      <figure class="p-hl__fig">
+        <img src="../../media/wp804-lounge-hall.jpg" alt="The upstairs lounge at 804 Wilson Pike, under the vault" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The upstairs lounge</p>
+        <p class="p-hl__p">Under the vault at the top of the stair, with a curved sofa and leather swivels around a low table. It is the room the bedrooms open on to, and it is big enough to be somewhere rather than a landing.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================ GALLERY ===============================
      Rooms and rows from data/properties.json. gallery.js rebuilds this into
      a contact sheet with a viewer; with that file missing it stays rooms,
@@ -2029,7 +2109,7 @@ blockquote{
   </div>
 
   <div class="p-gal">
-    <div class="p-gal__head"><span>The Entry</span><i></i></div>
+    <div class="p-gal__head"><span>All Renderings</span><i></i></div>
     <div class="p-gal__row p-gal__row--2">
       <a class="p-shot" href="../../media/wp804-foyer.jpg"><img src="../../media/wp804-foyer.jpg" alt="804 Wilson Pike: the foyer, the stair and the steel door to the garden" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-entry-gallery.jpg"><img src="../../media/wp804-entry-gallery.jpg" alt="804 Wilson Pike: the entry gallery, looking through to the great room" loading="lazy" decoding="async"></a>
@@ -2038,18 +2118,10 @@ blockquote{
       <a class="p-shot" href="../../media/wp804-stair-landing.jpg"><img src="../../media/wp804-stair-landing.jpg" alt="804 Wilson Pike: the stair landing under the two storey window" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-gallery-foyer.jpg"><img src="../../media/wp804-gallery-foyer.jpg" alt="804 Wilson Pike: the gallery looking back to the foyer" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Great Room</span><i></i></div>
     <div class="p-gal__row p-gal__row--2">
       <a class="p-shot" href="../../media/wp804-great-room.jpg"><img src="../../media/wp804-great-room.jpg" alt="804 Wilson Pike: the great room fireplace between its bookcases" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-great-room-kitchen.jpg"><img src="../../media/wp804-great-room-kitchen.jpg" alt="804 Wilson Pike: the great room, open to the kitchen and the pool beyond" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Kitchen</span><i></i></div>
     <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
       <a class="p-shot" href="../../media/wp804-kitchen-great-room.jpg"><img src="../../media/wp804-kitchen-great-room.jpg" alt="804 Wilson Pike: the kitchen island looking through to the great room" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-kitchen-island.jpg"><img src="../../media/wp804-kitchen-island.jpg" alt="804 Wilson Pike: the island under the vaulted ceiling, seating ten" loading="lazy" decoding="async"></a>
@@ -2058,18 +2130,10 @@ blockquote{
       <a class="p-shot" href="../../media/wp804-kitchen-range.jpg"><img src="../../media/wp804-kitchen-range.jpg" alt="804 Wilson Pike: the range wall in walnut, with the fluted island" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-prep-kitchen.jpg"><img src="../../media/wp804-prep-kitchen.jpg" alt="804 Wilson Pike: the prep kitchen behind the main run" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Dining Room</span><i></i></div>
     <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
       <a class="p-shot" href="../../media/wp804-dining.jpg"><img src="../../media/wp804-dining.jpg" alt="804 Wilson Pike: the dining room between the terrace doors and the hearth" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-dining-kitchen.jpg"><img src="../../media/wp804-dining-kitchen.jpg" alt="804 Wilson Pike: the dining room looking through to the kitchen" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Primary Suite</span><i></i></div>
     <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
       <a class="p-shot" href="../../media/wp804-vanity.jpg"><img src="../../media/wp804-vanity.jpg" alt="804 Wilson Pike: the double vanity in the primary bath" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-tub.jpg"><img src="../../media/wp804-tub.jpg" alt="804 Wilson Pike: the soaking tub between the two windows" loading="lazy" decoding="async"></a>
@@ -2079,33 +2143,17 @@ blockquote{
       <a class="p-shot" href="../../media/wp804-dressing-shelves.jpg"><img src="../../media/wp804-dressing-shelves.jpg" alt="804 Wilson Pike: the dressing room shelving, lit from within" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-dressing-wardrobes.jpg"><img src="../../media/wp804-dressing-wardrobes.jpg" alt="804 Wilson Pike: the dressing room wardrobes" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Office</span><i></i></div>
     <div class="p-gal__row p-gal__row--1 p-gal__row--wide">
       <a class="p-shot" href="../../media/wp804-office.jpg"><img src="../../media/wp804-office.jpg" alt="804 Wilson Pike: the office, panelled dark, with its walnut desk" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Lounge</span><i></i></div>
     <div class="p-gal__row p-gal__row--2">
       <a class="p-shot" href="../../media/wp804-lounge-hall.jpg"><img src="../../media/wp804-lounge-hall.jpg" alt="804 Wilson Pike: the upstairs lounge under the vault, looking to the hall" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-lounge-window.jpg"><img src="../../media/wp804-lounge-window.jpg" alt="804 Wilson Pike: the upstairs lounge, looking to the dormer window" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Gym</span><i></i></div>
     <div class="p-gal__row p-gal__row--2">
       <a class="p-shot" href="../../media/wp804-gym.jpg"><img src="../../media/wp804-gym.jpg" alt="804 Wilson Pike: the gym under the vaulted ceiling" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-gym-2.jpg"><img src="../../media/wp804-gym-2.jpg" alt="804 Wilson Pike: the gym from the far corner" loading="lazy" decoding="async"></a>
     </div>
-  </div>
-
-  <div class="p-gal">
-    <div class="p-gal__head"><span>The Laundry</span><i></i></div>
     <div class="p-gal__row p-gal__row--2 p-gal__row--wide">
       <a class="p-shot" href="../../media/wp804-laundry.jpg"><img src="../../media/wp804-laundry.jpg" alt="804 Wilson Pike: the laundry, with its checkerboard floor" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/wp804-laundry-folding.jpg"><img src="../../media/wp804-laundry-folding.jpg" alt="804 Wilson Pike: the folding station under the window" loading="lazy" decoding="async"></a>
@@ -2114,7 +2162,7 @@ blockquote{
 </section>
 
 <!-- ============================ BEHIND THE BUILD ========================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+<section class="p-sec p-sec--tight p-sec--build" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
   <div class="p-build--solo">
     <div class="p-partner">
