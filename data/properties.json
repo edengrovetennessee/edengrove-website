@@ -555,12 +555,12 @@
       "veil": true,
       "follow": true,
       "kind": "new",
-      "film_cap": null,
+      "film_cap": "Watch the Foundation Film",
       "garage": "4 Car",
       "completion": "2027",
       "gallery_note": null,
       "focus": null,
-      "film_note": null,
+      "film_note": "Filmed over the house with the foundation walls up, in autumn.",
       "sqft_exact": null,
       "story": [
         "Some homes are built to impress. This one is built to be remembered. Set on nearly an acre in Brentwood's Carondelet subdivision, 706 Davis Drive blends old-world charm with a modern design, a new estate with the soul of a classic. Its brick and vertical-siding exterior, gabled rooflines, and welcoming front porch give it real presence from the moment you arrive.",
@@ -570,7 +570,7 @@
         "Five bedrooms. Six full and two half baths. Nearly an acre in Carondelet. This is Brentwood living at its finest.",
         "Developed by Shepherd Group Development, built by PW Estates, architecture by Guy Land, interiors by KZ Designs, and landscape by The Addison Group."
       ],
-      "film": null,
+      "film": "dv706-film",
       "gallery": null,
       "features": null,
       "team": [
@@ -590,11 +590,25 @@
         },
         {
           "role": "Architect",
-          "name": "Guy Land"
+          "name": "Guy Land",
+          "photo": "build-guy.jpg",
+          "alt": "Guy Land of Guy Land Residential",
+          "bio": [
+            "At Guy Land Residential we are more than just designers, we are visionaries. With a passion for crafting unique, custom homes, our team combines innovation and timeless design to bring your dreams to life. We specialize in creating homes that reflect your individuality, blending classical charm with contemporary functionality.",
+            "The company is dedicated to the design and development of exceptional custom home plans. By consistently studying the custom and speculative home market, we are confident in our ability to produce plans of unsurpassed value and style. Setting the standards for tomorrow's home styles, we continue to push the standards higher in custom home design.",
+            "\u201cRuthless commitment to doing it right.\u201d"
+          ]
         },
         {
           "role": "Interior Design",
           "name": "KZ Designs",
+          "photo": "build-kathryn.jpg",
+          "alt": "Kathryn Zelenik of KZ Designs",
+          "bio": [
+            "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
+            "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
+            "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
+          ],
           "alt": "Kathryn Zelenik of KZ Designs"
         },
         {
@@ -1002,6 +1016,13 @@
         {
           "role": "Interior Design",
           "name": "KZ Designs",
+          "photo": "build-kathryn.jpg",
+          "alt": "Kathryn Zelenik of KZ Designs",
+          "bio": [
+            "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
+            "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
+            "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
+          ],
           "alt": "Kathryn Zelenik of KZ Designs"
         }
       ]
@@ -1061,6 +1082,13 @@
         {
           "role": "Interior Design",
           "name": "KZ Designs",
+          "photo": "build-kathryn.jpg",
+          "alt": "Kathryn Zelenik of KZ Designs",
+          "bio": [
+            "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
+            "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
+            "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
+          ],
           "alt": "Kathryn Zelenik of KZ Designs"
         }
       ]
@@ -1114,6 +1142,13 @@
         {
           "role": "Interior Design",
           "name": "KZ Designs",
+          "photo": "build-kathryn.jpg",
+          "alt": "Kathryn Zelenik of KZ Designs",
+          "bio": [
+            "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
+            "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
+            "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
+          ],
           "alt": "Kathryn Zelenik of KZ Designs"
         }
       ]

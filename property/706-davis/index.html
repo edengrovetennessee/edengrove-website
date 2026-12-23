@@ -1993,6 +1993,31 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================== FILM ================================
+     Self hosted. The source is in media/ and the poster beside it; nothing
+     is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm" playsinline preload="none"
+             poster="../../media/dv706-film-poster.jpg"
+             aria-label="Watch the Foundation Film &mdash; 706 Davis Dr">
+        <source src="../../media/dv706-film.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" id="pFilmPlay" type="button"
+              aria-label="Watch the Foundation Film &mdash; 706 Davis Dr">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" id="pFilmCap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Foundation Film
+    </button>
+    <p class="p-film__note">Filmed over the house with the foundation walls up, in autumn.</p>
+  </div>
+</section>
+
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
@@ -2045,21 +2070,41 @@ blockquote{
     </div>
     <div class="p-partner">
       <div class="p-partner__who">
-        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>GL</span></div>
+        <div class="p-partner__face">
+          <img src="../../media/build-guy.jpg" alt="Guy Land of Guy Land Residential" loading="lazy" decoding="async">
+        </div>
         <div>
           <p class="p-partner__role">Architect</p>
           <p class="p-partner__name">Guy Land</p>
         </div>
       </div>
+      <div class="p-partner__more" id="bio-architect"><div>
+        <p>At Guy Land Residential we are more than just designers, we are visionaries. With a passion for crafting unique, custom homes, our team combines innovation and timeless design to bring your dreams to life. We specialize in creating homes that reflect your individuality, blending classical charm with contemporary functionality.</p>
+        <p>The company is dedicated to the design and development of exceptional custom home plans. By consistently studying the custom and speculative home market, we are confident in our ability to produce plans of unsurpassed value and style. Setting the standards for tomorrow's home styles, we continue to push the standards higher in custom home design.</p>
+        <p>“Ruthless commitment to doing it right.”</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <div class="p-partner__who">
-        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>KZ</span></div>
+        <div class="p-partner__face">
+          <img src="../../media/build-kathryn.jpg" alt="Kathryn Zelenik of KZ Designs" loading="lazy" decoding="async">
+        </div>
         <div>
           <p class="p-partner__role">Interior Design</p>
           <p class="p-partner__name">KZ Designs</p>
         </div>
       </div>
+      <div class="p-partner__more" id="bio-interior-design"><div>
+        <p>Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.</p>
+        <p>Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.</p>
+        <p>Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-interior-design">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
       <div class="p-partner__who">
@@ -2438,6 +2483,21 @@ addEventListener("keydown", e => {
   });
   apply();
   addEventListener("resize", apply);
+})();
+</script>
+
+<script>
+/* The film. The frame holds a poster and a single mark until it is asked
+   for; the first press is what hands the browser its own controls and
+   starts the file downloading. Two ways in, the mark and the line of
+   words, because a bare circle is not a control to everybody. */
+(() => {
+  const v = document.getElementById("pFilm");
+  if (!v) return;
+  const b = document.getElementById("pFilmPlay"), c = document.getElementById("pFilmCap");
+  const go = () => { b.hidden = true; v.controls = true; v.play(); };
+  b.addEventListener("click", go);
+  if (c) c.addEventListener("click", go);
 })();
 </script>
 
