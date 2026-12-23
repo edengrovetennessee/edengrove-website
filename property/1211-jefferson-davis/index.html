@@ -1212,6 +1212,58 @@ blockquote{
 @media (prefers-reduced-motion:reduce){ .p-partner__toggle i{transition:none} }
 @media (prefers-reduced-motion:reduce){ .p-partner__more{transition:none} }
 
+/* ------------------------- the walk-through ------------------------------
+   Lifted from 715 Davis, which took it from 1306 Clifton: a rendering and
+   the paragraph about it side by side, the picture changing sides every
+   other row. The gallery below is still the whole set; this is the route
+   through the house.
+
+   DOUBLED CLASSES throughout: the even-row rule and the shape modifier have
+   to beat each other in a fixed order, and a single class would be at the
+   mercy of whatever is declared after it. */
+.p-hl{
+  max-width:76rem;margin:clamp(3rem,7vh,5rem) auto 0;
+  display:grid;gap:clamp(2.8rem,6vh,4.6rem);
+}
+.p-hl__row{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+  gap:clamp(1.8rem,4vw,3.4rem);align-items:center;
+  scroll-margin-top:clamp(2rem,9vh,5rem);
+}
+/* `order` moves where the picture is drawn, not which track it lands in, so
+   the tracks swap with it or the right hand picture comes out a third
+   smaller than the rows either side of it. */
+.p-hl__row.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
+.p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:2}
+/* THE COLUMN TAKES THE SHAPE OF THE PICTURE. 1.4fr suits a 16:9 frame; a
+   square given the same column runs tall and strands the writing in air
+   beside it. */
+.p-hl__row.p-hl__row--sq.p-hl__row{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}
+.p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
+.p-hl__fig img{width:100%;height:auto;display:block}
+.p-hl__t{
+  margin:0 0 1rem;font-family:var(--ui);font-weight:300;color:var(--t1);
+  font-size:clamp(.96rem,.9rem + .3vw,1.18rem);
+  letter-spacing:.14em;text-transform:uppercase;
+}
+.p-hl__p{
+  margin:0;font-weight:300;color:var(--warm);
+  font-size:clamp(.9rem,.86rem + .18vw,.99rem);line-height:1.8;
+}
+@media (max-width:860px){
+  .p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row,
+  .p-hl__row.p-hl__row--sq.p-hl__row:nth-child(even),
+  .p-hl__row.p-hl__row:nth-child(even){grid-template-columns:1fr;gap:1.4rem}
+  .p-hl__row.p-hl__row:nth-child(even) .p-hl__fig{order:0}
+}
+/* TWO RENDERINGS ARE NOT LANDSCAPE: the great room is square and the powder
+   room is a 9:16 portrait. A row of two square frames holds both without
+   taking the ceiling off one and the mirror off the other. */
+.p-gal__row--sq{grid-template-columns:repeat(2,1fr)}
+.p-gal__row--sq .p-shot{aspect-ratio:1/1}
+
 /* ---- agents ---- */
 .p-agents{
   max-width:50rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
@@ -1532,9 +1584,123 @@ blockquote{
   </dl>
 </section>
 
+<!-- ============================ INSIDE THE DESIGN ==========================
+     The interiors arrived 22 Dec 2026, twenty two renderings in all, and
+     this is the route through them: one rendering and the paragraph about
+     it, the picture changing sides as the page goes down. Same component as
+     715 Davis and 1306 Clifton.
+
+     EVERY FACT HERE COMES FROM RYAN'S OWN DICTATION of the listing, which
+     is the description above, never from reading the picture. The gallery
+     below is still the whole set. -->
+<section class="p-sec p-sec--tight" aria-labelledby="hl-h">
+  <h2 class="p-eyebrow" id="hl-h">Inside the Design</h2>
+  <div class="p-hl">
+    <div class="p-hl__row" id="hl-arrival">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-hero.jpg" alt="Rendering: the front of 1211 Jefferson Davis Dr, the porte cochere between the gables" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The arrival</p>
+        <p class="p-hl__p">The front runs long and wide, stone and natural materials across it, with a porte cochere at the center that carries through to the four car garage. The drive comes in under it rather than across the face of the house.</p>
+      </div>
+    </div>
+    <div class="p-hl__row p-hl__row--sq" id="hl-great-room">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-liv-1.jpg" alt="Rendering: the great room, a reeded fireplace under a wood ceiling" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The great room</p>
+        <p class="p-hl__p">A curved reeded Arcustone fireplace with a marble mantle, and a statement pendant hung in the middle of the room. White oak floors run throughout the house, and here the oak carries up into the ceiling as well.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-kitchen">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-kit-1.jpg" alt="Rendering: the kitchen, an oversized island under a line of pendants" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The kitchen</p>
+        <p class="p-hl__p">An oversized island with quartzite on the counters and up the backsplash, a plaster hood over the range, Visual Comfort lighting and a panel ready refrigerator. The range is a Wolf.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-scullery">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-kit-2.jpg" alt="Rendering: the range wall and the working side of the kitchen" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The working side</p>
+        <p class="p-hl__p">A full scullery sits behind the kitchen, so the part of a dinner that should not be seen has somewhere to go. The kitchen itself stays open to the great room at one end and the dining room at the other.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-dining">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-din-1.jpg" alt="Rendering: the dining room, open through glass to the covered porch" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The dining room</p>
+        <p class="p-hl__p">A dedicated dining room rather than a table at the end of a run, with the covered porch through the glass at the end of it.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-primary">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-pri-1.jpg" alt="Rendering: the primary bedroom, vaulted with white oak beams" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary suite</p>
+        <p class="p-hl__p">In the right wing of the main floor, vaulted with white oak beams and oak across the ceiling, a chandelier hung at the center of the room.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-primary-bath">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-bath-2.jpg" alt="Rendering: the primary bath, a freestanding tub cased in fluted marble" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The primary bath</p>
+        <p class="p-hl__p">Limestone floors and stone counters, with fluted marble casing the freestanding soaking tub. Brizo fixtures, and two rain heads in the shower behind it.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-dressing">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-closet-1.jpg" alt="Rendering: the dressing room, built out on both walls around an island" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The dressing room</p>
+        <p class="p-hl__p">The bath leads through to an oversized walk in closet, built out on both walls around an island. The suite has a washer and dryer of its own, as well as the laundry room upstairs.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-lower">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-rec-1.jpg" alt="Rendering: the lower level, a billiards table and a lounge opening to the terrace" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The lower level</p>
+        <p class="p-hl__p">A true basement, which is the thing this house has that most at this size do not. An entertaining space with a wet bar, a pool bath, a dedicated office and an au pair suite, all of it on the floor that walks out to the terrace.</p>
+      </div>
+    </div>
+    <div class="p-hl__row" id="hl-porch">
+      <figure class="p-hl__fig">
+        <img src="../../media/jd-porch-1.jpg" alt="Rendering: the covered porch, an outdoor kitchen and a fireplace under the ceiling" loading="lazy" decoding="async">
+      </figure>
+      <div>
+        <p class="p-hl__t">The covered porch</p>
+        <p class="p-hl__p">A built in outdoor kitchen and a gas fireplace under the porch ceiling, with the pool and the spa beyond it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================================ GALLERY ===============================
-     Renderings while the house is framed. Two across rather than one on its
-     own: this page's sheet has no rule widening a lone frame. -->
+     ONE GROUP, NOT ONE PER ROOM, the way 715 Davis and 1306 Clifton do it:
+     the walk-through above tells the house room by room, so this is simply
+     all of it at a size you can take in at once. gallery.js builds its
+     contact sheet and viewer from .p-gal groups and opens the first, so a
+     single group arrives open with its arrows.
+
+     THE ROWS BELOW ARE THE NO-SCRIPT FALLBACK, and they are shaped to the
+     renderings rather than the other way round: 21:9 for the wide
+     elevation, 3:2 for the pairs, 4:3 for the threes, and a square row at
+     the end for the two that are not landscape. With gallery.js running,
+     every frame in the sheet is 4:3 and the viewer shows each one whole. -->
 <section class="p-sec p-sec--tight" aria-labelledby="gal-h">
   <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
   <div class="p-lede">
@@ -1542,14 +1708,48 @@ blockquote{
   </div>
 
   <div class="p-gal">
-    <div class="p-gal__head"><span>Exteriors</span><i></i></div>
-    <div class="p-gal__row p-gal__row--2">
-      <a class="p-shot" href="../../media/jd-hero.jpg"><img src="../../media/jd-hero.jpg" alt="Rendering: the front of the house in late afternoon, the porte cochere between the gables" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/jd-ext-2.jpg"><img src="../../media/jd-ext-2.jpg" alt="Rendering: the front from the near side of the drive, the entry under the center gable" loading="lazy" decoding="async"></a>
+    <div class="p-gal__head"><span>All Renderings</span><i></i></div>
+    <div class="p-gal__row p-gal__row--1">
+      <a class="p-shot" href="../../media/jd-hero.jpg"><img src="../../media/jd-hero.jpg" alt="Rendering: the front elevation in late afternoon" loading="lazy" decoding="async"></a>
     </div>
     <div class="p-gal__row p-gal__row--2">
-      <a class="p-shot" href="../../media/jd-rear.jpg"><img src="../../media/jd-rear.jpg" alt="Rendering: the rear of the house, the screened porch over the lower terrace and the garages beyond" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/jd-pool.jpg"><img src="../../media/jd-pool.jpg" alt="Rendering: the pool and spa from the air, with the covered porch and the deck above it" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-ext-2.jpg"><img src="../../media/jd-ext-2.jpg" alt="Rendering: the front from the near side of the drive" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-rear.jpg"><img src="../../media/jd-rear.jpg" alt="Rendering: the rear of the house, the screened porch and the garages beyond" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/jd-pool.jpg"><img src="../../media/jd-pool.jpg" alt="Rendering: the pool and spa from the air" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-porch-1.jpg"><img src="../../media/jd-porch-1.jpg" alt="Rendering: the covered porch, with the outdoor kitchen and the fireplace" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row">
+      <a class="p-shot" href="../../media/jd-liv-2.jpg"><img src="../../media/jd-liv-2.jpg" alt="Rendering: the great room, open to the landing above" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-kit-3.jpg"><img src="../../media/jd-kit-3.jpg" alt="Rendering: the kitchen looking through to the great room" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-kit-2.jpg"><img src="../../media/jd-kit-2.jpg" alt="Rendering: the range wall" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/jd-kit-1.jpg"><img src="../../media/jd-kit-1.jpg" alt="Rendering: the island under a line of pendants" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-din-1.jpg"><img src="../../media/jd-din-1.jpg" alt="Rendering: the dining room, open to the covered porch" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/jd-din-2.jpg"><img src="../../media/jd-din-2.jpg" alt="Rendering: the dining room looking back to the kitchen" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-rec-1.jpg"><img src="../../media/jd-rec-1.jpg" alt="Rendering: the lower level, billiards and lounge" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row">
+      <a class="p-shot" href="../../media/jd-pri-1.jpg"><img src="../../media/jd-pri-1.jpg" alt="Rendering: the primary bedroom" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-pri-2.jpg"><img src="../../media/jd-pri-2.jpg" alt="Rendering: the primary bedroom from the other side" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-bath-1.jpg"><img src="../../media/jd-bath-1.jpg" alt="Rendering: the primary bath, the double vanity in an arched bay" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row">
+      <a class="p-shot" href="../../media/jd-bath-2.jpg"><img src="../../media/jd-bath-2.jpg" alt="Rendering: the freestanding tub" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-closet-1.jpg"><img src="../../media/jd-closet-1.jpg" alt="Rendering: the dressing room" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-closet-2.jpg"><img src="../../media/jd-closet-2.jpg" alt="Rendering: the dressing room from the other side" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--2">
+      <a class="p-shot" href="../../media/jd-office-1.jpg"><img src="../../media/jd-office-1.jpg" alt="Rendering: the office, the desk in the window bay" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-office-2.jpg"><img src="../../media/jd-office-2.jpg" alt="Rendering: the office bookcases" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="p-gal__row p-gal__row--sq">
+      <a class="p-shot" href="../../media/jd-liv-1.jpg"><img src="../../media/jd-liv-1.jpg" alt="Rendering: the great room fireplace" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/jd-powder-1.jpg"><img src="../../media/jd-powder-1.jpg" alt="Rendering: the powder room, a stone vanity under a lit mirror" loading="lazy" decoding="async"></a>
     </div>
   </div>
 </section>
@@ -2103,5 +2303,6 @@ addEventListener("keydown", e => {
   });
 })();
 </script>
+<script defer src="../../gallery.js"></script>
 </body>
 </html>
