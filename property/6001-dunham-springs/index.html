@@ -2115,10 +2115,22 @@ blockquote{
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
   <div class="p-lede">
-    <p>This one is on the market and showing now. To ask about it, call or text
-       <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or
-       email <a href="mailto:ryan@edengrovetennessee.com?subject=6001%20Dunham%20Springs%20Rd">ryan@edengrovetennessee.com</a>.</p>
+    <p>This one is on the market and showing now. Call or text Ryan Stonehouse at
+       <a href="tel:+16158120066">(615)&nbsp;812-0066</a>, or email
+       <a href="mailto:ryan@edengrovetennessee.com?subject=6001%20Dunham%20Springs%20Rd">ryan@edengrovetennessee.com</a>.</p>
   </div>
+  <form class="p-form" id="enqForm" novalidate>
+    <label class="visually-hidden" for="enqName">Name</label>
+    <input id="enqName" name="name" placeholder="Name" autocomplete="name" required>
+    <label class="visually-hidden" for="enqEmail">Email</label>
+    <input id="enqEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <label class="visually-hidden" for="enqPhone">Phone</label>
+    <input id="enqPhone" name="phone" type="tel" placeholder="Phone" autocomplete="tel">
+    <label class="visually-hidden" for="enqMsg">Message</label>
+    <textarea id="enqMsg" name="message" placeholder="Message" rows="3"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="p-note p-lede" id="enqNote" role="status"></p>
 </section>
 
 <footer class="foot">

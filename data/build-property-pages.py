@@ -1297,19 +1297,35 @@ def page(p, agents, head, bar, tail):
     # has a listing agent, their own line answers faster than the general
     # number, and the fallback is what every page used to print.
     LEAD = {
-        "Active":      "This one is on the market and showing now.",
-        "Coming Soon": "This one is not on the open market yet.",
+        "Active":         "This one is on the market and showing now.",
+        "Coming Soon":    "This one is not on the open market yet.",
+        "Under Contract": "This one is under contract.",
     }
     inquire_lead = LEAD.get((p.get("status") or "").strip(),
                             "This is a Private Exclusive and is not on the open market.")
-    # One agent lends the line their number; two or more leave it on the
-    # house, because choosing one of two listing agents in the sentence
-    # that asks for the call is choosing a favourite.
-    _ag = _AGS[0] if len(_AGS) == 1 else {}
-    inquire_tel  = _ag.get("tel") or "6158120066"
-    inquire_mail = _ag.get("email") or "connect@edengrovetennessee.com"
-    inquire_tel_pretty = (f"({inquire_tel[:3]})&nbsp;{inquire_tel[3:6]}-{inquire_tel[6:]}"
-                          if len(inquire_tel) == 10 and inquire_tel.isdigit() else inquire_tel)
+    # EVERY LISTING AGENT BY NAME, with their own direct number. The line
+    # used to carry one agent's number when there was exactly one and the
+    # house number otherwise, so as not to pick a favourite between two.
+    # Naming both and giving both numbers answers that better, and is what
+    # Jefferson Davis and 515 Shenandoah already did by hand.
+    def _pretty(t):
+        return (f"({t[:3]})&nbsp;{t[3:6]}-{t[6:]}"
+                if len(t or "") == 10 and t.isdigit() else t)
+
+    _subj = urllib.parse.quote(p["address"])
+    if _AGS:
+        _bits = [f'{esc(a["name"])} at\n       '
+                 f'<a href="tel:+1{a["tel"]}">{_pretty(a["tel"])}</a>'
+                 for a in _AGS]
+        _who = " or ".join(_bits)
+        _mail = _AGS[0]["email"]
+        inquire_call = (f'Call or text {_who}, or email\n       '
+                        f'<a href="mailto:{_mail}?subject={_subj}">{_mail}</a>.')
+    else:
+        inquire_call = ('To ask about it, call or text\n       '
+                        '<a href="tel:+16158120066">(615)&nbsp;812-0066</a> or email\n       '
+                        f'<a href="mailto:connect@edengrovetennessee.com?subject={_subj}">'
+                        'connect@edengrovetennessee.com</a>.')
 
     # ---- the top of the page ---------------------------------------------
     # "Coming Soon" above "Active" is the page contradicting itself, so the
@@ -1458,10 +1474,20 @@ def page(p, agents, head, bar, tail):
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
   <div class="p-lede">
-    <p>{inquire_lead} To ask about it, call or text
-       <a href="tel:+1{inquire_tel}">{inquire_tel_pretty}</a> or
-       email <a href="mailto:{inquire_mail}?subject={urllib.parse.quote(p["address"])}">{inquire_mail}</a>.</p>
+    <p>{inquire_lead} {inquire_call}</p>
   </div>
+  <form class="p-form" id="enqForm" novalidate>
+    <label class="visually-hidden" for="enqName">Name</label>
+    <input id="enqName" name="name" placeholder="Name" autocomplete="name" required>
+    <label class="visually-hidden" for="enqEmail">Email</label>
+    <input id="enqEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <label class="visually-hidden" for="enqPhone">Phone</label>
+    <input id="enqPhone" name="phone" type="tel" placeholder="Phone" autocomplete="tel">
+    <label class="visually-hidden" for="enqMsg">Message</label>
+    <textarea id="enqMsg" name="message" placeholder="Message" rows="3"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="p-note p-lede" id="enqNote" role="status"></p>
 </section>
 
 '''

@@ -1964,7 +1964,7 @@ blockquote{
     <div><dt>Garage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>Acreage</dt><dd class="tbc">&mdash;</dd></div>
     <div><dt>MLS</dt><dd class="tbc">&mdash;</dd></div>
-    <div><dt>Completion</dt><dd class="tbc">&mdash;</dd></div>
+    <div><dt>Completion</dt><dd>2028</dd></div>
   </dl>
 </section>
 
@@ -1979,20 +1979,43 @@ blockquote{
   <div class="p-close">
   <section class="p-close__col" aria-labelledby="agents-h">
     <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-    <div class="p-lede">
-      <p>Eden Grove at Compass &mdash;
-         <a href="tel:+16158120066">(615)&nbsp;812-0066</a>,
-         <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+    <div class="p-agents p-agents--1">
+      <div class="p-agent">
+        <div class="p-agent__photo">
+          <img src="../../media/agent-ryan.jpg" alt="Ryan Stonehouse" loading="lazy" decoding="async">
+        </div>
+        <p class="p-agent__name">Ryan Stonehouse</p>
+        <ul>
+          <li>Eden Grove at Compass</li>
+          <li><a href="tel:+16158120066">(615)&nbsp;812-0066</a></li>
+          <li><a href="mailto:ryan@edengrovetennessee.com">ryan@edengrovetennessee.com</a></li>
+          <li><a href="../../team.html">edengrovetennessee.com</a></li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <section class="p-close__col" aria-labelledby="fol-h">
-    <h2 class="p-eyebrow" id="fol-h">Follow the Build</h2>
+  <section class="p-close__col" id="follow" aria-labelledby="follow-h">
+    <h2 class="p-eyebrow" id="follow-h">Follow the Build</h2>
     <div class="p-lede">
-      <p>Weekly updates on this build go out as it goes up. To be added, call or
-         text <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or email
-         <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+      <p>The house completes in 2028. Leave your email and you will get each update as it goes out: the renderings as they are released, the milestones on site, and the week it comes to market.</p>
     </div>
+
+    <form class="p-form p-form--one" id="followForm" novalidate>
+      <label class="visually-hidden" for="followEmail">Email address</label>
+      <input id="followEmail" name="email" type="email" placeholder="Enter your email"
+             autocomplete="email" required>
+      <div class="p-hp" aria-hidden="true">
+        <label for="followWebsite">Website</label>
+        <input id="followWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button type="submit">Follow</button>
+    </form>
+
+    <p class="p-terms p-lede">We will use it for these updates and nothing else.
+       See our <a href="../../privacy.html">Privacy Policy</a> and
+       <a href="../../terms.html">Terms</a>.</p>
+    <p class="p-note p-lede" id="followNote" role="status"></p>
   </section>
   </div>
 </section>
@@ -2001,10 +2024,22 @@ blockquote{
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
   <div class="p-lede">
-    <p>This is a Private Exclusive and is not on the open market. To ask about it, call or text
-       <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or
-       email <a href="mailto:connect@edengrovetennessee.com?subject=2112%20Eastwood%20Ave">connect@edengrovetennessee.com</a>.</p>
+    <p>This is a Private Exclusive and is not on the open market. Call or text Ryan Stonehouse at
+       <a href="tel:+16158120066">(615)&nbsp;812-0066</a>, or email
+       <a href="mailto:ryan@edengrovetennessee.com?subject=2112%20Eastwood%20Ave">ryan@edengrovetennessee.com</a>.</p>
   </div>
+  <form class="p-form" id="enqForm" novalidate>
+    <label class="visually-hidden" for="enqName">Name</label>
+    <input id="enqName" name="name" placeholder="Name" autocomplete="name" required>
+    <label class="visually-hidden" for="enqEmail">Email</label>
+    <input id="enqEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <label class="visually-hidden" for="enqPhone">Phone</label>
+    <input id="enqPhone" name="phone" type="tel" placeholder="Phone" autocomplete="tel">
+    <label class="visually-hidden" for="enqMsg">Message</label>
+    <textarea id="enqMsg" name="message" placeholder="Message" rows="3"></textarea>
+    <button type="submit">Send</button>
+  </form>
+  <p class="p-note p-lede" id="enqNote" role="status"></p>
 </section>
 
 <footer class="foot">
@@ -2246,6 +2281,62 @@ addEventListener("keydown", e => {
     open.querySelector(".nav__link").focus();
   } else if (document.body.classList.contains("menu-open")) closeMenu();
 });
+</script>
+
+<script>
+/* The follow-the-build signup. One endpoint for every property; the topic
+   is what says which house, and therefore whose book the lead lands in.
+
+   THE ONE PATH TO A THANK-YOU is a confirmed 200 with ok:true. Every other
+   path, an offline browser included, says it did not go through and gives
+   an address to write to instead. Thanking somebody for an address that
+   was never stored is the one failure this form must not have. */
+(() => {
+  const form = document.getElementById("followForm");
+  if (!form) return;
+  const note = document.getElementById("followNote");
+  const btn  = form.querySelector("button[type=submit]");
+  const say  = msg => { note.textContent = msg; note.setAttribute("data-on", ""); };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;                     // a bot filled the honeypot
+    const email = String(data.email || "").trim();
+    if (!email || !email.includes("@")) return say("Please add an email address.");
+
+    data.name    = "Project updates sign-up";
+    data.topic   = "2112 Eastwood Ave project updates";
+    data.message = "Sign-up from the 2112 Eastwood Ave property page. Listing agent: Ryan Stonehouse.";
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending…");
+
+    try {
+      const res = await fetch("https://dashboard.edengrovetennessee.com/__contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say("You are on the list — the next update comes to you.");
+        btn.textContent = "Done";
+        return;                      // leave it disabled: one sign-up per visit
+      }
+      say(out.error || "That did not go through. Please email " +
+                       "connect@edengrovetennessee.com and we will add you.");
+    } catch {
+      say("That did not go through — you may be offline. Please email " +
+          "connect@edengrovetennessee.com and we will add you.");
+    }
+    btn.disabled = false;
+    btn.textContent = was;
+  });
+})();
 </script>
 </body>
 </html>
