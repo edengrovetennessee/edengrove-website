@@ -96,7 +96,71 @@ def head_for(p, head):
     for k in ("og:description", "twitter:description"):
         tag = "property" if k.startswith("og") else "name"
         out = re.sub(rf'(<meta {tag}="{k}" content=")[^"]*(">)', rf'\g<1>{desc}\g<2>', out)
-    return out + VEIL_CSS
+    out = out + VEIL_CSS
+    if ".p-close{" not in out:
+        out = out + CLOSE_CSS
+    return out
+
+
+# The closing band's styles. THE DONOR PAGE CARRIES THESE TOO, because it is
+# a hand-built page with the same band on it, and chrome() lifts the donor's
+# whole style block. Injecting them unconditionally put every rule in twice.
+# So they go in only when the chrome arrives without them, which also means a
+# generated page still gets a working band if somebody edits the donor and
+# takes them out.
+CLOSE_CSS = '''<style>
+/* ---- the closing band: who to call, and how to keep up ----
+   Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
+   right, to condense the page. They were two full height sections; now the
+   end of the page is one screen, at the point where somebody who has read
+   it is deciding what to do next.
+
+   The signup is the one from 515 Shenandoah, which is a single field. The
+   panel that used to live here asked for a name as well and sat in a
+   bordered box; one field on one line is the same ask with less of it, and
+   it matches the hand-built pages.
+
+   Both children were built to own a page, so the band unsets what would
+   leave half a column empty. */
+.p-close{
+  max-width:72rem;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2.4rem,5vw,5rem);align-items:start;
+}
+/* One column only: a resale has no build to follow, and a property with no
+   listing agent has nobody for a signup to land with. */
+.p-close--1{grid-template-columns:minmax(0,1fr);max-width:50rem}
+.p-close .p-agents{
+  max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem);
+  /* 14rem is the right floor for a grid that owns the page. In half of one
+     it drops the second agent onto a second row and runs the portraits to
+     full column width. */
+  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:clamp(1.2rem,2.5vw,2rem);
+}
+.p-close .p-agents--1{max-width:20rem;margin-inline:auto}
+.p-close .p-agent__photo{max-width:11rem;margin-inline:auto}
+.p-close .p-form{max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem)}
+@media (max-width:860px){
+  .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
+}
+/* ---- the signup's own parts ----
+   One field, so the form is a single line on a desktop and still legible on
+   a phone. The honeypot is off screen rather than display:none, because a
+   bot that reads styles skips what is not rendered. */
+.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.p-form--one button{justify-self:end}
+@media (max-width:520px){
+  .p-form--one{grid-template-columns:1fr}
+  .p-form--one button{justify-self:start}
+}
+.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms{
+  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
+}
+.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
+.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
+</style>
+'''
 
 VEIL_CSS = '''<style>
 /* ================== COMING SOON: THE VEILED HERO ========================
@@ -230,56 +294,6 @@ VEIL_CSS = '''<style>
 }
 .p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
 
-/* ---- the closing band: who to call, and how to keep up ----
-   Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
-   right, to condense the page. They were two full height sections; now the
-   end of the page is one screen, at the point where somebody who has read
-   it is deciding what to do next.
-
-   The signup is the one from 515 Shenandoah, which is a single field. The
-   panel that used to live here asked for a name as well and sat in a
-   bordered box; one field on one line is the same ask with less of it, and
-   it matches the hand-built pages.
-
-   Both children were built to own a page, so the band unsets what would
-   leave half a column empty. */
-.p-close{
-  max-width:72rem;margin:0 auto;
-  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-  gap:clamp(2.4rem,5vw,5rem);align-items:start;
-}
-/* One column only: a resale has no build to follow, and a property with no
-   listing agent has nobody for a signup to land with. */
-.p-close--1{grid-template-columns:minmax(0,1fr);max-width:50rem}
-.p-close .p-agents{
-  max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem);
-  /* 14rem is the right floor for a grid that owns the page. In half of one
-     it drops the second agent onto a second row and runs the portraits to
-     full column width. */
-  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:clamp(1.2rem,2.5vw,2rem);
-}
-.p-close .p-agents--1{max-width:20rem;margin-inline:auto}
-.p-close .p-agent__photo{max-width:11rem;margin-inline:auto}
-.p-close .p-form{max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem)}
-@media (max-width:860px){
-  .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
-}
-/* ---- the signup's own parts ----
-   One field, so the form is a single line on a desktop and still legible on
-   a phone. The honeypot is off screen rather than display:none, because a
-   bot that reads styles skips what is not rendered. */
-.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
-.p-form--one button{justify-self:end}
-@media (max-width:520px){
-  .p-form--one{grid-template-columns:1fr}
-  .p-form--one button{justify-self:start}
-}
-.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.p-terms{
-  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
-}
-.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
-.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
 
 /* ---- the film ----
    THE SAME FILM THE HAND-BUILT PAGES HAVE, lifted out of 715 Davis so a
