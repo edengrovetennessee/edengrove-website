@@ -274,6 +274,38 @@ VEIL_CSS = '''<style>
 /* ---- the facts, blanks included ----
    A dash is not decoration. It is the page saying this is a real question
    with no answer yet, which is different from the page forgetting. */
+/* ---- a long description on a phone ----
+   Clipped to about a screen of text with the ink fading over the cut, and a
+   control under it. Desktop never clips: at 44rem the whole description
+   reads as one column. */
+.p-story[data-clip]{max-height:24rem;overflow:hidden;position:relative}
+.p-story[data-clip]::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:7rem;
+  background:linear-gradient(to bottom, rgba(20,23,15,0), var(--ink));
+  pointer-events:none;
+}
+.p-story__more{
+  display:flex;align-items:center;gap:.7rem;width:fit-content;
+  margin:1.3rem auto 0;padding:0 0 .5rem;
+  background:none;border:0;border-bottom:1px solid var(--brass);cursor:pointer;
+  font-family:var(--ui);font-weight:400;font-size:.62rem;
+  letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;color:var(--t1);
+  transition:color .4s var(--rise);
+}
+.p-story__more[hidden]{display:none}
+.p-story__more:hover,.p-story__more:focus-visible{color:var(--brass);outline:none}
+.p-story__more i{
+  width:.4rem;height:.4rem;flex:none;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translate(-.08rem,-.08rem);
+}
+/* The qualification under a description of a house that does not exist
+   yet. Quieter than the story and narrower than the facts: it is the small
+   print of the paragraphs above it, not a fact of its own. */
+.p-story__note{
+  max-width:44rem;margin:clamp(1.6rem,3.5vh,2.2rem) auto 0;
+  font-weight:300;font-size:.78rem;line-height:1.75;color:var(--t3);
+}
 .p-facts{
   max-width:52rem;margin:clamp(2.2rem,5vh,3.2rem) auto 0;padding:0;
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(1.6rem,4vw,3rem);
@@ -793,6 +825,14 @@ def page(p, agents, head, bar, tail):
         _paras = ["It is early here. What is settled is on this page; what is not is shown\n"
                   "       as a blank rather than guessed at, and fills in as the house does."]
     story = "</p>\n    <p>".join(esc(x) for x in _paras)
+    # THE LINE UNDER A DESCRIPTION OF A HOUSE THAT IS NOT BUILT YET. Ryan
+    # sends it with the copy: estimated completion, and finishes subject to
+    # change. Set quieter than the paragraphs above it, because it qualifies
+    # the description rather than being part of it, and a field rather than
+    # a sentence in the story so the wording is the same on every page that
+    # needs one.
+    story_note = (f'\n    <p class="p-story__note">{esc(p["story_note"])}</p>'
+                  if p.get("story_note") else "")
     feat = ""
     if p.get("features"):
         items = "\n".join(f"    <li>{esc(x)}</li>" for x in p["features"])
@@ -1276,6 +1316,48 @@ def page(p, agents, head, bar, tail):
                   + "<i>&middot;</i>".join(esc(b) for b in _bits)
                   + "</p>\n      ") if _bits else ""
 
+    # ---- the description's control ------------------------------------------
+    # Only built where there is a description long enough to be worth cutting;
+    # four paragraphs is the floor. The measuring happens in the browser,
+    # because the same words are a screen and a half on one phone and three
+    # on another.
+    story_js = story_more = ""
+    if len(_paras) >= 4:
+        # HIDDEN UNTIL THE SCRIPT DECIDES IT IS NEEDED. With no script the
+        # attribute never comes off and the whole description is there, which
+        # is the right failure. A short description gets no control at all.
+        story_more = ('\n  <button class="p-story__more" type="button" hidden>'
+                      'Continue reading<i aria-hidden="true"></i></button>')
+        story_js = '''
+<script>
+/* A LONG DESCRIPTION ON A PHONE. Ryan, 23 Dec: show half and a control that
+   says continue reading. The clip is set here rather than in the markup, so
+   a page without JavaScript shows the whole description, and the decision is
+   made against what the text measures on the device rather than against a
+   word count. Once it is open it stays open, through rotation and resize. */
+(() => {
+  const story = document.querySelector(".p-story");
+  const more  = document.querySelector(".p-story__more");
+  if (!story || !more) return;
+  const phone = matchMedia("(max-width:760px)");
+  const apply = () => {
+    if (story.hasAttribute("data-open")) return;
+    const limit = 24 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const long  = story.scrollHeight > limit * 1.4;
+    if (phone.matches && long) { story.setAttribute("data-clip", ""); more.hidden = false; }
+    else { story.removeAttribute("data-clip"); more.hidden = true; }
+  };
+  more.addEventListener("click", () => {
+    story.removeAttribute("data-clip");
+    story.setAttribute("data-open", "");
+    more.hidden = true;
+  });
+  apply();
+  addEventListener("resize", apply);
+})();
+</script>
+'''
+
     # ---- the closing band --------------------------------------------------
     # Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
     # right, to condense the page. They were two full height sections, and the
@@ -1335,8 +1417,9 @@ def page(p, agents, head, bar, tail):
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>{story}</p>
+    <p>{story}</p>{story_note}
   </div>
+{story_more}
 {feat}
   <dl class="p-facts">
 {facts_block(p)}
@@ -1354,7 +1437,7 @@ def page(p, agents, head, bar, tail):
 </section>
 
 '''
-    return head_for(p, head) + body + tail.replace("</body>", gal_js + film_js + follow_js + "</body>")
+    return head_for(p, head) + body + tail.replace("</body>", story_js + gal_js + film_js + follow_js + "</body>")
 
 def main():
     cfg = json.load(open(DATA, encoding="utf-8"))

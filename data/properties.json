@@ -575,10 +575,20 @@
       "focus": null,
       "film_note": null,
       "sqft_exact": null,
-      "story": null,
+      "story": [
+        "Some homes are built for a season of life. 607 Davis Drive is designed for all of them. Set on just over an acre in Brentwood's Carondelet subdivision, this European inspired residence by Liebo Builders is a true one story home, with no second floor and no basement. It offers 8,839 square feet with 6 bedrooms, 7 full baths, 3 half baths, and a 4 car garage, all shaped around wellness, natural light, and lasting comfort.",
+        "The layout is unlike anything else. The home forms a U shape around a large pool and carefully considered landscaping, creating a private oasis at its center, with a dedicated pool bath for easy days outside. Stone and vertical wood siding define the exterior, and those same organic materials continue inside, blurring the line between the house and its setting.",
+        "A dramatic front patio leads to a warm entrance and foyer, which opens to the great room and its large gas fireplace. In the open concept kitchen, a 30 inch refrigerator and a 30 inch freezer flank either side. The oversized dining room features a built-in wine wall, with sliding doors that open to a covered porch and a second gas fireplace.",
+        "The primary wing is a retreat of its own, reached through a dramatic hallway filled with natural light. The bedroom features a distinctive vaulted ceiling, a cozy corner fireplace, and a seating area that leads out to the garden. The primary bath includes a freestanding tub, large shower, double vanities, and a makeup vanity. Two separate closets complete the suite, along with a stacked washer and dryer.",
+        "Also in the left wing, the wellness suite brings the spa home with a built-in sauna, cold plunge, and full bath with a steam shower. Two guest bedrooms, each with its own bath and walk-in closet, and a powder bath are located here as well.",
+        "The right wing begins with a private junior suite that functions as a residence within the home. It has its own 1 car garage, kitchenette, walk-in closet, and full bath with a freestanding tub, walk-in shower, and double vanities, ideal for extended stays or live-in help. An additional guest bedroom and a large rec room with a full bath and closet, which doubles as a sixth bedroom, offer even more flexibility.",
+        "A lounge with a wet bar is ready for entertaining, while a study at the front of the home enjoys beautiful natural light. A friends entry beside the 3 car garage, with its own powder bath, leads to the central laundry room.",
+        "With every room on one level and every detail thoughtfully considered, 607 Davis Drive is a home to settle into, grow with, and enjoy for a lifetime."
+      ],
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "story_note": "Estimated completion 2028. Plans, features, finishes, and square footage are subject to change prior to and during construction."
     },
     {
       "slug": "842-brook-hollow",
@@ -676,7 +686,16 @@
       ],
       "sqft_exact": "6,850.55",
       "garage": "4 Car",
-      "story": "A new Liebo house on a wooded lot in West Meade, six bedrooms over two floors with a four-car garage. The back of the house is given over to a covered porch, a pool and a terrace off the second floor. Under construction now — the foundation is poured.",
+      "story": [
+        "Designed to live like a one story home, 735 Clematis Drive is a luxury new construction residence by Liebo Builders in West Meade. Four of its six bedrooms sit on the main floor, along with the primary suite, home office, and every main gathering space. The home offers 6,850 square feet on 0.83 acres with 6 bedrooms, 6 full baths, 3 half baths, a 4 car garage, and a private pool and spa.",
+        "The exterior pairs vertical siding with stone and brick accents, framed by dueling two car garages on either side of the home. Inside, the design is organic and warm, defined by graceful curves, natural stone accents, aged brass metals, and white oak trim detailing on the ceilings.",
+        "A wide foyer, open to the second floor, sets the tone on arrival. To the left is a dedicated office, and beyond it, a private guest bedroom and a mudroom off one of the two garages.",
+        "At the center of the home, the kitchen, dining room, and great room come together in one open concept space, anchored by an oversized fireplace. The kitchen is supported by a large scullery that keeps prep and storage out of sight, and a breakfast nook just off the kitchen offers an inviting spot for easy mornings and casual meals.",
+        "The primary suite occupies the right side of the main floor and begins with its own coffee bar at the entry. The bedroom is warmed by a gas fireplace and leads to a beautifully designed bath, where dueling vanities look onto an integrated soaking tub. Curved detailing carries through the large walk-in shower. Two separate custom closets, one with its own island, complete the suite, along with direct access to the large laundry room.",
+        "Two additional guest bedrooms, a powder room, and a pool bath round out the main floor.",
+        "Outdoors, a large covered porch with a dedicated grilling area overlooks everyday living at its best, with the pool and spa ready for long summer afternoons and quiet evenings alike.",
+        "The second floor adds a large bonus room, two more guest bedrooms, and a powder room, giving family and visitors a space of their own."
+      ],
       "features": [
         "Office",
         "Hobby Room",
@@ -686,7 +705,8 @@
         "Covered Porch, Fire Pit and Grill"
       ],
       "completion": "2027",
-      "focus": null
+      "focus": null,
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     },
     {
       "slug": "1310-lavada",
@@ -1113,7 +1133,15 @@
       "kind": "new",
       "garage": "2 Car",
       "completion": "2027",
-      "story": null
+      "story": [
+        "Natural materials, soft arches, and an abundance of natural light define this luxury new construction home in East Nashville. Set on a 0.2 acre lot, the residence offers 3,597 square feet with 4 bedrooms, 3 full baths, 1 half bath, and a 2 car garage, all carried by a modern organic design.",
+        "Vertical siding and natural stone give the exterior warmth and texture. Beyond the front porch, a two story foyer brings those same elements inside with a stone accent wall and marble wrapping the first few stairs. Just off the entry, a dedicated study features custom built-ins and beautiful light from the front of the home.",
+        "The great room sits beneath a vaulted ceiling, anchored by a stone gas fireplace with built-in shelving. It connects to an open concept kitchen with dark wood cabinetry, fluted glass cabinet doors, a custom plaster range hood, and a spacious pantry. The dedicated dining room pairs an elegant rounded tray ceiling with West Elm lighting, and its sliding glass doors open to the backyard porch for easy outdoor dining and entertaining.",
+        "Also on the main floor, the primary bedroom features limewash walls and a rounded tray ceiling that echoes the dining room. The primary bath offers Taj Mahal countertops, walnut cabinetry, a double vanity, limestone floors, and a 72 inch freestanding soaking tub. The large walk-in closet connects directly to the laundry room, making everyday routines simple.",
+        "Upstairs, the staircase opens to a loft and three guest bedrooms, two of them joined by a Jack and Jill bath. A large bonus room with a wet bar leads out to a second floor deck, a natural setting for movie nights, game days, and evenings outside.",
+        "Arched details repeat throughout the home, and every selection has been curated to feel current, warm, and lasting. The result is a home that feels refined, relaxed, and connected to the outdoors from the front porch to the upper deck."
+      ],
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     },
     {
       "slug": "828-belton",
@@ -1137,7 +1165,17 @@
       "kind": "new",
       "garage": "3 Car",
       "completion": "2027",
-      "story": null
+      "story": [
+        "Inspired by the great country houses of Europe, 828 Belton Drive brings the romance of a classic chateau to West Meade. Stonework, shutters, and large expanses of glass define the facade, while courtyards, terraces, and gardens extend the home into its 0.91 acre setting. The residence offers 6,980 square feet with 5 bedrooms, 5 full baths, 2 half baths, a 3 car garage, a pool and spa, and a dedicated pool house.",
+        "The arrival is unforgettable. A dramatic front courtyard, with gravel underfoot and stone rising ahead, leads to a staircase that climbs to the front door. Inside the foyer, sweeping curves introduce a theme that continues throughout the home, softening each transition from one room to the next.",
+        "To the right of the foyer, the formal dining room is scaled for a grand table and long evenings, with a fireplace of its own. Straight ahead, the great room centers on a see-through fireplace. A library offers a quiet retreat for reading, work, or a nightcap.",
+        "Between the great room and kitchen, a spacious breakfast nook invites unhurried mornings and casual meals. The kitchen holds a surprise of its own: a hidden door that opens to the scullery, keeping preparation and storage out of view while guests gather.",
+        "The primary suite is also on the main floor, where a fireplace warms the generous bedroom. In the primary bath, a large soaking tub rests between dueling vanities, and a large primary closet and first floor laundry room complete the main level.",
+        "The grounds are where the chateau spirit comes fully to life. A covered terrace provides a shaded setting for dining outdoors, while an open terrace and a lower terrace create places to gather in the sun. Beyond them are the pool and spa, the pool house, and a rose garden made for slow walks and fresh cut stems.",
+        "Upstairs, each guest bedroom has its own bath and walk-in closet. A detached guest suite offers added privacy, with a bonus room and a balcony of its own.",
+        "With its stone, shutters, and garden setting, 828 Belton Drive captures the feeling of a European estate just minutes from the heart of Nashville."
+      ],
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     },
     {
       "slug": "801-belton",
@@ -1186,6 +1224,41 @@
       "garage": null,
       "completion": null,
       "story": null
+    },
+    {
+      "slug": "712-clematis",
+      "address": "712 Clematis Dr",
+      "town": null,
+      "state": "TN",
+      "zip": null,
+      "hood": "West Meade",
+      "status": "Private Exclusive",
+      "price": "$4,750,000",
+      "sqft": "7,495",
+      "beds": 5,
+      "baths": "6 Full, 2 Half",
+      "acres": 0.97,
+      "mls": null,
+      "builder": "liebo",
+      "agent": null,
+      "hero": null,
+      "veil": true,
+      "follow": true,
+      "kind": "new",
+      "garage": "4 Car",
+      "completion": "2027",
+      "story": [
+        "Set on nearly an acre in West Meade, 712 Clematis Drive is a luxury new construction estate by Liebo Builders, shaped by natural stone, warm wood, and soft organic lines. The residence offers 7,495 square feet on 0.97 acres with 5 bedrooms, 6 full baths, 2 half baths, a 4 car garage, and a private pool and spa.",
+        "The exterior combines vertical wood siding, natural stone, and brick. From the welcoming front porch, a large pivot door opens to a striking foyer with stone floors, vertical wood wrapping the walls and ceiling, and an open balcony above.",
+        "The great room is the heart of the home, with a vaulted ceiling that rises two full stories and is accented by large beams. Its gas fireplace is finished in vertical wood with a stone accent. A main level study offers a quiet place to work, and the dedicated dining room is built for hosting, complete with a wet bar, wine fridge, and under-counter fridge.",
+        "The open concept kitchen features natural wood cabinetry, a 48 inch Wolf range, a 48 inch Monogram refrigerator, and a statement stone hood that flows into a matching natural stone backsplash. A curved island softens the space and leads the eye to the breakfast nook, sure to become the favorite seat in the house. With its built-in seating, it is made for slow weekend mornings, weeknight dinners, and long conversations over coffee from the dedicated coffee bar. Behind the scenes, a large prep kitchen and pantry has its own sink, dishwasher, cabinetry, and two refrigerator freezer combinations.",
+        "The expansive primary suite is located on the main floor, with a wood cathedral ceiling and its own gas fireplace. The primary bath includes an impressive 8 by 8 foot shower with a long bench along the back wall. Two separate closets provide exceptional storage, and one is a true dressing room with a large island and a stackable washer and dryer.",
+        "Also on the main level, a private in-law suite lives like a residence of its own, with a great room, large kitchenette, and walk-in closet. A powder room and large laundry room complete the first floor.",
+        "Outside, the covered back porch is made for gathering in every season, with a grill area and a large stone fireplace. The pool and spa are joined by a pool cabana and exercise room with a full pool bath and built-in sauna, bringing a resort experience home.",
+        "Upstairs, a junior suite offers a freestanding tub, walk-in shower, double vanity, and walk-in closet. Two additional guest rooms each have an ensuite bath, and a second laundry room adds convenience. The bonus room has its own powder room, while the media room holds the home's best kept secret: a hidden door that opens to a private speakeasy with a wet bar.",
+        "The 4 car garage has the depth to accommodate larger vehicles, completing a home where natural materials and thoughtful design meet at every turn."
+      ],
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."
