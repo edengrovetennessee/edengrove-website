@@ -2378,19 +2378,6 @@ if (saysItems.length) {
   show(0);
 }
 
-/* ---- private access ----
-   No endpoint yet, so it says so. Showing a thank-you for an address that was
-   never stored is the one thing this must not do. */
-const accessForm = document.getElementById("accessForm");
-if (accessForm) {
-  const note = document.getElementById("accessNote");
-  accessForm.addEventListener("submit", e => {
-    e.preventDefault();
-    note.textContent = "Sign-up opens shortly — nothing has been sent.";
-    note.setAttribute("data-on", "");
-  });
-}
-
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));

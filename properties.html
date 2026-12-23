@@ -614,6 +614,7 @@ blockquote{
 .access__terms a{border-bottom:1px solid var(--wline)}
 .access__terms a:hover{color:#fff;border-bottom-color:#fff}
 
+.access__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .access__note{
   margin-top:1.1rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--brass);opacity:0;transition:opacity .4s var(--rise);
@@ -3361,6 +3362,10 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
       <label class="visually-hidden" for="accessEmail">Email address</label>
       <input id="accessEmail" type="email" name="email" placeholder="Enter your email"
              autocomplete="email" required>
+      <div class="access__hp" aria-hidden="true">
+        <label for="accessWebsite">Website</label>
+        <input id="accessWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <button class="access__btn" type="submit">Sign Up</button>
     </form>
 
@@ -3369,6 +3374,65 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
     <p class="access__note" id="accessNote" role="status"></p>
   </div>
 </section>
+
+<script>
+/* ---- the Platinum Reserve box ----
+   Posts to POST /__contact on the dashboard Worker, the same endpoint
+   everything else on the site uses. This replaces the hand-off that pushed
+   the address into contact.html, which was the honest thing to do while
+   there was no endpoint for it; the comment that sat here said to post from
+   here and delete the hand-off once there was one.
+
+   Email only, so there is no phone number and no consent question. If this
+   box ever takes a mobile it needs its own consent control: consent given on
+   one form does not cover another. */
+(() => {
+  const form = document.getElementById("accessForm");
+  if (!form) return;
+  const note = document.getElementById("accessNote");
+  const btn  = form.querySelector("button[type=submit]");
+  const say  = m => { note.textContent = m; note.setAttribute("data-on", ""); };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;                   // a bot filled the honeypot
+    const email = String(data.email || "").trim();
+    if (!email || !/.+@.+\..+/.test(email)) return say("Please add an email address.");
+
+    data.name    = "Platinum Reserve sign-up";
+    data.topic   = "The Platinum Reserve";
+    data.message = "Sign-up from the Platinum Reserve box on the properties page.";
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending\u2026");
+
+    try {
+      const res = await fetch("https://dashboard.edengrovetennessee.com/__contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say("You are on the list \u2014 you will hear from us before the market does.");
+        btn.textContent = "Done";
+        return;
+      }
+      say(out.error || "That did not go through. Please email " +
+                       "connect@edengrovetennessee.com and we will add you.");
+    } catch {
+      say("That did not go through \u2014 you may be offline. Please email " +
+          "connect@edengrovetennessee.com and we will add you.");
+    }
+    btn.disabled = false;
+    btn.textContent = was;
+  });
+})();
+</script>
 
 <footer class="foot">
   <div class="foot__inner">
@@ -3559,18 +3623,6 @@ if (saysItems.length) {
   show(0);
 }
 
-/* ---- private access ----
-   No endpoint yet, so it says so. Showing a thank-you for an address that was
-   never stored is the one thing this must not do. */
-const accessForm = document.getElementById("accessForm");
-if (accessForm) {
-  const note = document.getElementById("accessNote");
-  accessForm.addEventListener("submit", e => {
-    e.preventDefault();
-    note.textContent = "Sign-up opens shortly — nothing has been sent.";
-    note.setAttribute("data-on", "");
-  });
-}
 
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;

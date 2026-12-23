@@ -666,6 +666,7 @@ blockquote{
 .access__terms a{border-bottom:1px solid var(--wline)}
 .access__terms a:hover{color:#fff;border-bottom-color:#fff}
 
+.access__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .access__note{
   margin-top:1.1rem;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
   color:var(--brass);opacity:0;transition:opacity .4s var(--rise);
@@ -1251,6 +1252,10 @@ img.lock__compass{display:block;width:auto;height:1.1em}
       <label class="visually-hidden" for="accessEmail">Email address</label>
       <input id="accessEmail" type="email" name="email" placeholder="Enter your email"
              autocomplete="email" required>
+      <div class="access__hp" aria-hidden="true">
+        <label for="accessWebsite">Website</label>
+        <input id="accessWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
       <button class="access__btn" type="submit">Sign Up</button>
     </form>
 
@@ -1267,6 +1272,65 @@ img.lock__compass{display:block;width:auto;height:1.1em}
      with TREC, the Realtor(R) mark if the team is a member, and Compass's
      current disclaimer paragraph - get that wording from compliance rather
      than copying another team's. -->
+<script>
+/* ---- the Platinum Reserve box ----
+   Posts to POST /__contact on the dashboard Worker, the same endpoint
+   everything else on the site uses. This replaces the hand-off that pushed
+   the address into contact.html, which was the honest thing to do while
+   there was no endpoint for it; the comment that sat here said to post from
+   here and delete the hand-off once there was one.
+
+   Email only, so there is no phone number and no consent question. If this
+   box ever takes a mobile it needs its own consent control: consent given on
+   one form does not cover another. */
+(() => {
+  const form = document.getElementById("accessForm");
+  if (!form) return;
+  const note = document.getElementById("accessNote");
+  const btn  = form.querySelector("button[type=submit]");
+  const say  = m => { note.textContent = m; note.setAttribute("data-on", ""); };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;                   // a bot filled the honeypot
+    const email = String(data.email || "").trim();
+    if (!email || !/.+@.+\..+/.test(email)) return say("Please add an email address.");
+
+    data.name    = "Platinum Reserve sign-up";
+    data.topic   = "The Platinum Reserve";
+    data.message = "Sign-up from the Platinum Reserve box on the home page.";
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending\u2026");
+
+    try {
+      const res = await fetch("https://dashboard.edengrovetennessee.com/__contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say("You are on the list \u2014 you will hear from us before the market does.");
+        btn.textContent = "Done";
+        return;
+      }
+      say(out.error || "That did not go through. Please email " +
+                       "connect@edengrovetennessee.com and we will add you.");
+    } catch {
+      say("That did not go through \u2014 you may be offline. Please email " +
+          "connect@edengrovetennessee.com and we will add you.");
+    }
+    btn.disabled = false;
+    btn.textContent = was;
+  });
+})();
+</script>
+
 <footer class="foot">
   <div class="foot__inner">
     <a class="foot__mark" href="#top" aria-label="Eden Grove — home">Eden&nbsp;Grove</a>
@@ -1477,30 +1541,6 @@ if (saysItems.length) {
   show(0);
 }
 
-/* ---- private access ----
-   THIS BOX HAS NO ENDPOINT OF ITS OWN and it still must not show a thank-you
-   for an address nobody stored. Until the list is wired, it hands the address
-   to the contact form, which is wired, verified, and records a real enquiry -
-   so the person ends up on the list either way and is never told something
-   untrue. The address travels in the URL so they do not type it twice.
-
-   When the list is live, post from here and delete this hand-off. */
-const accessForm = document.getElementById("accessForm");
-if (accessForm) {
-  const note = document.getElementById("accessNote");
-  accessForm.addEventListener("submit", e => {
-    e.preventDefault();
-    const email = (document.getElementById("accessEmail") || {}).value || "";
-    if (!email.trim() || !/.+@.+\..+/.test(email)) {
-      note.textContent = "Please add an email address.";
-      note.setAttribute("data-on", "");
-      return;
-    }
-    note.textContent = "One moment — taking you to the request form.";
-    note.setAttribute("data-on", "");
-    location.href = "contact.html?topic=reserve&email=" + encodeURIComponent(email.trim());
-  });
-}
 
 addEventListener("keydown", e => {
   if (e.key !== "Escape") return;

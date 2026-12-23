@@ -1588,19 +1588,6 @@ blockquote{
 </footer>
 
 <script>
-/* ---- inquiry form ----
-   No endpoint yet, so it says so rather than showing a thank-you for a message
-   that was never sent. */
-const enq = document.getElementById("enqForm");
-if (enq) {
-  const note = document.getElementById("enqNote");
-  enq.addEventListener("submit", e => {
-    e.preventDefault();
-    note.textContent = "Inquiries open shortly — nothing has been sent.";
-    note.setAttribute("data-on", "");
-  });
-}
-
 const burger  = document.getElementById("burger");
 const nav     = document.getElementById("nav");
 const isPhone = () => matchMedia("(max-width:760px)").matches;
@@ -1721,19 +1708,6 @@ if (saysItems.length) {
   document.fonts?.ready.then(lockHeight);
   lockHeight();
   show(0);
-}
-
-/* ---- private access ----
-   No endpoint yet, so it says so. Showing a thank-you for an address that was
-   never stored is the one thing this must not do. */
-const accessForm = document.getElementById("accessForm");
-if (accessForm) {
-  const note = document.getElementById("accessNote");
-  accessForm.addEventListener("submit", e => {
-    e.preventDefault();
-    note.textContent = "Sign-up opens shortly — nothing has been sent.";
-    note.setAttribute("data-on", "");
-  });
 }
 
 /* ---- behind-the-build bios ---- */
