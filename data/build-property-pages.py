@@ -167,6 +167,24 @@ CLOSE_CSS = '''<style>
   .p-form--one button{justify-self:start}
 }
 .p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+/* ---- the consent box ----
+   The form takes a phone number, so it asks about texting it. Unticked, not
+   required, and it does not gate the form: a pre-ticked or mandatory box is
+   not consent and is an automatic rejection at registration. The wording and
+   the version are posted alongside the answer, because a consent record that
+   cannot say what was agreed to is not much of a record.
+
+   The checkbox has to fight .p-form input, which gives every input a full
+   width underline. Native control with accent-color, never a drawn one. */
+.p-consent{display:grid;grid-template-columns:auto 1fr;gap:.85rem;align-items:start;margin-top:-.4rem}
+.p-consent input[type=checkbox]{
+  width:auto;margin:.42rem 0 0;padding:0;border:0;
+  accent-color:var(--brass);cursor:pointer}
+.p-consent label{
+  font-family:var(--ui);font-weight:300;font-size:.76rem;line-height:1.85;
+  color:var(--t3);cursor:pointer}
+.p-consent label a{color:var(--t2);border-bottom:1px solid rgba(198,166,100,.4)}
+.p-consent label a:hover,.p-consent label a:focus-visible{color:#fff;outline:none}
 .p-terms{
   margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
 }
@@ -1327,6 +1345,11 @@ def page(p, agents, head, bar, tail):
                         f'<a href="mailto:connect@edengrovetennessee.com?subject={_subj}">'
                         'connect@edengrovetennessee.com</a>.')
 
+    # The inquiry handler, written per page for its own topic, beside the
+    # follow handler and for the same reason: a copied one would put one
+    # page's address on every page's inquiries.
+    enq_js = "<script>" + ENQ_JS.replace("@@TOPIC@@", json.dumps(full + " inquiry")) + "</script>\n"
+
     # ---- the top of the page ---------------------------------------------
     # "Coming Soon" above "Active" is the page contradicting itself, so the
     # kicker is dropped on anything already on the market. Everything else
@@ -1485,13 +1508,85 @@ def page(p, agents, head, bar, tail):
     <input id="enqPhone" name="phone" type="tel" placeholder="Phone" autocomplete="tel">
     <label class="visually-hidden" for="enqMsg">Message</label>
     <textarea id="enqMsg" name="message" placeholder="Message" rows="3"></textarea>
+    <div class="p-hp" aria-hidden="true">
+      <label for="enqWebsite">Website</label>
+      <input id="enqWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="p-consent">
+      <input type="checkbox" id="enqSms" name="sms_consent" value="yes">
+      <label for="enqSms">I agree to receive text messages from Eden Grove at the number above, about my inquiry and about properties I have asked to hear about. Consent is not a condition of any purchase. Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> to opt out, <strong>HELP</strong> for help. See our <a href="../../privacy.html#text-messages">Privacy Policy</a> and
+        <a href="../../terms.html#text-messages">Terms</a>.</label>
+    </div>
+    <input type="hidden" name="sms_consent_text" value="I agree to receive text messages from Eden Grove at the number above, about my inquiry and about properties I have asked to hear about. Consent is not a condition of any purchase. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.">
+    <input type="hidden" name="sms_consent_version" value="2026-10-04">
     <button type="submit">Send</button>
   </form>
   <p class="p-note p-lede" id="enqNote" role="status"></p>
 </section>
 
 '''
-    return head_for(p, head) + body + tail.replace("</body>", story_js + gal_js + film_js + follow_js + "</body>")
+    return head_for(p, head) + body + tail.replace("</body>", story_js + gal_js + film_js + follow_js + enq_js + "</body>")
+
+ENQ_JS = r"""
+/* ---- inquiry form ----
+   Posts to POST /__contact on the dashboard Worker, the same endpoint the
+   contact page and every Follow the Build signup use. Its
+   CONTACT_TO_DEFAULT is connect@edengrovetennessee.com, so this lands where
+   everything else on the site lands.
+
+   WRITTEN PER PAGE, NEVER COPIED FROM THE DONOR. The topic says which page
+   the inquiry came from; one copied handler would put one address on every
+   page's inquiries, which is how Jefferson Davis's topic once reached every
+   generated signup.
+
+   THE ONE PATH TO A THANK-YOU is a confirmed 200 with ok:true. Every other
+   path, an offline browser included, says it did not send and gives a number
+   and an address. */
+(() => {
+  const form = document.getElementById("enqForm");
+  if (!form) return;
+  const note = document.getElementById("enqNote");
+  const btn  = form.querySelector("button[type=submit]");
+  const say  = m => { note.textContent = m; note.setAttribute("data-on", ""); };
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;                   // a bot filled the honeypot
+    if (!String(data.name  || "").trim()) return say("Please add your name.");
+    if (!String(data.email || "").trim()) return say("Please add an email address.");
+    data.topic = @@TOPIC@@;
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending\u2026");
+
+    try {
+      const res = await fetch("https://dashboard.edengrovetennessee.com/__contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        form.reset();
+        say("Thank you \u2014 that has reached us. We will come back to you shortly.");
+        btn.textContent = "Sent";
+        return;                      // leave it disabled: one send per visit
+      }
+      say(out.error || "We could not send that just now. Please call (615) 812-0066 " +
+                       "or email connect@edengrovetennessee.com.");
+    } catch {
+      say("That did not send \u2014 you may be offline. Please call (615) 812-0066 " +
+          "or email connect@edengrovetennessee.com.");
+    }
+    btn.disabled = false;
+    btn.textContent = was;
+  });
+})();
+"""
+
 
 def main():
     cfg = json.load(open(DATA, encoding="utf-8"))
