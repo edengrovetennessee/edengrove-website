@@ -1100,8 +1100,8 @@
       "mls": null,
       "builder": "liebo",
       "agent": null,
-      "hero": null,
-      "veil": true,
+      "hero": "rh-hero.jpg",
+      "veil": false,
       "follow": true,
       "kind": "new",
       "film_cap": null,
@@ -1113,7 +1113,22 @@
       "sqft_exact": null,
       "story": null,
       "film": null,
-      "gallery": null,
+      "gallery": [
+        {
+          "room": "The Property",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "rh-pool.jpg",
+                  "795 Rhonda Ln: the rear elevation and the pool at dusk"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "features": null,
       "team": [
         {
@@ -1348,12 +1363,37 @@
       "mls": null,
       "builder": null,
       "agent": null,
-      "hero": null,
-      "veil": true,
+      "hero": "bel801-hero.jpg",
+      "veil": false,
       "follow": true,
       "kind": "new",
       "garage": null,
       "completion": null,
+      "gallery": [
+        {
+          "room": "The Property",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "bel801-pool.jpg",
+                  "801 Belton Dr: the rear elevation and the pool at golden hour"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "bel801-gate.jpg",
+                  "801 Belton Dr: the gated entrance and the drive"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "story": null,
       "team": [
         {

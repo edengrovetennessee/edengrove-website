@@ -47,7 +47,8 @@ def wanted():
 # plain name lookup misses them. dv607-hero is the 607 Davis card photograph
 # under another name; dv715-hero has no source left on disk at all, and a
 # rerun leaves the existing webp alone rather than dropping the card's picture.
-SOURCE = {"dv607-hero": "listing-davis-607.jpg"}
+SOURCE = {"dv607-hero": "listing-davis-607.jpg",
+          "dm-hero":   "listing-deermeadow-2495.jpg"}
 KEEP = {"dv715-hero"}
 
 names = wanted()
