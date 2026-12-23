@@ -183,7 +183,9 @@ FIRMS = [
            "Associates and at Fridrich &amp; Clark Realty.",
            "Marketing degree from Belmont, 2020. Juris Doctor from the "
            "Nashville School of Law, 2026. A licensed Realtor since 2020."]},
-   {"role":"Managing Partner","name":"Bryan Montufar Morales","mark":"BM",
+   {"role":"Managing Partner","name":"Bryan Montufar Morales",
+    "photo":"../../media/build-bryan.jpg",
+    "alt":"Bryan Montufar Morales of Lakeland Building Partners",
     "bio":["A licensed general contractor for residential and small "
            "commercial work, in construction since 2011. He runs the "
            "building side, and the relationships with suppliers, engineers "
@@ -251,12 +253,17 @@ FIRMS = [
 
  "people_h": "The Builder",
  "people": [
-   {"role":"Founder and President","name":"Nick Campi","mark":"NC",
-    "bio":["A third-generation builder with more than twenty years in "
-           "custom residential and commercial construction, and a "
-           "construction management graduate of Cal Poly San Luis Obispo.",
-           "He built custom homes in the San Francisco Bay Area for two "
-           "decades and now builds in Franklin and across Williamson "
+   {"role":"Founder and President","name":"Nick Campi",
+    "photo":"../../media/build-nick.jpg",
+    "alt":"Nick Campi of Campi Development",
+    "bio":["A third-generation builder, Nick Campi has spent more than "
+           "twenty years in custom residential and commercial construction. "
+           "A graduate of Cal Poly San Luis Obispo with a BS in "
+           "Construction Management, he leads every project personally, "
+           "acting as the client&rsquo;s direct point of contact from "
+           "preconstruction through completion.",
+           "After two decades building custom homes in the San Francisco "
+           "Bay Area, he now builds in Franklin and across Williamson "
            "County. Licensed in Tennessee and California."]},
  ],
 
@@ -309,7 +316,9 @@ FIRMS = [
 
  "people_h": "The Founders",
  "people": [
-   {"role":"Co-Founder","name":"Jermaine","mark":"J",
+   {"role":"Co-Founder","name":"Jermaine",
+    "photo":"../../media/build-jermaine.jpg",
+    "alt":"Jermaine of Hudson Peak Development",
     "bio":["Born and raised in New York, and twenty years in finance before "
            "this. He underwrites the land, structures the deal and handles "
            "the investor side of each project."]},
