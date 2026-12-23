@@ -1212,6 +1212,11 @@ blockquote{
   position:absolute;inset:0;z-index:2;display:grid;place-items:center;
   border:0;background:rgba(20,23,15,.3);cursor:pointer;color:#fff;
   transition:background .3s var(--rise)}
+/* THE MARK HAS TO GO WHEN THE FILM STARTS. The handler sets hidden on it,
+   but hidden is only a default display:none and this is a grid, so without
+   this the play mark sat over the playing film. Ryan, 22 Dec: the play
+   button on the film is not going away. */
+.p-film__play[hidden]{display:none}
 .p-film__play:hover,.p-film__play:focus-visible{background:rgba(20,23,15,.14);outline:none}
 .p-film__play span{
   display:grid;place-items:center;width:4.2rem;height:4.2rem;border-radius:50%;
