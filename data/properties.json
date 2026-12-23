@@ -599,7 +599,10 @@
         },
         {
           "role": "Landscape Architecture",
-          "name": "The Addison Group"
+          "name": "The Addison Group",
+          "photo": "build-daniel.jpg",
+          "alt": "Daniel Woods of The Addison Group",
+          "bio": "The Addison Group designs outdoor spaces for custom homeowners, builders and developers who want more than a pretty plan. Founded in Nashville in 2012, the firm combines landscape architecture, technical planning and a people-first process to create exterior spaces that feel personal, polished and practical."
         }
       ],
       "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
@@ -936,7 +939,10 @@
         },
         {
           "role": "Landscape Architecture",
-          "name": "The Addison Group"
+          "name": "The Addison Group",
+          "photo": "build-daniel.jpg",
+          "alt": "Daniel Woods of The Addison Group",
+          "bio": "The Addison Group designs outdoor spaces for custom homeowners, builders and developers who want more than a pretty plan. Founded in Nashville in 2012, the firm combines landscape architecture, technical planning and a people-first process to create exterior spaces that feel personal, polished and practical."
         }
       ],
       "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
