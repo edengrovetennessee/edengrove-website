@@ -237,18 +237,30 @@
           "Developer",
           "Shepherd Group Development"
         ],
-        [
-          "Builder",
-          "PW Estates"
-        ],
-        [
-          "Architect",
-          "Tarl LaRocco"
-        ],
-        [
-          "Interior Design",
-          "Amber Pyles and Anne Barker"
-        ]
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Tarl LaRocco"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Amber Pyles and Anne Barker",
+          "photo": "build-amber.jpg",
+          "alt": "Amber Pyles",
+          "bio": [
+            "We take a custom concept and bring it to life, creating a seamless experience so you can simply step into a home that feels finished, intentional, and ready to live in.",
+            "I spend most of my days designing spaces, sourcing, and project managing. I have a love for European antiques, unique architectural details, and natural materials. I want our homes to feel collected rather than overly designed."
+          ]
+        }
       ],
       "scrim": {
         "a": ".88",
@@ -408,18 +420,30 @@
           "Developer",
           "Shepherd Group Development"
         ],
-        [
-          "Builder",
-          "PW Estates"
-        ],
-        [
-          "Architect",
-          "Tarl LaRocco"
-        ],
-        [
-          "Interior Design",
-          "Amber Pyles and Anne Barker"
-        ]
+        {
+          "role": "Builder",
+          "name": "PW Estates",
+          "photo": "build-chase.jpg",
+          "alt": "Chase Pasternak of PW Estates",
+          "bio": [
+            "Chase Pasternak is a Texas native, born and raised in Paris, with a strong foundation in faith, family, and service. A proud graduate of Ole Miss, Chase began his professional journey as a real estate agent before transitioning into the building industry, where he spent four years gaining hands-on experience in construction and development.",
+            "Now combining both worlds, Chase brings a unique perspective to real estate, blending sales expertise with deep construction knowledge to help clients make smart, informed decisions."
+          ]
+        },
+        {
+          "role": "Architect",
+          "name": "Tarl LaRocco"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Amber Pyles and Anne Barker",
+          "photo": "build-amber.jpg",
+          "alt": "Amber Pyles",
+          "bio": [
+            "We take a custom concept and bring it to life, creating a seamless experience so you can simply step into a home that feels finished, intentional, and ready to live in.",
+            "I spend most of my days designing spaces, sourcing, and project managing. I have a love for European antiques, unique architectural details, and natural materials. I want our homes to feel collected rather than overly designed."
+          ]
+        }
       ],
       "scrim": {
         "a": ".88",

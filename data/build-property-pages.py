@@ -654,11 +654,69 @@ def page(p, agents, head, bar, tail):
         # Shepherd Group comes out of the list and goes above it, large,
         # because it is the one on this project with a photograph and a
         # page of its own to send somebody to.
-        _solo = next(((r, n) for r, n in p["team"]
-                      if n == "Shepherd Group Development"), None)
-        _rest = [(r, n) for r, n in p["team"] if (r, n) != _solo]
-        _rows = "\n".join(
-            f'    <div><dt>{esc(r)}</dt><dd>{esc(n)}</dd></div>' for r, n in _rest)
+        # A team entry is either a [role, name] pair or an object with a
+        # photograph and a bio on it. Both spellings live in
+        # data/properties.json, so a property that has nothing but names
+        # still builds, and one that has faces gets them.
+        def _norm(t):
+            return dict(t) if isinstance(t, dict) else {"role": t[0], "name": t[1]}
+        _team = [_norm(t) for t in p["team"]]
+        _solo = next((t for t in _team if t["name"] == "Shepherd Group Development"), None)
+        _rest = [t for t in _team if t is not _solo]
+
+        # NO PHOTOGRAPH IS NOT AN EMPTY FRAME. A firm with no portrait gets
+        # its initials in the same circle, which reads as finished rather
+        # than as a hole: an acronym first word is the mark as it stands
+        # (PW Estates, CLK Designs), otherwise the initials of the first two
+        # words that are not filler. "mark" in the JSON overrides it.
+        def _mark(t):
+            if t.get("mark"):
+                return t["mark"]
+            ws = [w for w in re.split(r"[^A-Za-z0-9]+", t["name"]) if w]
+            ws = [w for w in ws if w.lower() not in ("the", "and", "of", "at")]
+            if ws and ws[0].isupper() and 2 <= len(ws[0]) <= 3:
+                return ws[0]
+            return "".join(w[0] for w in ws[:2]).upper()
+
+        def _pcard(t):
+            _key = "".join(c if c.isalnum() else "-" for c in t["role"].lower()).strip("-")
+            if t.get("photo"):
+                _face = (f'        <div class="p-partner__face">\n'
+                         f'          <img src="../../media/{t["photo"]}" '
+                         f'alt="{esc(t.get("alt") or t["name"])}" loading="lazy" decoding="async">\n'
+                         f'        </div>')
+            else:
+                _face = ('        <div class="p-partner__face p-partner__face--mark" '
+                         f'aria-hidden="true"><span>{esc(_mark(t))}</span></div>')
+            _bio = t.get("bio") or []
+            if isinstance(_bio, str):
+                _bio = [_bio]
+            _more = ""
+            if _bio:
+                _ps = "\n".join(f'        <p>{esc(x)}</p>' for x in _bio)
+                _more = (f'\n      <div class="p-partner__more" id="bio-{_key}"><div>\n'
+                         f'{_ps}\n'
+                         f'      </div></div>\n'
+                         f'      <button class="p-partner__toggle" aria-expanded="false" '
+                         f'aria-controls="bio-{_key}">\n'
+                         f'        <span>Read More</span><i aria-hidden="true"></i>\n'
+                         f'      </button>')
+            return (f'    <div class="p-partner">\n'
+                    f'      <div class="p-partner__who">\n'
+                    f'{_face}\n'
+                    f'        <div>\n'
+                    f'          <p class="p-partner__role">{esc(t["role"])}</p>\n'
+                    f'          <p class="p-partner__name">{esc(t["name"])}</p>\n'
+                    f'        </div>\n'
+                    f'      </div>{_more}\n'
+                    f'    </div>')
+
+        _rows = "\n".join(_pcard(t) for t in _rest)
+        _mod = " p-build__grid--3" if len(_rest) == 3 else ""
+
+        # Shepherd Group keeps the block above the row: it is the one on
+        # these projects with a photograph and a page of its own to send
+        # somebody to.
         _big = ""
         if _solo:
             _big = f"""  <div class="p-build--solo">
@@ -668,8 +726,8 @@ def page(p, agents, head, bar, tail):
       </div>
     </div>
     <div class="p-partner">
-      <p class="p-partner__role">{esc(_solo[0])}</p>
-      <p class="p-partner__name">{esc(_solo[1])}</p>
+      <p class="p-partner__role">{esc(_solo["role"])}</p>
+      <p class="p-partner__name">{esc(_solo["name"])}</p>
       <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
          build a fully integrated real estate business rooted in purpose
          &mdash; one that serves people, fosters community, and creates lasting
@@ -686,13 +744,19 @@ def page(p, agents, head, bar, tail):
 
 """
         _link = ""
+        _link = ""
         builder = f'''
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
-{_big}  <dl class="p-facts">
+{_big}  <!-- THE TEAM THE WAY 515 SHENANDOAH DOES IT: a face beside the name and
+       everything else behind a control, which is the shape that works
+       whether or not there is a photograph or a word of bio to put in it.
+       It was a dl of names, which was itself a fix for a row of empty
+       portrait frames. -->
+  <div class="p-build__grid{_mod}">
 {_rows}
-  </dl>{_link}
+  </div>{_link}
 </section>
 '''
     elif p["builder"] == "liebo":

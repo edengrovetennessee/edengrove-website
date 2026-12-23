@@ -1166,6 +1166,50 @@ blockquote{
   color:var(--brass);transition:color .3s var(--rise);
 }
 .p-partner__toggle:hover,.p-partner__toggle:focus-visible{color:#fff;outline:none}
+/* ---- the face beside the name ----
+   A small round portrait on the left and the role and name stacked beside
+   it, so a card is a person before it is a paragraph. Left aligned here,
+   which is why .p-partner__who undoes the centring the role and name carry
+   for the solo developer block above. */
+.p-partner__who{display:flex;align-items:center;gap:.95rem;text-align:left}
+.p-partner__who > div{min-width:0}
+.p-partner__who .p-partner__role{text-align:left}
+.p-partner__who .p-partner__name{margin:.45rem 0 0;text-align:left}
+.p-partner__face{
+  flex:0 0 auto;width:3.1rem;height:3.1rem;border-radius:50%;overflow:hidden;
+  background:#1b1f19;border:1px solid rgba(182,169,124,.22);
+}
+.p-partner__face img{width:100%;height:100%;object-fit:cover;display:block}
+.p-partner__face--mark{display:grid;place-items:center}
+.p-partner__face--mark span{
+  font-family:var(--ui);font-weight:300;font-size:.6rem;
+  letter-spacing:.16em;text-indent:.16em;color:var(--brass);
+}
+/* A head one line taller than its neighbours drops that card's control
+   below the rest of the row, and the long roles wrap in a multi column
+   grid, so above 901px the role and the name each reserve two lines
+   whether they use them or not. */
+@media (min-width:901px){
+  .p-build__grid .p-partner__role,
+  .p-build__grid .p-partner__name{min-height:3em;min-height:2lh}
+}
+/* ---- the control, with a chevron ----
+   Full width with a rule over it, so a row of cards has a row of controls
+   rather than three loose lines of brass. The chevron is a span rather
+   than a glyph: it owns its own box and cannot inherit a rule meant for
+   the card. */
+.p-partner__toggle{
+  width:100%;margin-top:1.2rem;padding:.7rem 0 0;border:0;border-top:1px solid var(--line);
+  background:none;cursor:pointer;display:flex;align-items:center;gap:.8rem;text-align:left;
+}
+.p-partner__toggle i{
+  margin-left:auto;flex:0 0 auto;width:.42rem;height:.42rem;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;
+  transform:rotate(45deg) translate(-.08rem,-.08rem);
+  transition:transform .4s var(--rise);
+}
+.p-partner__toggle[aria-expanded="true"] i{transform:rotate(-135deg) translate(-.08rem,-.08rem)}
+@media (prefers-reduced-motion:reduce){ .p-partner__toggle i{transition:none} }
 @media (prefers-reduced-motion:reduce){ .p-partner__more{transition:none} }
 
 /* ---- agents ---- */
@@ -1515,15 +1559,63 @@ blockquote{
     </div>
   </div>
 
-  <!-- The rest by name, on Ryan's word. Blake keeps his block; three more
-       portrait frames under it, two of them with nothing to put in them,
-       were the part that put the team in front of the property. Same dl as
-       the facts table: role on the left, name on the right. -->
-  <dl class="p-facts">
-    <div><dt>Builder</dt><dd>PW Estates</dd></div>
-    <div><dt>Architect</dt><dd>Binkley Designed</dd></div>
-    <div><dt>Interior Design</dt><dd>CLK Designs</dd></div>
-  </dl>
+  <!-- THE REST OF THE TEAM, THE WAY 515 SHENANDOAH DOES IT. Ryan, 22 Dec:
+       make this consistent across the property pages. It was a dl of three
+       names, which was itself a fix for three empty portrait frames; a face
+       beside the name and everything else behind a control is the shape
+       that works whether or not we have a photograph or a word of bio.
+
+       NO PHOTOGRAPH IS NOT AN EMPTY FRAME HERE: the initials sit in the
+       same circle and the card reads as finished either way. Binkley's own
+       mark was tried in the circle and came out as a white blob at 50px,
+       which is worse than two letters. Swap a div for an img the day a
+       portrait arrives. -->
+  <div class="p-build__grid p-build__grid--3">
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-chase.jpg" alt="Chase Pasternak of PW Estates" width="1200" height="1200" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Builder</p>
+          <p class="p-partner__name">PW Estates</p>
+        </div>
+      </div>
+      <div class="p-partner__more" id="bio-builder"><div>
+        <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
+           strong foundation in faith, family, and service. A proud graduate of
+           Ole Miss, Chase began his professional journey as a real estate agent
+           before transitioning into the building industry, where he spent four
+           years gaining hands-on experience in construction and development.</p>
+        <p>Now combining both worlds, Chase brings a unique perspective to real
+           estate &mdash; blending sales expertise with deep construction
+           knowledge to help clients make smart, informed decisions. He&rsquo;s
+           driven by a passion for people and a commitment to excellence in
+           everything he does.</p>
+      </div></div>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
+    </div>
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>BD</span></div>
+        <div>
+          <p class="p-partner__role">Architect</p>
+          <p class="p-partner__name">Binkley Designed</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>CLK</span></div>
+        <div>
+          <p class="p-partner__role">Interior Design</p>
+          <p class="p-partner__name">CLK Designs</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ================================ LOCATION ============================== -->
@@ -1886,11 +1978,16 @@ if (accessForm) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN WHERE THERE IS A CHEVRON BESIDE IT, AND ONLY THE
+  // SPAN CHANGES. Writing to the button's textContent would take the
+  // chevron with it. A card built before the chevron has no span and the
+  // button itself is the label, which is what the fallback is for.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 
