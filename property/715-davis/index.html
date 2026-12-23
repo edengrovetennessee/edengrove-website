@@ -1246,6 +1246,34 @@ blockquote{
    landscape and uses the plain .p-film, which is why this is a modifier
    rather than a change to the base. */
 .p-film--portrait{max-width:22rem}
+/* ---- the film and two renderings, one band ----
+   Ported from 515 Shenandoah, with the split moved. These two renderings
+   are 2:1, wider than 515's, so 43:57 cropped a quarter of the width off
+   each elevation. At 35:65 the stack's two frames land at 2:1 themselves
+   and the facades arrive whole. The stack takes its rows from the band's
+   height rather than from a ratio, so the pair always finishes level with
+   the film however wide the page is.
+   .p-duo .p-film undoes the 22rem the portrait modifier sets for a film
+   standing on its own; here the column sets the width. */
+.p-duo{
+  display:grid;grid-template-columns:minmax(0,35fr) minmax(0,65fr);
+  gap:clamp(1rem,2.2vw,1.8rem);
+  max-width:72rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
+}
+.p-duo .p-film{max-width:none;margin:0}
+.p-duo__stack{
+  display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(1rem,2.2vw,1.8rem);min-height:0;
+}
+.p-duo__stack .p-shot{aspect-ratio:auto;height:100%;min-height:0}
+@media (max-width:760px){
+  /* no room for two columns: the film takes its own width in the middle and
+     the renderings fall under it at a shape of their own */
+  .p-duo{grid-template-columns:1fr;max-width:34rem}
+  .p-duo .p-film{max-width:22rem;margin-inline:auto}
+  .p-duo__stack{grid-template-rows:auto auto}
+  .p-duo__stack .p-shot{aspect-ratio:3/2;height:auto}
+}
 .p-film__frame{position:relative;aspect-ratio:16/9;background:#1b1f19;overflow:hidden}
 .p-film--portrait .p-film__frame{aspect-ratio:9/16}
 /* TWO FILMS, SIDE BY SIDE, AND THEY DO NOT SHARE A SHAPE. The progress
@@ -1708,26 +1736,41 @@ blockquote{
      The drone piece of the frame going up. Separated from the rendering
      film above and moved down here, beside the builder, because this is
      the house as it actually stands rather than as it is drawn. 720x1280,
-     so the frame is portrait and the column is 22rem.
+     so the frame is portrait.
+
+     THE FILM NO LONGER STANDS ALONE. Ryan, 22 Dec: lay it out like 515.
+     A 9:16 film on its own leaves two thirds of the row empty, so the
+     renderings of the finished house sit beside it and the band says both
+     halves of the sentence at once: this is where it stands, this is where
+     it is going. The frames are the front elevation and the rear across
+     the pool, both already on this page, so nothing new was added to
+     media; their alt text names them as renderings, because a visitor who
+     cannot see them is in a section about construction.
 
      The section carries the hidden attribute, so an empty YT_ID leaves no
      orphaned heading. -->
 <section class="p-sec p-sec--tight" id="film" hidden aria-labelledby="film-h">
   <h2 class="p-eyebrow" id="film-h">The Progress Update</h2>
-  <div class="p-film p-film--portrait">
-    <div class="p-film__frame">
-      <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
-           red maple and the stacked lumber are all in shot. 720x1280, the
-           film's own size, which is exactly 2x the 22rem column. -->
-      <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
-      <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+  <div class="p-duo">
+    <div class="p-film p-film--portrait">
+      <div class="p-film__frame">
+        <!-- POSTER: the frame at 4.12s, where the arched entry opening, the
+             red maple and the stacked lumber are all in shot. 720x1280, the
+             film's own size, which is exactly 2x the 22rem column. -->
+        <img src="../../media/dv-film-poster.jpg" alt="" aria-hidden="true">
+        <button class="p-film__play" type="button" id="filmPlay" aria-label="Watch the progress update for 715 Davis Dr">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        </button>
+      </div>
+      <button class="p-film__cap" type="button" id="filmCap">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Watch the Progress Update
       </button>
     </div>
-    <button class="p-film__cap" type="button" id="filmCap">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-      Watch the Progress Update
-    </button>
+    <div class="p-duo__stack">
+      <a class="p-shot" href="../../media/dv-hero.jpg"><img src="../../media/dv-hero.jpg" alt="Rendering: the front elevation of 715 Davis Dr, limestone between stained board and batten" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/dv-ext-2.jpg"><img src="../../media/dv-ext-2.jpg" alt="Rendering: the rear of 715 Davis Dr across the pool, with the arched loggia at the centre" loading="lazy" decoding="async"></a>
+    </div>
   </div>
 </section>
 
