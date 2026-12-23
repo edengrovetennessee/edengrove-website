@@ -1946,10 +1946,16 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Residence</h2>
   <div class="p-story">
-    <p>It is early here. What is settled is on this page; what is not is shown
-       as a blank rather than guessed at, and fills in as the house does.</p>
+    <p>Some homes are built to impress. This one is built to be remembered. Set on nearly an acre in Brentwood's Carondelet subdivision, 706 Davis Drive blends old-world charm with a modern design, a new estate with the soul of a classic. Its brick and vertical-siding exterior, gabled rooflines, and welcoming front porch give it real presence from the moment you arrive.</p>
+    <p>Step inside and the home opens up, with about 7,800 square feet of living space under beamed and volume ceilings and engineered hardwood floors throughout. The family room is built around a grand fireplace and flows into a chef's kitchen designed for gathering, with a large island and a scullery-style pantry that keeps the mess out of sight. A wet bar sits ready for a glass of wine, a pour of bourbon, or a toast with friends. A raised study with its own fireplace, formal dining, a guest suite, and a private gym complete the main level.</p>
+    <p>The main-level primary suite feels like a private sanctuary, with a spa-inspired bath, a soaking tub, a walk-in shower, and a sauna. Upstairs, three bedroom suites, a game room with a second wet bar, and a reading nook give everyone their own space.</p>
+    <p>Step out back and you'll never want to leave. The lanai centers on a wood-burning fireplace and a full summer kitchen overlooking the pool. A leisure room and a pool bath make it easy to host from morning swims to late-night fireside conversations.</p>
+    <p>Five bedrooms. Six full and two half baths. Nearly an acre in Carondelet. This is Brentwood living at its finest.</p>
+    <p>Developed by Shepherd Group Development, built by PW Estates, architecture by Guy Land, interiors by KZ Designs, and landscape by The Addison Group.</p>
+    <p class="p-story__note">Estimated completion 2027. Features, finishes, and square footage are subject to change during construction.</p>
   </div>
 
+  <button class="p-story__more" type="button" hidden>Continue reading<i aria-hidden="true"></i></button>
 
   <dl class="p-facts">
     <div><dt>Status</dt><dd>Private Exclusive</dd></div>
@@ -1967,12 +1973,35 @@ blockquote{
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
+  <div class="p-build--solo">
+    <div class="p-partner">
+      <div class="p-partner__photo">
+        <img src="../../media/partner-blake.jpg" alt="Blake Barker, founder of Shepherd Group Development" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="p-partner">
+      <p class="p-partner__role">Developer</p>
+      <p class="p-partner__name">Shepherd Group Development</p>
+      <p>Shepherd Group is Blake Barker&rsquo;s development company, founded to
+         build a fully integrated real estate business rooted in purpose
+         &mdash; one that serves people, fosters community, and creates lasting
+         value through thoughtful development and service.</p>
+      <p>Blake is a co-founder of Eden Grove and holds a Master&rsquo;s in Real
+         Estate Development from Auburn University. Shepherd Group develops
+         across Greater Nashville and South Central Kentucky.</p>
+      <a class="p-build__link" href="../../developer/shepherd-group/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Shepherd Group Projects
+      </a>
+    </div>
+  </div>
+
   <!-- THE TEAM THE WAY 515 SHENANDOAH DOES IT: a face beside the name and
        everything else behind a control, which is the shape that works
        whether or not there is a photograph or a word of bio to put in it.
        It was a dl of names, which was itself a fix for a row of empty
        portrait frames. -->
-  <div class="p-build__grid p-build__grid--3">
+  <div class="p-build__grid">
     <div class="p-partner">
       <div class="p-partner__who">
         <div class="p-partner__face">
@@ -2006,6 +2035,15 @@ blockquote{
         <div>
           <p class="p-partner__role">Interior Design</p>
           <p class="p-partner__name">KZ Designs</p>
+        </div>
+      </div>
+    </div>
+    <div class="p-partner">
+      <div class="p-partner__who">
+        <div class="p-partner__face p-partner__face--mark" aria-hidden="true"><span>AG</span></div>
+        <div>
+          <p class="p-partner__role">Landscape Architecture</p>
+          <p class="p-partner__name">The Addison Group</p>
         </div>
       </div>
     </div>
@@ -2343,6 +2381,34 @@ addEventListener("keydown", e => {
     open.querySelector(".nav__link").focus();
   } else if (document.body.classList.contains("menu-open")) closeMenu();
 });
+</script>
+
+<script>
+/* A LONG DESCRIPTION ON A PHONE. Ryan, 23 Dec: show half and a control that
+   says continue reading. The clip is set here rather than in the markup, so
+   a page without JavaScript shows the whole description, and the decision is
+   made against what the text measures on the device rather than against a
+   word count. Once it is open it stays open, through rotation and resize. */
+(() => {
+  const story = document.querySelector(".p-story");
+  const more  = document.querySelector(".p-story__more");
+  if (!story || !more) return;
+  const phone = matchMedia("(max-width:760px)");
+  const apply = () => {
+    if (story.hasAttribute("data-open")) return;
+    const limit = 24 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const long  = story.scrollHeight > limit * 1.4;
+    if (phone.matches && long) { story.setAttribute("data-clip", ""); more.hidden = false; }
+    else { story.removeAttribute("data-clip"); more.hidden = true; }
+  };
+  more.addEventListener("click", () => {
+    story.removeAttribute("data-clip");
+    story.setAttribute("data-open", "");
+    more.hidden = true;
+  });
+  apply();
+  addEventListener("resize", apply);
+})();
 </script>
 
 <script>

@@ -522,11 +522,22 @@
       "focus": null,
       "film_note": null,
       "sqft_exact": null,
-      "story": null,
+      "story": [
+        "Some homes are built to impress. This one is built to be remembered. Set on nearly an acre in Brentwood's Carondelet subdivision, 706 Davis Drive blends old-world charm with a modern design, a new estate with the soul of a classic. Its brick and vertical-siding exterior, gabled rooflines, and welcoming front porch give it real presence from the moment you arrive.",
+        "Step inside and the home opens up, with about 7,800 square feet of living space under beamed and volume ceilings and engineered hardwood floors throughout. The family room is built around a grand fireplace and flows into a chef's kitchen designed for gathering, with a large island and a scullery-style pantry that keeps the mess out of sight. A wet bar sits ready for a glass of wine, a pour of bourbon, or a toast with friends. A raised study with its own fireplace, formal dining, a guest suite, and a private gym complete the main level.",
+        "The main-level primary suite feels like a private sanctuary, with a spa-inspired bath, a soaking tub, a walk-in shower, and a sauna. Upstairs, three bedroom suites, a game room with a second wet bar, and a reading nook give everyone their own space.",
+        "Step out back and you'll never want to leave. The lanai centers on a wood-burning fireplace and a full summer kitchen overlooking the pool. A leisure room and a pool bath make it easy to host from morning swims to late-night fireside conversations.",
+        "Five bedrooms. Six full and two half baths. Nearly an acre in Carondelet. This is Brentwood living at its finest.",
+        "Developed by Shepherd Group Development, built by PW Estates, architecture by Guy Land, interiors by KZ Designs, and landscape by The Addison Group."
+      ],
       "film": null,
       "gallery": null,
       "features": null,
       "team": [
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development"
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -545,8 +556,13 @@
           "role": "Interior Design",
           "name": "KZ Designs",
           "alt": "Kathryn Zelenik of KZ Designs"
+        },
+        {
+          "role": "Landscape Architecture",
+          "name": "The Addison Group"
         }
-      ]
+      ],
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     },
     {
       "slug": "607-davis",
@@ -767,11 +783,21 @@
       "focus": null,
       "film_note": null,
       "sqft_exact": null,
-      "story": null,
+      "story": [
+        "Nearly two acres of rolling Brentwood land, held privately and set apart from everything around it. Opportunities like this rarely come to market. 804 Wilson Pike is a new estate built for this setting, with stone, painted brick, and Hardie board giving it a timeless presence.",
+        "Inside, about 7,300 square feet of light-filled living unfolds across engineered hardwood floors. The great room centers on a wood-burning fireplace and opens to a chef's kitchen made for gathering. It has a 48 inch range, a sweeping island, and a walk-in pantry with a coffee bar. Nearby, a wet bar sets the stage for evenings with a glass of wine or a pour of bourbon. The main-level primary suite is a true retreat, with a spa-inspired bath, a freestanding soaking tub, and his-and-hers closets. A guest suite, a private study, and formal dining finish the main floor. Upstairs, three en-suite bedrooms, a rec room, an exercise room, and a loft give everyone room to spread out.",
+        "Step outside and the land takes center stage. A zero-entry pool and spa, an outdoor kitchen, and a covered porch sit within landscaping by The Addison Group, a private resort just beyond your back door. A porte cochère, a motor court, and a four-car garage make a grand arrival every time.",
+        "Five bedrooms. Six full and two half baths. Nearly two acres in Brentwood.",
+        "Developed by Shepherd Group Development, built by PW Estates, designed by Andrew King, with interiors by CG Studios."
+      ],
       "film": null,
       "gallery": null,
       "features": null,
       "team": [
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development"
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -802,8 +828,13 @@
             "Her professional experience includes everything from architecture and space planning, to interior selections during construction, to styling with furniture and accessories. She has collaborated with clients and builders to design luxury homes in the greater Nashville area and beyond.",
             "Her personal style can be described as warm and organic, marrying natural textures and tones with clean lines and balanced minimalism. Her ideal space is inspired by Pacific Northwest and Nordic landscapes."
           ]
+        },
+        {
+          "role": "Landscape Architecture",
+          "name": "The Addison Group"
         }
-      ]
+      ],
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
     },
     {
       "slug": "9003-carondelet",
