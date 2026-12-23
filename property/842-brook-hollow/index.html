@@ -1431,44 +1431,56 @@ blockquote{
 }
 .p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
 
-/* ---- follow the build ---- */
-.p-follow{
-  max-width:40rem;margin:clamp(2.2rem,5vh,3rem) auto 0;
-  border:1px solid var(--line);padding:clamp(1.8rem,4.5vh,2.8rem) var(--gutter);
+/* ---- the closing band: who to call, and how to keep up ----
+   Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
+   right, to condense the page. They were two full height sections; now the
+   end of the page is one screen, at the point where somebody who has read
+   it is deciding what to do next.
+
+   The signup is the one from 515 Shenandoah, which is a single field. The
+   panel that used to live here asked for a name as well and sat in a
+   bordered box; one field on one line is the same ask with less of it, and
+   it matches the hand-built pages.
+
+   Both children were built to own a page, so the band unsets what would
+   leave half a column empty. */
+.p-close{
+  max-width:72rem;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2.4rem,5vw,5rem);align-items:start;
 }
-.p-follow__h{
-  margin:0;text-align:center;font-family:var(--ui);font-weight:300;color:var(--t1);
-  font-size:clamp(.96rem,.9rem + .3vw,1.14rem);
-  letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;
+/* One column only: a resale has no build to follow, and a property with no
+   listing agent has nobody for a signup to land with. */
+.p-close--1{grid-template-columns:minmax(0,1fr);max-width:50rem}
+.p-close .p-agents{
+  max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem);
+  /* 14rem is the right floor for a grid that owns the page. In half of one
+     it drops the second agent onto a second row and runs the portraits to
+     full column width. */
+  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:clamp(1.2rem,2.5vw,2rem);
 }
-.p-follow__p{
-  margin:1.1rem 0 0;text-align:center;font-weight:300;
-  font-size:clamp(.84rem,.8rem + .18vw,.94rem);line-height:1.85;color:var(--t2);
+.p-close .p-agents--1{max-width:20rem;margin-inline:auto}
+.p-close .p-agent__photo{max-width:11rem;margin-inline:auto}
+.p-close .p-form{max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem)}
+@media (max-width:860px){
+  .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
 }
-.p-follow form{margin:clamp(1.6rem,3.5vh,2.2rem) 0 0;display:grid;gap:1.1rem}
-.p-follow input{
-  width:100%;background:none;border:0;border-bottom:1px solid var(--line);
-  color:#fff;font-family:var(--ui);font-weight:300;font-size:.92rem;
-  padding:.85rem .2rem;transition:border-color .4s var(--rise);
+/* ---- the signup's own parts ----
+   One field, so the form is a single line on a desktop and still legible on
+   a phone. The honeypot is off screen rather than display:none, because a
+   bot that reads styles skips what is not rendered. */
+.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.p-form--one button{justify-self:end}
+@media (max-width:520px){
+  .p-form--one{grid-template-columns:1fr}
+  .p-form--one button{justify-self:start}
 }
-.p-follow input:focus{outline:none;border-bottom-color:var(--brass)}
-.p-follow input::placeholder{color:var(--t3)}
-.p-follow button{
-  justify-self:center;margin-top:.6rem;background:none;border:0;cursor:pointer;
-  padding:0 0 .5rem;border-bottom:1px solid var(--brass);
-  font-family:var(--ui);font-weight:400;
-  font-size:clamp(.64rem,.6rem + .14vw,.72rem);
-  letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--t1);
-  transition:color .4s var(--rise);
+.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms{
+  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
 }
-.p-follow button:hover,.p-follow button:focus-visible{color:var(--brass);outline:none}
-.p-follow__fine{
-  margin:1.4rem 0 0;text-align:center;font-weight:300;
-  font-size:clamp(.7rem,.68rem + .12vw,.78rem);line-height:1.8;color:var(--warm);
-}
-/* Off screen, not display:none - some bots skip anything that is hidden
-   outright, and a honeypot nothing fills in catches nothing. */
-.p-follow__pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
+.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
 
 /* ---- the film ----
    THE SAME FILM THE HAND-BUILT PAGES HAVE, lifted out of 715 Davis so a
@@ -1845,28 +1857,32 @@ blockquote{
   </div>
 </section>
 
-<!-- ============================ FOLLOW THE BUILD ==========================
-     NO FORM ON PURPOSE. This property has no listing agent set in
-     data/properties.json, so a signup has nobody to land with. Rather than
-     collect an address the site cannot route, the page says who to call.
-     Set "agent" and re-run the generator and the form appears. -->
-<section class="p-sec p-sec--tight" aria-labelledby="fol-h">
-  <h2 class="p-eyebrow" id="fol-h">Follow the Build</h2>
-  <div class="p-lede">
-    <p>Weekly updates on this build go out as it goes up. To be added, call or
-       text <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or email
-       <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
-  </div>
-</section>
+<!-- ====================== PRESENTED BY, AND THE LIST ======================
+     The agents and the signup, side by side, at the point where somebody who
+     has read the page is deciding what to do next: call, or stay in touch.
 
-<!-- =============================== PRESENTED ==============================
-     PENDING: no listing agent set for this property. -->
-<section class="p-sec p-sec--tight" aria-labelledby="agents-h">
-  <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
-  <div class="p-lede">
-    <p>Eden Grove at Compass &mdash;
-       <a href="tel:+16158120066">(615)&nbsp;812-0066</a>,
-       <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+     THE SIGNUP MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED.
+     The one path to a thank-you is a confirmed 200 with ok:true; every other
+     path says it did not go through and gives an address to write to. -->
+<section class="p-sec p-sec--tight" aria-label="Presented by, and follow the build">
+  <div class="p-close">
+  <section class="p-close__col" aria-labelledby="agents-h">
+    <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
+    <div class="p-lede">
+      <p>Eden Grove at Compass &mdash;
+         <a href="tel:+16158120066">(615)&nbsp;812-0066</a>,
+         <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+    </div>
+  </section>
+
+  <section class="p-close__col" aria-labelledby="fol-h">
+    <h2 class="p-eyebrow" id="fol-h">Follow the Build</h2>
+    <div class="p-lede">
+      <p>Weekly updates on this build go out as it goes up. To be added, call or
+         text <a href="tel:+16158120066">(615)&nbsp;812-0066</a> or email
+         <a href="mailto:connect@edengrovetennessee.com">connect@edengrovetennessee.com</a>.</p>
+    </div>
+  </section>
   </div>
 </section>
 

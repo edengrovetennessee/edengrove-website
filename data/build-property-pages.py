@@ -230,44 +230,56 @@ VEIL_CSS = '''<style>
 }
 .p-facts dd.tbc{color:var(--t2);letter-spacing:.3em}
 
-/* ---- follow the build ---- */
-.p-follow{
-  max-width:40rem;margin:clamp(2.2rem,5vh,3rem) auto 0;
-  border:1px solid var(--line);padding:clamp(1.8rem,4.5vh,2.8rem) var(--gutter);
+/* ---- the closing band: who to call, and how to keep up ----
+   Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
+   right, to condense the page. They were two full height sections; now the
+   end of the page is one screen, at the point where somebody who has read
+   it is deciding what to do next.
+
+   The signup is the one from 515 Shenandoah, which is a single field. The
+   panel that used to live here asked for a name as well and sat in a
+   bordered box; one field on one line is the same ask with less of it, and
+   it matches the hand-built pages.
+
+   Both children were built to own a page, so the band unsets what would
+   leave half a column empty. */
+.p-close{
+  max-width:72rem;margin:0 auto;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(2.4rem,5vw,5rem);align-items:start;
 }
-.p-follow__h{
-  margin:0;text-align:center;font-family:var(--ui);font-weight:300;color:var(--t1);
-  font-size:clamp(.96rem,.9rem + .3vw,1.14rem);
-  letter-spacing:.16em;text-indent:.16em;text-transform:uppercase;
+/* One column only: a resale has no build to follow, and a property with no
+   listing agent has nobody for a signup to land with. */
+.p-close--1{grid-template-columns:minmax(0,1fr);max-width:50rem}
+.p-close .p-agents{
+  max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem);
+  /* 14rem is the right floor for a grid that owns the page. In half of one
+     it drops the second agent onto a second row and runs the portraits to
+     full column width. */
+  grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:clamp(1.2rem,2.5vw,2rem);
 }
-.p-follow__p{
-  margin:1.1rem 0 0;text-align:center;font-weight:300;
-  font-size:clamp(.84rem,.8rem + .18vw,.94rem);line-height:1.85;color:var(--t2);
+.p-close .p-agents--1{max-width:20rem;margin-inline:auto}
+.p-close .p-agent__photo{max-width:11rem;margin-inline:auto}
+.p-close .p-form{max-width:none;margin-top:clamp(1.8rem,4vh,2.6rem)}
+@media (max-width:860px){
+  .p-close{grid-template-columns:1fr;gap:clamp(3rem,7vh,4.5rem);max-width:36rem}
 }
-.p-follow form{margin:clamp(1.6rem,3.5vh,2.2rem) 0 0;display:grid;gap:1.1rem}
-.p-follow input{
-  width:100%;background:none;border:0;border-bottom:1px solid var(--line);
-  color:#fff;font-family:var(--ui);font-weight:300;font-size:.92rem;
-  padding:.85rem .2rem;transition:border-color .4s var(--rise);
+/* ---- the signup's own parts ----
+   One field, so the form is a single line on a desktop and still legible on
+   a phone. The honeypot is off screen rather than display:none, because a
+   bot that reads styles skips what is not rendered. */
+.p-form--one{max-width:30rem;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem}
+.p-form--one button{justify-self:end}
+@media (max-width:520px){
+  .p-form--one{grid-template-columns:1fr}
+  .p-form--one button{justify-self:start}
 }
-.p-follow input:focus{outline:none;border-bottom-color:var(--brass)}
-.p-follow input::placeholder{color:var(--t3)}
-.p-follow button{
-  justify-self:center;margin-top:.6rem;background:none;border:0;cursor:pointer;
-  padding:0 0 .5rem;border-bottom:1px solid var(--brass);
-  font-family:var(--ui);font-weight:400;
-  font-size:clamp(.64rem,.6rem + .14vw,.72rem);
-  letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;color:var(--t1);
-  transition:color .4s var(--rise);
+.p-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms{
+  margin:clamp(1rem,2.4vh,1.4rem) auto 0;font-size:.78rem;color:var(--t3);
 }
-.p-follow button:hover,.p-follow button:focus-visible{color:var(--brass);outline:none}
-.p-follow__fine{
-  margin:1.4rem 0 0;text-align:center;font-weight:300;
-  font-size:clamp(.7rem,.68rem + .12vw,.78rem);line-height:1.8;color:var(--warm);
-}
-/* Off screen, not display:none - some bots skip anything that is hidden
-   outright, and a honeypot nothing fills in catches nothing. */
-.p-follow__pot{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.p-terms a{color:var(--t2);text-decoration:underline;text-underline-offset:.2em}
+.p-terms a:hover,.p-terms a:focus-visible{color:var(--brass);outline:none}
 
 /* ---- the film ----
    THE SAME FILM THE HAND-BUILT PAGES HAVE, lifted out of 715 Davis so a
@@ -959,80 +971,101 @@ def page(p, agents, head, bar, tail):
     if not p["follow"]:
         follow = follow_js = ""
     elif A:
+        # The house's own completion date if we have one. A signup that says
+        # when the house is done is asking for a year of somebody's inbox
+        # with the end of it in view.
+        _comp = (p.get("completion") or "").strip()
+        _lede = (f"The house completes in {esc(_comp)}. Leave your email and you will "
+                 "get each update as it goes out: the renderings as they are released, "
+                 "the milestones on site, and the week it comes to market."
+                 if _comp else
+                 "Leave your email and you will get each update as it goes out: the "
+                 "renderings as they are released, the milestones on site, and the week "
+                 "it comes to market.")
         follow = f'''
-<!-- ============================ FOLLOW THE BUILD ==========================
-     Posts to the shared endpoint, which is rate limited and strips the
-     honeypot server side. topic is what routes it: it carries the address
-     so the signup lands against this property and with {esc(A["name"])}. -->
-<section class="p-sec p-sec--tight" aria-labelledby="fol-h">
-  <h2 class="p-eyebrow" id="fol-h">Follow the Build</h2>
-  <div class="p-follow">
-    <p class="p-follow__h">Watch it go up</p>
-    <p class="p-follow__p">One email a week while this house is being built
-       &mdash; a room, a drawing, or what changed on site. Nothing else, and
-       you can stop any time.</p>
-    <form id="folForm" novalidate>
-      <label class="visually-hidden" for="folName">Name</label>
-      <input id="folName" name="name" placeholder="Name" autocomplete="name" required>
-      <label class="visually-hidden" for="folEmail">Email</label>
-      <input id="folEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
-      <div class="p-follow__pot" aria-hidden="true">
-        <label for="folWebsite">Leave this empty</label>
-        <input id="folWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
-      </div>
-      <button type="submit">Follow this build</button>
-    </form>
-    <p class="p-follow__fine" id="folNote" role="status">Weekly build updates for
-       {esc(p["address"])} only. We do not sell or share your address.</p>
+<section class="p-close__col" id="follow" aria-labelledby="follow-h">
+  <h2 class="p-eyebrow" id="follow-h">Follow the Build</h2>
+  <div class="p-lede">
+    <p>{_lede}</p>
   </div>
+
+  <form class="p-form p-form--one" id="followForm" novalidate>
+    <label class="visually-hidden" for="followEmail">Email address</label>
+    <input id="followEmail" name="email" type="email" placeholder="Enter your email"
+           autocomplete="email" required>
+    <div class="p-hp" aria-hidden="true">
+      <label for="followWebsite">Website</label>
+      <input id="followWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <button type="submit">Follow</button>
+  </form>
+
+  <p class="p-terms p-lede">We will use it for these updates and nothing else.
+     See our <a href="../../privacy.html">Privacy Policy</a> and
+     <a href="../../terms.html">Terms</a>.</p>
+  <p class="p-note p-lede" id="followNote" role="status"></p>
 </section>
 '''
         follow_js = f'''
 <script>
 /* The follow-the-build signup. One endpoint for every property; the topic
-   is what says which house and therefore whose book the lead lands in. */
+   is what says which house, and therefore whose book the lead lands in.
+
+   THE ONE PATH TO A THANK-YOU is a confirmed 200 with ok:true. Every other
+   path, an offline browser included, says it did not go through and gives
+   an address to write to instead. Thanking somebody for an address that
+   was never stored is the one failure this form must not have. */
 (() => {{
-  const f = document.getElementById("folForm");
-  if (!f) return;
-  const note = document.getElementById("folNote");
-  const rest = note.textContent;
-  f.addEventListener("submit", async e => {{
+  const form = document.getElementById("followForm");
+  if (!form) return;
+  const note = document.getElementById("followNote");
+  const btn  = form.querySelector("button[type=submit]");
+  const say  = msg => {{ note.textContent = msg; note.setAttribute("data-on", ""); }};
+
+  form.addEventListener("submit", async e => {{
     e.preventDefault();
-    const d = new FormData(f);
-    if (d.get("website")) return;                 // a bot filled the honeypot
-    const name = (d.get("name") || "").trim(), email = (d.get("email") || "").trim();
-    if (!name || !/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(email)) {{
-      note.textContent = "A name and an email address, please."; return;
-    }}
-    note.textContent = "Sending\\u2026";
+    const data = Object.fromEntries(new FormData(form));
+    if (data.website) return;                     // a bot filled the honeypot
+    const email = String(data.email || "").trim();
+    if (!email || !email.includes("@")) return say("Please add an email address.");
+
+    data.name    = "Project updates sign-up";
+    data.topic   = {json.dumps(p["address"] + " project updates")};
+    data.message = {json.dumps("Sign-up from the " + full + " property page. Listing agent: " + (A["name"] if A else "unassigned") + ".")};
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending\u2026");
+
     try {{
-      const r = await fetch({json.dumps(FOLLOW_ENDPOINT)}, {{
-        method: "POST", headers: {{ "content-type": "application/json" }},
-        body: JSON.stringify({{
-          name, email, website: "",
-          topic: {json.dumps(p["address"] + " build updates")},
-          message: {json.dumps("Follow the build signup - " + full + ". Listing agent: " + (A["name"] if A else "unassigned") + ".")}
-        }})
+      const res = await fetch({json.dumps(FOLLOW_ENDPOINT)}, {{
+        method: "POST",
+        headers: {{ "content-type": "application/json" }},
+        body: JSON.stringify(data),
       }});
-      note.textContent = r.ok
-        ? "You are on the list. The first update comes the next time there is something to show."
-        : "That did not send. Call or text {esc(A["name"])} at {A["tel"][:3]}.{A["tel"][3:6]}.{A["tel"][6:]}.";
+      const out = await res.json().catch(() => ({{}}));
+      if (res.ok && out.ok) {{
+        form.reset();
+        say("You are on the list \u2014 the next update comes to you.");
+        btn.textContent = "Done";
+        return;                      // leave it disabled: one sign-up per visit
+      }}
+      say(out.error || "That did not go through. Please email " +
+                       "connect@edengrovetennessee.com and we will add you.");
     }} catch {{
-      note.textContent = "That did not send. Call or text {esc(A["name"])} at {A["tel"][:3]}.{A["tel"][3:6]}.{A["tel"][6:]}.";
+      say("That did not go through \u2014 you may be offline. Please email " +
+          "connect@edengrovetennessee.com and we will add you.");
     }}
-    setTimeout(() => {{ note.textContent = rest; }}, 9000);
+    btn.disabled = false;
+    btn.textContent = was;
   }});
 }})();
 </script>
 '''
     else:
         follow = '''
-<!-- ============================ FOLLOW THE BUILD ==========================
-     NO FORM ON PURPOSE. This property has no listing agent set in
-     data/properties.json, so a signup has nobody to land with. Rather than
-     collect an address the site cannot route, the page says who to call.
-     Set "agent" and re-run the generator and the form appears. -->
-<section class="p-sec p-sec--tight" aria-labelledby="fol-h">
+<section class="p-close__col" aria-labelledby="fol-h">
   <h2 class="p-eyebrow" id="fol-h">Follow the Build</h2>
   <div class="p-lede">
     <p>Weekly updates on this build go out as it goes up. To be added, call or
@@ -1069,8 +1102,7 @@ def page(p, agents, head, bar, tail):
         agents_mod = " p-agents--1" if len(_AGS) == 1 else ""
         # tel is gone from here: each card formats its own number in _card.
         presented = f'''
-<!-- =============================== PRESENTED ============================== -->
-<section class="p-sec p-sec--tight" aria-labelledby="agents-h">
+<section class="p-close__col" aria-labelledby="agents-h">
   <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
   <div class="p-agents{agents_mod}">
 {agent_cards}
@@ -1079,9 +1111,7 @@ def page(p, agents, head, bar, tail):
 '''
     else:
         presented = '''
-<!-- =============================== PRESENTED ==============================
-     PENDING: no listing agent set for this property. -->
-<section class="p-sec p-sec--tight" aria-labelledby="agents-h">
+<section class="p-close__col" aria-labelledby="agents-h">
   <h2 class="p-eyebrow" id="agents-h">Presented By</h2>
   <div class="p-lede">
     <p>Eden Grove at Compass &mdash;
@@ -1145,6 +1175,35 @@ def page(p, agents, head, bar, tail):
                   + "<i>&middot;</i>".join(esc(b) for b in _bits)
                   + "</p>\n      ") if _bits else ""
 
+    # ---- the closing band --------------------------------------------------
+    # Ryan, 22 Dec: the listing agents on the left and Follow the Build on the
+    # right, to condense the page. They were two full height sections, and the
+    # signup sat above the agents, so a visitor met the form before they knew
+    # who was selling the house. One band, two columns, at the foot of the
+    # page. A property with only one of the two (a resale has no build to
+    # follow; a property with no listing agent has nobody for a signup to land
+    # with) gets a single centred column rather than a half empty band.
+    _cols = [c for c in (presented, follow) if c.strip()]
+    _ind = lambda t: "\n".join(("  " + l if l.strip() else l)
+                               for l in t.strip("\n").split("\n"))
+    _mod = "" if len(_cols) == 2 else " p-close--1"
+    _lab = ("Presented by, and follow the build" if len(_cols) == 2
+            else "Presented by" if presented.strip() else "Follow the build")
+    close = (f'''
+<!-- ====================== PRESENTED BY, AND THE LIST ======================
+     The agents and the signup, side by side, at the point where somebody who
+     has read the page is deciding what to do next: call, or stay in touch.
+
+     THE SIGNUP MUST NEVER THANK SOMEBODY FOR AN ADDRESS THAT WAS NOT STORED.
+     The one path to a thank-you is a confirmed 200 with ok:true; every other
+     path says it did not go through and gives an address to write to. -->
+<section class="p-sec p-sec--tight" aria-label="{_lab}">
+  <div class="p-close{_mod}">
+{(chr(10) + chr(10)).join(_ind(c) for c in _cols)}
+  </div>
+</section>
+''') if _cols else ""
+
     body = f'''<body>
 
 <!-- ==========================================================================
@@ -1182,7 +1241,7 @@ def page(p, agents, head, bar, tail):
 {facts_block(p)}
   </dl>
 </section>
-{hl}{plan}{film}{gal}{builder}{loc}{follow}{presented}
+{hl}{plan}{film}{gal}{builder}{loc}{close}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>
