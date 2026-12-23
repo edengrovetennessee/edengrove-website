@@ -109,7 +109,13 @@
       "film_note": null,
       "sqft_exact": null,
       "veil": null,
-      "film": "ds-film"
+      "film": "ds-film",
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Bobby Potter"
+        }
+      ]
     },
     {
       "slug": "2495-deer-meadow",
@@ -141,7 +147,13 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Campi Development"
+        }
+      ]
     },
     {
       "slug": "1306-clifton",
@@ -604,7 +616,33 @@
       "film": null,
       "gallery": null,
       "features": null,
-      "story_note": "Estimated completion 2028. Plans, features, finishes, and square footage are subject to change prior to and during construction."
+      "story_note": "Estimated completion 2028. Plans, features, finishes, and square footage are subject to change prior to and during construction.",
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Ryan Stonehouse",
+          "photo": "agent-ryan.jpg",
+          "alt": "Ryan Stonehouse"
+        },
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architect",
+          "name": "Andrew King",
+          "photo": "build-andrew.jpg",
+          "alt": "Andrew King",
+          "bio": [
+            "Andrew King is a Nashville based luxury home architect with more than fifteen years of practice in high end custom residential design.",
+            "His work, featured in Architectural Digest, is recognized for the unhurried, site responsive sensibility that distinguishes true estate architecture from production luxury: rooms scaled to how owners actually live, facades calibrated to neighborhood character, and a design discipline that earns its budget at every stage."
+          ]
+        },
+        {
+          "role": "Interior Design",
+          "name": "Lisa Rossman"
+        }
+      ]
     },
     {
       "slug": "842-brook-hollow",
@@ -636,7 +674,18 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Builder",
+          "name": "Lakeland Building Partners"
+        },
+        {
+          "role": "Architect",
+          "name": "Jost Architecture",
+          "alt": "Ann Jost of Jost Architecture"
+        }
+      ]
     },
     {
       "slug": "735-clematis",
@@ -722,7 +771,17 @@
       ],
       "completion": "2027",
       "focus": null,
-      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction.",
+      "team": [
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architecture and Interiors",
+          "name": "Mark Lynn Designs"
+        }
+      ]
     },
     {
       "slug": "1310-lavada",
@@ -754,7 +813,25 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Ark Development Group"
+        },
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architect",
+          "name": "Mark Lynn Designs"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Lisa Rossman"
+        }
+      ]
     },
     {
       "slug": "804-wilson-pike",
@@ -1037,7 +1114,25 @@
       "story": null,
       "film": null,
       "gallery": null,
-      "features": null
+      "features": null,
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Ark Development Group"
+        },
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architect",
+          "name": "Mark Lynn Designs"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Lisa Rossman"
+        }
+      ]
     },
     {
       "slug": "2112-eastwood",
@@ -1172,7 +1267,21 @@
         "Upstairs, the staircase opens to a loft and three guest bedrooms, two of them joined by a Jack and Jill bath. A large bonus room with a wet bar leads out to a second floor deck, a natural setting for movie nights, game days, and evenings outside.",
         "Arched details repeat throughout the home, and every selection has been curated to feel current, warm, and lasting. The result is a home that feels refined, relaxed, and connected to the outdoors from the front porch to the upper deck."
       ],
-      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction.",
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Hudson Peak Development"
+        },
+        {
+          "role": "Builder",
+          "name": "Lakeland Building Partners"
+        },
+        {
+          "role": "Architect",
+          "name": "Mark Lynn Designs"
+        }
+      ]
     },
     {
       "slug": "828-belton",
@@ -1206,7 +1315,22 @@
         "Upstairs, each guest bedroom has its own bath and walk-in closet. A detached guest suite offers added privacy, with a bonus room and a balcony of its own.",
         "With its stone, shutters, and garden setting, 828 Belton Drive captures the feeling of a European estate just minutes from the heart of Nashville."
       ],
-      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction.",
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Hudson Peak Development"
+        },
+        {
+          "role": "Builder",
+          "name": "Lakeland Building Partners"
+        },
+        {
+          "role": "Architect",
+          "name": "Jost Architecture",
+          "alt": "Ann Jost of Jost Architecture"
+        }
+      ]
     },
     {
       "slug": "801-belton",
@@ -1230,7 +1354,27 @@
       "kind": "new",
       "garage": null,
       "completion": null,
-      "story": null
+      "story": null,
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Ryan Stonehouse",
+          "photo": "agent-ryan.jpg",
+          "alt": "Ryan Stonehouse"
+        },
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architect",
+          "name": "Mark Lynn Designs"
+        },
+        {
+          "role": "Interior Design",
+          "name": "Lisa Rossman"
+        }
+      ]
     },
     {
       "slug": "2305-cisco",
@@ -1289,7 +1433,21 @@
         "Upstairs, a junior suite offers a freestanding tub, walk-in shower, double vanity, and walk-in closet. Two additional guest rooms each have an ensuite bath, and a second laundry room adds convenience. The bonus room has its own powder room, while the media room holds the home's best kept secret: a hidden door that opens to a private speakeasy with a wet bar.",
         "The 4 car garage has the depth to accommodate larger vehicles, completing a home where natural materials and thoughtful design meet at every turn."
       ],
-      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction."
+      "story_note": "Estimated completion 2027. Features, finishes, and square footage are subject to change during construction.",
+      "team": [
+        {
+          "role": "Developer",
+          "name": "Ark Development Group"
+        },
+        {
+          "role": "Builder",
+          "name": "Liebo Builders"
+        },
+        {
+          "role": "Architecture and Interiors",
+          "name": "Mark Lynn Designs"
+        }
+      ]
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."

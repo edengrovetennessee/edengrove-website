@@ -274,6 +274,11 @@ VEIL_CSS = '''<style>
 /* ---- the facts, blanks included ----
    A dash is not decoration. It is the page saying this is a real question
    with no answer yet, which is different from the page forgetting. */
+/* Two partners, or one, in a grid built for four. The row narrows rather
+   than stranding the cards against the left edge with a hole beside them. */
+.p-build__grid--2{max-width:38rem;grid-template-columns:repeat(2,1fr)}
+.p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+@media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 /* ---- a long description on a phone ----
    Clipped to about a screen of text with the ink fading over the cut, and a
    control under it. Desktop never clips: at 44rem the whole description
@@ -744,7 +749,10 @@ def page(p, agents, head, bar, tail):
                     f'    </div>')
 
         _rows = "\n".join(_pcard(t) for t in _rest)
-        _mod = " p-build__grid--3" if len(_rest) == 3 else ""
+        # The grid is four columns. A row of two or three in it leaves a hole
+        # on the right, so the row narrows to what it is holding.
+        _mod = {1:" p-build__grid--1", 2:" p-build__grid--2",
+                3:" p-build__grid--3"}.get(len(_rest), "")
 
         # Shepherd Group keeps the block above the row: it is the one on
         # these projects with a photograph and a page of its own to send
