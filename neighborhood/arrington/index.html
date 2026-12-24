@@ -1677,11 +1677,16 @@ if (saysItems.length) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN WHERE THERE IS A CHEVRON BESIDE IT, AND ONLY THE
+  // SPAN CHANGES. Writing to the button's textContent would take the
+  // chevron with it. A card built before the chevron has no span and the
+  // button itself is the label, which is what the fallback is for.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 

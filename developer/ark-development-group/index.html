@@ -1773,7 +1773,7 @@ blockquote{
   <div class="p-build__grid p-build__grid--3">
 
     <div class="p-partner">
-      <div class="dv-mark" aria-hidden="true"><span>KS</span></div>
+      <div class="p-partner__photo"><img src="../../media/build-keith.jpg" alt="Keith Sacco of Ark Development Group" loading="lazy" decoding="async"></div>
       <p class="p-partner__role">Co-Founder</p>
       <p class="p-partner__name">Keith Sacco</p>
       <p>Underwriting and acquisitions. He is the one who stress-tests a deal before it becomes a project, works the MLS and the off-market side through agents and wholesalers, and runs the firm&rsquo;s back-end systems.</p>
@@ -1786,7 +1786,7 @@ blockquote{
               aria-expanded="false" aria-controls="ark-development-group-bio-0">Read More</button>
     </div>
     <div class="p-partner">
-      <div class="dv-mark" aria-hidden="true"><span>AH</span></div>
+      <div class="p-partner__photo"><img src="../../media/build-antonio.jpg" alt="Antonio Holmes of Ark Development Group" loading="lazy" decoding="async"></div>
       <p class="p-partner__role">Co-Founder</p>
       <p class="p-partner__name">Antonio Holmes</p>
       <p>A Nashville native and a licensed real estate agent. He specializes in off-market acquisitions and creative financing, and sources most of what Ark builds on through direct outreach to agents and wholesalers.</p>
@@ -1799,7 +1799,7 @@ blockquote{
               aria-expanded="false" aria-controls="ark-development-group-bio-1">Read More</button>
     </div>
     <div class="p-partner">
-      <div class="dv-mark" aria-hidden="true"><span>DN</span></div>
+      <div class="p-partner__photo"><img src="../../media/build-danielnguyen.jpg" alt="Daniel Nguyen of Ark Development Group" loading="lazy" decoding="async"></div>
       <p class="p-partner__role">Co-Founder</p>
       <p class="p-partner__name">Daniel Nguyen</p>
       <p>Underwriting, financing and investor relations. He structures the capital stack on each project and secures the bank and private lending behind it.</p>
@@ -2042,11 +2042,16 @@ if (saysItems.length) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN WHERE THERE IS A CHEVRON BESIDE IT, AND ONLY THE
+  // SPAN CHANGES. Writing to the button's textContent would take the
+  // chevron with it. A card built before the chevron has no span and the
+  // button itself is the label, which is what the fallback is for.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 

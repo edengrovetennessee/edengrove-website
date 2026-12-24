@@ -1261,6 +1261,49 @@ blockquote{
 @media (prefers-reduced-motion:reduce){
   .p-film__play,.p-film__play span,.p-film__cap,.p-film__cap svg{transition:none}
 }
+
+/* ---- the lead card and the small team cards ----
+   Ryan, 24 Dec: this page was moved to the house shape, a lead card
+   above a row of faces. It is hand built, so it never received the
+   generator's stylesheet: it had .p-build__grid and
+   .p-partner__photo from the old four-across layout and NONE of
+   .p-build--solo, .p-partner__who, .p-partner__face or
+   .p-build__link. The new markup rendered unstyled and threw the
+   page 2530px wide. Copied verbatim from a generated page so the
+   two cannot drift. */
+.p-build--solo{max-width:56rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);
+  gap:clamp(1.8rem,4vw,3.2rem);align-items:start;}
+@media (max-width:760px){ .p-build--solo{grid-template-columns:1fr} }
+.p-build__link{display:flex;align-items:center;justify-content:flex-start;gap:.7rem;
+  width:fit-content;margin:clamp(1.8rem,3.6vh,2.4rem) 0 0;padding:0 0 .55rem;
+  border-bottom:1px solid var(--brass);
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.72rem,.68rem + .16vw,.8rem);
+  letter-spacing:.26em;text-indent:.26em;text-transform:uppercase;
+  color:var(--t1);text-decoration:none;
+  transition:color .4s var(--rise),border-color .4s var(--rise)}
+.p-build__link svg{width:.58rem;height:.58rem;fill:currentColor;flex:none;
+  color:var(--brass);transition:transform .4s var(--rise)}
+.p-build__link:hover,.p-build__link:focus-visible{color:var(--brass);outline:none}
+.p-build__link:hover svg{transform:translateX(.22rem)}
+.p-build__grid--3{max-width:56rem;grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){ .p-build__grid--3{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .p-build__grid--3{grid-template-columns:1fr} }
+.p-partner__who{display:flex;align-items:center;gap:.95rem;text-align:left}
+.p-partner__who > div{min-width:0}
+.p-partner__who .p-partner__role{text-align:left}
+.p-partner__who .p-partner__name{margin:.45rem 0 0;text-align:left}
+.p-partner__face{flex:0 0 auto;width:3.1rem;height:3.1rem;border-radius:50%;overflow:hidden;
+  background:#1b1f19;border:1px solid rgba(182,169,124,.22);}
+.p-partner__face img{width:100%;height:100%;object-fit:cover;display:block}
+.p-partner__face--mark{display:grid;place-items:center}
+.p-partner__face--mark span{font-family:var(--ui);font-weight:300;font-size:.6rem;
+  letter-spacing:.16em;text-indent:.16em;color:var(--brass);}
+.p-build__grid--2{max-width:38rem;grid-template-columns:repeat(2,1fr)}
+.p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+.p-build--solo--text{grid-template-columns:1fr;max-width:44rem}
+@media (max-width:520px){ .p-build__grid--2{grid-template-columns:1fr} }
 </style>
 <link rel="canonical" href="https://edengrovetennessee.com/property/1211-carl-seyfert/">
 <meta property="og:type" content="website">
@@ -1505,100 +1548,129 @@ blockquote{
      PROPERTY: developer, builder, architect, designer. Swap the name, the copy
      and the image (a portrait or the firm's mark, square). Delete a card if a
      role does not apply. -->
-<section class="p-sec p-sec--tight" aria-labelledby="build-h">
+<section class="p-sec p-sec--tight p-sec--build" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
-  <div class="p-build__grid">
+  <div class="p-build--solo">
     <div class="p-partner">
       <div class="p-partner__photo">
         <img src="../../media/partner-blake.jpg" alt="Blake Barker" loading="lazy" decoding="async">
       </div>
+    </div>
+    <div class="p-partner">
       <p class="p-partner__role">Developer</p>
       <p class="p-partner__name">Blake Barker</p>
       <p>Blake is deeply rooted in family values and believes every family
-         deserves a safe, stable home where they can thrive &mdash; free from the
-         fear of homelessness.</p>
-      <div class="p-partner__more" id="bio-developer"><div>
-        <p>In 2020, he began a mission to develop starter homes for families in
-           need, sparking a passion for real estate that led him to Nashville,
-           Tennessee, where he has helped individuals find both homes and
-           long-term investments. A 2022 graduate of Western
-           Kentucky University, Blake brings a strong background in leadership,
-           sales, entrepreneurship, and teamwork.</p>
-        <p>In 2025, Blake earned his Master&rsquo;s in Real Estate Development
-           from Auburn University, further equipping him to navigate complex
-           projects and better serve his clients. As a co-founder of Eden Grove
-           and the founder of Shepherd Group, he set out to build a fully
-           integrated real estate business
-           rooted in purpose &mdash; one that serves people, fosters community,
-           and creates lasting value through thoughtful development and
-           service.</p>
-        <p>Blake is a devoted family man, happily married to his wife Abbey.
-           Outside of work, you&rsquo;ll likely find him on the water, enjoying
-           time with friends and family. He remains committed to being a
-           knowledgeable and reliable guide for anyone navigating the real estate
-           markets of Greater Nashville and South Central Kentucky.</p>
-      </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-developer">Read More</button>
+   deserves a safe, stable home where they can thrive &mdash; free from the
+   fear of homelessness.</p>
+      <p>In 2020, he began a mission to develop starter homes for families in
+   need, sparking a passion for real estate that led him to Nashville,
+   Tennessee, where he has helped individuals find both homes and
+   long-term investments. A 2022 graduate of Western
+   Kentucky University, Blake brings a strong background in leadership,
+   sales, entrepreneurship, and teamwork.</p>
+      <p>In 2025, Blake earned his Master&rsquo;s in Real Estate Development
+   from Auburn University, further equipping him to navigate complex
+   projects and better serve his clients. As a co-founder of Eden Grove
+   and the founder of Shepherd Group, he set out to build a fully
+   integrated real estate business
+   rooted in purpose &mdash; one that serves people, fosters community,
+   and creates lasting value through thoughtful development and
+   service.</p>
+      <p>Blake is a devoted family man, happily married to his wife Abbey.
+   Outside of work, you&rsquo;ll likely find him on the water, enjoying
+   time with friends and family. He remains committed to being a
+   knowledgeable and reliable guide for anyone navigating the real estate
+   markets of Greater Nashville and South Central Kentucky.</p>
+      <a class="p-build__link" href="../../developer/shepherd-group/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        Shepherd Group Projects
+      </a>
     </div>
+  </div>
+
+  <!-- Ryan, 24 Dec: this page still had the old shape, four big square
+       portraits in a row each printing its own paragraph. The house shape
+       is a lead card above a row of faces with everything else behind a
+       control. Nobody's words were cut: the paragraph that used to show on
+       each small card is now the first one inside it. -->
+  <div class="p-build__grid p-build__grid--3">
     <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/build-chase.jpg" alt="Chase Pasternak" loading="lazy" decoding="async">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-chase.jpg" alt="Chase Pasternak" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Builder</p>
+          <p class="p-partner__name">Chase Pasternak</p>
+        </div>
       </div>
-      <p class="p-partner__role">Builder</p>
-      <p class="p-partner__name">Chase Pasternak</p>
-      <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
-         strong foundation in faith, family, and service. A proud graduate of
-         Ole Miss, Chase began his professional journey as a real estate agent
-         before transitioning into the building industry, where he spent four
-         years gaining hands-on experience in construction and development.</p>
       <div class="p-partner__more" id="bio-builder"><div>
+        <p>Chase Pasternak is a Texas native, born and raised in Paris, with a
+   strong foundation in faith, family, and service. A proud graduate of
+   Ole Miss, Chase began his professional journey as a real estate agent
+   before transitioning into the building industry, where he spent four
+   years gaining hands-on experience in construction and development.</p>
         <p>Now combining both worlds, Chase brings a unique perspective to real
-           estate &mdash; blending sales expertise with deep construction
-           knowledge to help clients make smart, informed decisions. He&rsquo;s
-           driven by a passion for people and a commitment to excellence in
-           everything he does.</p>
+   estate &mdash; blending sales expertise with deep construction
+   knowledge to help clients make smart, informed decisions. He&rsquo;s
+   driven by a passion for people and a commitment to excellence in
+   everything he does.</p>
         <p>Chase is happily married to his wife, Halle, and they share life with
-           their two German Shepherds, Emma and Ethel. Outside of work, he&rsquo;s
-           big into fitness, golf, and travel. He also serves as a dedicated
-           volunteer with Team Zeal at Zeal Church, where his faith and community
-           values continue to guide his life and career.</p>
+   their two German Shepherds, Emma and Ethel. Outside of work, he&rsquo;s
+   big into fitness, golf, and travel. He also serves as a dedicated
+   volunteer with Team Zeal at Zeal Church, where his faith and community
+   values continue to guide his life and career.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-builder">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/build-andrew.jpg" alt="Andrew King" loading="lazy" decoding="async">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-andrew.jpg" alt="Andrew King" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Architect</p>
+          <p class="p-partner__name">Andrew King</p>
+        </div>
       </div>
-      <p class="p-partner__role">Architect</p>
-      <p class="p-partner__name">Andrew King</p>
-      <p>Andrew King is a Nashville-based luxury home architect with more than
-         fifteen years of practice in high-end custom residential design.</p>
       <div class="p-partner__more" id="bio-architect"><div>
+        <p>Andrew King is a Nashville-based luxury home architect with more than
+   fifteen years of practice in high-end custom residential design.</p>
         <p>His work &mdash; featured in <em>Architectural Digest</em> &mdash; is
-           recognized for the unhurried, site-responsive sensibility that
-           distinguishes true estate architecture from production luxury: rooms
-           scaled to how owners actually live, fa&ccedil;ades calibrated to
-           neighborhood character, and a design discipline that earns its budget
-           at every stage.</p>
+   recognized for the unhurried, site-responsive sensibility that
+   distinguishes true estate architecture from production luxury: rooms
+   scaled to how owners actually live, fa&ccedil;ades calibrated to
+   neighborhood character, and a design discipline that earns its budget
+   at every stage.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-architect">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
     <div class="p-partner">
-      <div class="p-partner__photo">
-        <img src="../../media/build-amber.jpg" alt="Amber Pyles" loading="lazy" decoding="async">
+      <div class="p-partner__who">
+        <div class="p-partner__face">
+          <img src="../../media/build-amber.jpg" alt="Amber Pyles" loading="lazy" decoding="async">
+        </div>
+        <div>
+          <p class="p-partner__role">Interior Designer</p>
+          <p class="p-partner__name">Amber Pyles</p>
+        </div>
       </div>
-      <p class="p-partner__role">Interior Designer</p>
-      <p class="p-partner__name">Amber Pyles</p>
-      <p>We take a custom concept and bring it to life, creating a seamless
-         experience so you can simply step into a home that feels finished,
-         intentional, and ready to live in.</p>
       <div class="p-partner__more" id="bio-designer"><div>
+        <p>We take a custom concept and bring it to life, creating a seamless
+   experience so you can simply step into a home that feels finished,
+   intentional, and ready to live in.</p>
         <p>I spend most of my days designing spaces, sourcing, and project
-           managing. I have a love for European antiques, unique architectural
-           details, and natural materials. I want our homes to feel collected
-           rather than overly designed.</p>
+   managing. I have a love for European antiques, unique architectural
+   details, and natural materials. I want our homes to feel collected
+   rather than overly designed.</p>
       </div></div>
-      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-designer">Read More</button>
+      <button class="p-partner__toggle" aria-expanded="false" aria-controls="bio-designer">
+        <span>Read More</span><i aria-hidden="true"></i>
+      </button>
     </div>
   </div>
 </section>
@@ -1988,11 +2060,16 @@ if (saysItems.length) {
 /* ---- behind-the-build bios ---- */
 document.querySelectorAll(".p-partner__toggle").forEach(btn => {
   const panel = document.getElementById(btn.getAttribute("aria-controls"));
+  // THE LABEL IS A SPAN WHERE THERE IS A CHEVRON BESIDE IT, AND ONLY THE
+  // SPAN CHANGES. Writing to the button's textContent would take the
+  // chevron with it. A card built before the chevron has no span and the
+  // button itself is the label, which is what the fallback is for.
+  const label = btn.querySelector("span") || btn;
   btn.addEventListener("click", () => {
     const open = panel.hasAttribute("data-on");
     open ? panel.removeAttribute("data-on") : panel.setAttribute("data-on", "");
     btn.setAttribute("aria-expanded", !open);
-    btn.textContent = open ? "Read More" : "Read Less";
+    label.textContent = open ? "Read More" : "Read Less";
   });
 });
 

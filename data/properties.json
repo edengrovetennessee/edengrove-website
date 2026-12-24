@@ -739,7 +739,12 @@
         },
         {
           "role": "Interior Design",
-          "name": "Lisa Rossman"
+          "name": "Lisa Rossman",
+          "photo": "build-lisa.jpg",
+          "alt": "Lisa Rossman of LL Design Co",
+          "bio": [
+            "At LL Design Co we care about our clients like we would our closest friends. We are all about transparency, trust, and a healthy sense of humor. A major home design project often lasts at least nine months, so finding a partner you can cheers to the wins with, and comfortably talk through challenges with over a glass of wine, is a must in our book."
+          ]
         }
       ]
     },
@@ -938,7 +943,9 @@
       "team": [
         {
           "role": "Developer",
-          "name": "Ark Development Group"
+          "name": "Ark Development Group",
+          "photo": "build-keith.jpg",
+          "alt": "Keith Sacco of Ark Development Group"
         },
         {
           "role": "Builder",
@@ -961,7 +968,12 @@
         },
         {
           "role": "Interior Design",
-          "name": "Lisa Rossman"
+          "name": "Lisa Rossman",
+          "photo": "build-lisa.jpg",
+          "alt": "Lisa Rossman of LL Design Co",
+          "bio": [
+            "At LL Design Co we care about our clients like we would our closest friends. We are all about transparency, trust, and a healthy sense of humor. A major home design project often lasts at least nine months, so finding a partner you can cheers to the wins with, and comfortably talk through challenges with over a glass of wine, is a must in our book."
+          ]
         }
       ]
     },
@@ -1550,7 +1562,9 @@
       "team": [
         {
           "role": "Developer",
-          "name": "Ark Development Group"
+          "name": "Ark Development Group",
+          "photo": "build-keith.jpg",
+          "alt": "Keith Sacco of Ark Development Group"
         },
         {
           "role": "Builder",
@@ -1573,7 +1587,12 @@
         },
         {
           "role": "Interior Design",
-          "name": "Lisa Rossman"
+          "name": "Lisa Rossman",
+          "photo": "build-lisa.jpg",
+          "alt": "Lisa Rossman of LL Design Co",
+          "bio": [
+            "At LL Design Co we care about our clients like we would our closest friends. We are all about transparency, trust, and a healthy sense of humor. A major home design project often lasts at least nine months, so finding a partner you can cheers to the wins with, and comfortably talk through challenges with over a glass of wine, is a must in our book."
+          ]
         }
       ]
     },
@@ -1897,7 +1916,12 @@
         },
         {
           "role": "Interior Design",
-          "name": "Lisa Rossman"
+          "name": "Lisa Rossman",
+          "photo": "build-lisa.jpg",
+          "alt": "Lisa Rossman of LL Design Co",
+          "bio": [
+            "At LL Design Co we care about our clients like we would our closest friends. We are all about transparency, trust, and a healthy sense of humor. A major home design project often lasts at least nine months, so finding a partner you can cheers to the wins with, and comfortably talk through challenges with over a glass of wine, is a must in our book."
+          ]
         }
       ]
     },
@@ -1949,6 +1973,8 @@
     },
     {
       "slug": "712-clematis",
+      "hero": "cm712-hero.jpg",
+      "veil": false,
       "address": "712 Clematis Dr",
       "town": null,
       "state": "TN",
@@ -1963,8 +1989,6 @@
       "mls": null,
       "builder": "liebo",
       "agent": "ryan",
-      "hero": null,
-      "veil": true,
       "follow": true,
       "kind": "new",
       "garage": "4 Car",
@@ -1984,7 +2008,9 @@
       "team": [
         {
           "role": "Developer",
-          "name": "Ark Development Group"
+          "name": "Ark Development Group",
+          "photo": "build-keith.jpg",
+          "alt": "Keith Sacco of Ark Development Group"
         },
         {
           "role": "Builder",

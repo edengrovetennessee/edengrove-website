@@ -94,20 +94,26 @@ FIRMS = [
 
  "people_h": "The Partners",
  "people": [
-   {"role":"Co-Founder","name":"Keith Sacco","mark":"KS",
+   {"role":"Co-Founder","name":"Keith Sacco",
+    "photo":"../../media/build-keith.jpg",
+    "alt":"Keith Sacco of Ark Development Group",
     "bio":["Underwriting and acquisitions. He is the one who stress-tests a "
            "deal before it becomes a project, works the MLS and the "
            "off-market side through agents and wholesalers, and runs the "
            "firm&rsquo;s back-end systems.",
            "He also handles capital raising and investor relations."]},
-   {"role":"Co-Founder","name":"Antonio Holmes","mark":"AH",
+   {"role":"Co-Founder","name":"Antonio Holmes",
+    "photo":"../../media/build-antonio.jpg",
+    "alt":"Antonio Holmes of Ark Development Group",
     "bio":["A Nashville native and a licensed real estate agent. He "
            "specializes in off-market acquisitions and creative financing, "
            "and sources most of what Ark builds on through direct outreach "
            "to agents and wholesalers.",
            "Middle Tennessee is the market he grew up in, and he works it "
            "that way."]},
-   {"role":"Co-Founder","name":"Daniel Nguyen","mark":"DN",
+   {"role":"Co-Founder","name":"Daniel Nguyen",
+    "photo":"../../media/build-danielnguyen.jpg",
+    "alt":"Daniel Nguyen of Ark Development Group",
     "bio":["Underwriting, financing and investor relations. He structures "
            "the capital stack on each project and secures the bank and "
            "private lending behind it.",
@@ -176,7 +182,9 @@ FIRMS = [
 
  "people_h": "The Partners",
  "people": [
-   {"role":"Managing Partner","name":"Caleb Gaw","mark":"CG",
+   {"role":"Managing Partner","name":"Caleb Gaw",
+    "photo":"../../media/build-caleb.jpg",
+    "alt":"Caleb Gaw of Lakeland Building Partners",
     "bio":["A third-generation Nashvillian. He started in new home "
            "construction as a licensed Realtor, learning how a house gets "
            "built and how a new home sells, then worked at Tressler &amp; "
