@@ -956,15 +956,16 @@ blockquote{
    cover crops vertically; each tile is framed on a different balance of sky and
    field so no two neighbors are identical. */
 
-/* On a tile with a photograph the badge and the facts are a reveal: they sit
-   over the picture and come up on hover. On a tile with no photograph there is
-   no price and no square footage to reveal, and the badge is the whole point
-   of the card, so they stay up. */
-.prop--pe .prop__status,.prop--pe .prop__more{opacity:1;transform:none}
-.prop--pe .prop__more{grid-template-rows:1fr}
-.prop--pe .prop__cta{color:var(--brass)}
-/* The badge and the call to action are up permanently here rather than on
-   hover, so they need the hover-strength scrim permanently too. */
+/* ONE BEHAVIOUR FOR EVERY TILE. Ryan, 24 Dec: the cards without a photograph
+   were holding their badge and their figures open while every other card
+   revealed them on hover, so a row of tiles read as two different components.
+
+   These tiles used to have nothing to reveal, which is what the rule was for:
+   no price, no square footage, and the badge was the whole of the card. That
+   has not been true for a while. 804 Wilson Pike and 706 Davis both carry a
+   price, a size and a bed and bath count now; the only thing they are still
+   missing is the picture. So the reveal is theirs too, and the Coming Soon
+   mark carries the tile until somebody hovers it. */
 /* ---- a card with no photograph yet ----
    Ryan, 13 Nov: take the photograph off these and put a faded colour behind
    the words instead. Ten cards shared one picture of a field and each showed a
