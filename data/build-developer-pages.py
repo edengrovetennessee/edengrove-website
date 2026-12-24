@@ -482,12 +482,37 @@ def band(f, bar):
 """
 
 
+# THE CARD PICTURE IS THE PROPERTY'S OWN HERO, read from properties.json
+# rather than written out here. Ryan, 24 Dec: 712 Clematis still said
+# "Photography to come" on Ark's page a day after it got its rendering.
+# That is the third time these cards have gone stale behind the property
+# pages, because the hero lived in two places and only one of them was ever
+# updated. Now there is one place. An entry may still set "img" by hand to
+# override, and a property with no hero still gets the honest frame.
+def _heroes():
+    import json
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "properties.json")
+    with open(p, encoding="utf-8") as fh:
+        return {x["slug"]: x.get("hero") for x in json.load(fh)["properties"]}
+
+HEROES = _heroes()
+
+
+def _card_img(w):
+    if w.get("img"):
+        return w["img"]
+    m = re.search(r'property/([^/]+)/', w.get("href", ""))
+    hero = HEROES.get(m.group(1)) if m else None
+    return f'../../media/{hero}' if hero else None
+
+
 def work_section(f):
     cards = []
     for w in f["work"]:
+        w = dict(w, img=_card_img(w))
         if w.get("img"):
             frame = (f'      <div class="sg-work__frame">\n'
-                     f'        <img src="{w["img"]}" alt="{w["alt"]}" loading="lazy" decoding="async">\n'
+                     f'        <img src="{w["img"]}" alt="{w.get("alt") or w["addr"].replace("<br>", ", ")}" loading="lazy" decoding="async">\n'
                      f'      </div>')
         else:
             frame = ('      <div class="sg-work__frame sg-work__frame--none">\n'
