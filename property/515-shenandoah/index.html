@@ -1033,6 +1033,14 @@ blockquote{
 .p-hl__row.p-hl__row--sq.p-hl__row--flip{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
 .p-hl__fig{margin:0;overflow:hidden;background:#1b1f19}
 /* doubled: .p-shot sets 4/3 and cover, and a lead is shown whole */
+/* A BARE IMG IN THE FIGURE HAS TO SIZE ITSELF TOO. Every generated page
+   carries .p-hl__fig img{width:100%}; this page, being hand built, had only
+   the .p-hl__lead rule below, so an image that lost its wrapper rendered at
+   natural size inside .p-hl__fig's overflow:hidden and was simply clipped.
+   That is exactly what happened on 24 Dec when this section was rewritten:
+   all four renderings showed a corner of themselves. The wrapper is back,
+   and this is the floor under it. */
+.p-hl__fig img{width:100%;height:auto;display:block}
 .p-hl__lead.p-hl__lead{aspect-ratio:auto;cursor:zoom-in}
 .p-hl__lead.p-hl__lead img{width:100%;height:auto;object-fit:contain}
 .p-hl__t{
@@ -1731,7 +1739,7 @@ blockquote{
   <div class="p-hl">
     <div class="p-hl__row p-hl__row--tall" id="hl-great-room">
       <figure class="p-hl__fig">
-        <img src="../../media/sh-liv-1.jpg" alt="Rendering: the great room, twenty-two feet to the white oak ceiling, with a fluted stone fireplace and floating shelves" loading="lazy" decoding="async">
+        <a class="p-shot p-hl__lead" href="../../media/sh-liv-1.jpg"><img src="../../media/sh-liv-1.jpg" alt="Rendering: the great room, twenty-two feet to the white oak ceiling, with a fluted stone fireplace and floating shelves" loading="lazy" decoding="async"></a>
       </figure>
       <div>
         <p class="p-hl__t">The great room</p>
@@ -1740,7 +1748,7 @@ blockquote{
     </div>
     <div class="p-hl__row p-hl__row--tall p-hl__row--flip" id="hl-kitchen">
       <figure class="p-hl__fig">
-        <img src="../../media/sh-kit-1.jpg" alt="Rendering: the kitchen, with a marble island, brass fittings and the Wolf range under a stone hood" loading="lazy" decoding="async">
+        <a class="p-shot p-hl__lead" href="../../media/sh-kit-1.jpg"><img src="../../media/sh-kit-1.jpg" alt="Rendering: the kitchen, with a marble island, brass fittings and the Wolf range under a stone hood" loading="lazy" decoding="async"></a>
       </figure>
       <div>
         <p class="p-hl__t">Kitchen and pantry</p>
@@ -1749,7 +1757,7 @@ blockquote{
     </div>
     <div class="p-hl__row p-hl__row--sq" id="hl-dining">
       <figure class="p-hl__fig">
-        <img src="../../media/sh-din-1.jpg" alt="Rendering: the dining room under a beamed white oak ceiling, open through to the kitchen" loading="lazy" decoding="async">
+        <a class="p-shot p-hl__lead" href="../../media/sh-din-1.jpg"><img src="../../media/sh-din-1.jpg" alt="Rendering: the dining room under a beamed white oak ceiling, open through to the kitchen" loading="lazy" decoding="async"></a>
       </figure>
       <div>
         <p class="p-hl__t">Dining</p>
@@ -1758,7 +1766,7 @@ blockquote{
     </div>
     <div class="p-hl__row p-hl__row--flip" id="hl-primary">
       <figure class="p-hl__fig">
-        <img src="../../media/sh-pri-1.jpg" alt="Rendering: the primary bedroom on the main level, vaulted in plaster, with its own fireplace" loading="lazy" decoding="async">
+        <a class="p-shot p-hl__lead" href="../../media/sh-pri-1.jpg"><img src="../../media/sh-pri-1.jpg" alt="Rendering: the primary bedroom on the main level, vaulted in plaster, with its own fireplace" loading="lazy" decoding="async"></a>
       </figure>
       <div>
         <p class="p-hl__t">The primary suite</p>
