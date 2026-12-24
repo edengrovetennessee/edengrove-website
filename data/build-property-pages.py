@@ -1536,8 +1536,13 @@ films.forEach(box => {
     # those are statuses in their own right, and a hero that prints two of
     # the site's four status words on one house contradicts itself. The
     # plate underneath already says which one it is.
-    hero_soon = ("" if _st in ("Active", "Private Exclusive")
-                 else '<span class="p-hero__soon">Coming Soon</span>\n      ')
+    # OFF MARKET JOINED THE LIST ON 24 DEC and was not added here, so
+    # 6636 Arno-Allisona printed "Coming Soon" over an "Off Market" plate:
+    # exactly the contradiction the rule above exists to prevent. The test
+    # is now which statuses the kicker is FOR rather than which it is not,
+    # so the next status added is silent instead of wrong.
+    hero_soon = ('<span class="p-hero__soon">Coming Soon</span>\n      '
+                 if _st == "Coming Soon" else "")
     # A resale is finished, so there is no build to register for.
     hero_cta  = ("Request Information"
                  if _st == "Active" or p.get("kind") == "resale"
