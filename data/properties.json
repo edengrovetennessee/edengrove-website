@@ -119,6 +119,123 @@
     },
     {
       "slug": "2495-deer-meadow",
+      "highlights": [
+        {
+          "img": "dm-great-room.jpg",
+          "title": "The great room",
+          "key": "great-room",
+          "alt": "The great room at 2495 Deer Meadow Ln, open to the kitchen under the timber trusses",
+          "text": "Heavy timber trusses on black plates, a loft running above, and nothing between the seating and the kitchen. Glass on two sides, so the room changes with the hour rather than with the lamps."
+        },
+        {
+          "img": "dm-kitchen.jpg",
+          "title": "The kitchen",
+          "key": "kitchen",
+          "alt": "The kitchen at 2495 Deer Meadow Ln, white oak with a stone island",
+          "text": "White oak to the ceiling, a stone island long enough to seat four, and brass at the taps. Open shelves either side of the hood, with the range set into the run rather than given a wall of its own."
+        },
+        {
+          "img": "dm-bunk.jpg",
+          "title": "The bunk room",
+          "key": "bunk",
+          "alt": "The bunk room at 2495 Deer Meadow Ln, with its built-in beds and desks",
+          "text": "Four built-in beds in oak, each with its own light and rail, and a pair of desks under the window. A room drawn for children who bring friends."
+        },
+        {
+          "img": "dm-media.jpg",
+          "title": "The media room",
+          "key": "media",
+          "alt": "The media room at 2495 Deer Meadow Ln, under the gable at dusk",
+          "text": "Under the gable with the trusses lit from below, curtains on three sides and seating deep enough to lose an evening in."
+        }
+      ],
+      "gallery_one": true,
+      "gallery_note": "The exteriors are photographed. The interiors are renderings.",
+      "gallery": [
+        {
+          "room": "All Renderings",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "dm-aerial-wide.jpg",
+                  "2495 Deer Meadow Ln: the house, the drive and the fence line from the air at dusk"
+                ],
+                [
+                  "dm-aerial.jpg",
+                  "2495 Deer Meadow Ln: the terrace and the lit drive from above"
+                ],
+                [
+                  "dm-day.jpg",
+                  "2495 Deer Meadow Ln: the cedar elevation in daylight"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "dm-great-room.jpg",
+                  "2495 Deer Meadow Ln: the great room under the timber trusses, open to the kitchen"
+                ],
+                [
+                  "dm-great-room-2.jpg",
+                  "2495 Deer Meadow Ln: the great room from the cane chairs, looking to the terrace"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "dm-kitchen.jpg",
+                  "2495 Deer Meadow Ln: the kitchen in white oak, with the stone island and range"
+                ],
+                [
+                  "dm-mudroom.jpg",
+                  "2495 Deer Meadow Ln: the mudroom, slatted oak with a bench and hooks"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "dm-bath.jpg",
+                  "2495 Deer Meadow Ln: the primary bath, with its fluted oak vanities and soaking tub"
+                ],
+                [
+                  "dm-bunk.jpg",
+                  "2495 Deer Meadow Ln: the bunk room, with its built-in beds and desks"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "dm-office.jpg",
+                  "2495 Deer Meadow Ln: the office, walled in oak shelving"
+                ],
+                [
+                  "dm-billiards.jpg",
+                  "2495 Deer Meadow Ln: the billiards room under the restored gable"
+                ]
+              ]
+            },
+            {
+              "shape": "wide",
+              "shots": [
+                [
+                  "dm-media.jpg",
+                  "2495 Deer Meadow Ln: the media room under the gable at dusk"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
       "films": [
         {
           "stem": "dm-exterior",
@@ -152,41 +269,11 @@
       "film_cap": null,
       "garage": "3 Car",
       "completion": "2027",
-      "gallery_note": null,
       "focus": null,
       "film_note": null,
       "sqft_exact": null,
       "story": null,
       "film": null,
-      "gallery": [
-        {
-          "room": "The Property",
-          "rows": [
-            {
-              "shape": null,
-              "shots": [
-                [
-                  "dm-aerial-wide.jpg",
-                  "2495 Deer Meadow Ln: the house, the drive and the fence line from the air at dusk"
-                ]
-              ]
-            },
-            {
-              "shape": null,
-              "shots": [
-                [
-                  "dm-aerial.jpg",
-                  "2495 Deer Meadow Ln: the terrace and the lit drive from above"
-                ],
-                [
-                  "dm-day.jpg",
-                  "2495 Deer Meadow Ln: the cedar elevation in daylight"
-                ]
-              ]
-            }
-          ]
-        }
-      ],
       "features": null,
       "team": [
         {
