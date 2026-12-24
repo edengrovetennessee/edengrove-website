@@ -82,16 +82,19 @@ def head_for(p, head):
     st = (p.get("status") or "").strip()
     LEAD  = {"Private Exclusive": "a Private Exclusive coming to",
              "Coming Soon":       "coming soon to",
+             "Off Market":        "offered quietly in",
              "Active":            "now on the market in"}
     PHASE = {"Private Exclusive": "a Private Exclusive",
              "Coming Soon":       "coming soon",
+             "Off Market":        "offered quietly",
              "Active":            "now on the market"}
     lead  = LEAD.get(st,  "a Private Exclusive coming to")
     phase = PHASE.get(st, "a Private Exclusive")
     desc = (f'{p["address"]} &mdash; {lead} '
             f'{p["town"]}.' if p["town"] else
             f'{p["address"]} &mdash; {phase}. Register interest.')
-    kind = {"new": "New construction", "resale": "A resale"}.get(p.get("kind") or "", "A property")
+    kind = {"new": "New construction", "resale": "A resale",
+            "land": "Land"}.get(p.get("kind") or "", "A property")
     where = f' in {p["town"]}' if p["town"] else ""
     desc_plain = (f'{kind}{where} at {p["address"]}, {phase} with '
                   f'Eden Grove at Compass. Follow the build or register interest.')
@@ -329,6 +332,43 @@ VEIL_CSS = '''<style>
    closing band or the inquiry comes next. */
 .p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+
+/* ---- the parcels, for a land listing ----
+   The same furniture as the facts table: a label, a figure, a rule. Two
+   wide cards rather than four narrow ones, because two is the whole choice
+   and crowding them would make it look like a specification. */
+.p-parcels{
+  max-width:60rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:clamp(1.2rem,2.6vw,2.2rem);
+}
+.p-parcels--2{max-width:48rem;grid-template-columns:repeat(2,1fr)}
+@media (max-width:620px){ .p-parcels,.p-parcels--2{grid-template-columns:1fr} }
+.p-parcel{
+  border:1px solid var(--line);padding:clamp(1.6rem,3.4vw,2.4rem);
+  text-align:center;
+}
+.p-parcel__n{
+  margin:0;font-family:var(--ui);font-weight:300;
+  font-size:.6rem;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+  color:var(--t3);
+}
+.p-parcel__a{
+  margin:clamp(1rem,2.2vh,1.4rem) 0 0;
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(1.6rem,1.3rem + 1.1vw,2.3rem);line-height:1;color:var(--t1);
+}
+.p-parcel__p{
+  margin:.9rem 0 0;padding-top:.9rem;border-top:1px solid var(--line);
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.72rem,.68rem + .2vw,.86rem);
+  letter-spacing:.18em;text-indent:.18em;color:var(--t2);
+}
+.p-parcel__note{margin:.7rem 0 0;font-size:.78rem;color:var(--t3);line-height:1.6}
+.p-parcel__foot{
+  margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;font-weight:300;
+  font-size:.78rem;letter-spacing:.14em;color:var(--t3);text-align:center;
+}
 /* A lead card with no photograph. .p-build--solo is a two column grid and
    it lives in the donor page's style block, not here, so this variant has
    to ship from the generator's own CSS or it never reaches a page: the same
@@ -672,11 +712,19 @@ FACTS = [("Status","status"),("Price","price"),("Square Feet","sqft"),
          ("Bedrooms","beds"),("Bathrooms","baths"),("Garage","garage"),
          ("Acreage","acres"),("MLS","mls"),("Completion","completion")]
 
+# A PIECE OF LAND HAS NO BEDROOMS. The default list prints a rule for every
+# fact a page has not got, which is right for a house and absurd for a lot:
+# it would say we do not know how many bathrooms the field has. Ryan,
+# 24 Dec, for 6636 Arno-Allisona.
+LAND_FACTS = [("Status","status"),("Price","price"),("Acreage","acres"),
+              ("Parcels","parcels"),("County","county"),("Zoning","zoning"),
+              ("Utilities","utilities"),("MLS","mls")]
+
 def facts_block(p):
     rows = []
     # A resale is finished. Same key, same row, a label that tells the truth.
     labels = {"completion": "Year Built"} if p.get("kind") == "resale" else {}
-    for label, key in FACTS:
+    for label, key in (LAND_FACTS if p.get("kind") == "land" else FACTS):
         label = labels.get(key, label)
         v = p.get(key)
         if v:
@@ -998,6 +1046,35 @@ def page(p, agents, head, bar, tail):
             '  <div class="p-hl">\n'
             + _rows +
             '\n  </div>\n</section>\n')
+    # --- the parcels ------------------------------------------------------
+    # Ryan, 24 Dec: on a land listing the thing a buyer is deciding is WHICH
+    # PIECE, so it gets its own section rather than a line in the facts. Each
+    # parcel sells on its own; he was asked and said they do not go together,
+    # so the note says so rather than leaving somebody to ask.
+    parcels = ""
+    if p.get("parcels_list"):
+        _ps = p["parcels_list"]
+        _cards = "\n".join(
+            f'    <div class="p-parcel">\n'
+            f'      <p class="p-parcel__n">{esc(x["name"])}</p>\n'
+            f'      <p class="p-parcel__a">{esc(x["acres"])}</p>\n'
+            f'      <p class="p-parcel__p">{esc(x["price"])}</p>'
+            + (f'\n      <p class="p-parcel__note">{esc(x["note"])}</p>' if x.get("note") else "")
+            + '\n    </div>' for x in _ps)
+        _note = (f'\n  <div class="p-lede">\n    <p class="p-parcel__foot">'
+                 f'{esc(p["parcels_note"])}</p>\n  </div>' if p.get("parcels_note") else "")
+        _mod = " p-parcels--2" if len(_ps) == 2 else ""
+        parcels = f'''
+<!-- =============================== THE PARCELS ============================
+     What a buyer is actually choosing between. From data/properties.json. -->
+<section class="p-sec p-sec--tight" aria-labelledby="parcel-h">
+  <h2 class="p-eyebrow" id="parcel-h">The Parcels</h2>
+  <div class="p-parcels{_mod}">
+{_cards}
+  </div>{_note}
+</section>
+'''
+
     # --- the floor plan ---------------------------------------------------
     # The drawings are ours to lay out; the architect's complete sheet is
     # what they link to. See _plan4 in the history for why.
@@ -1079,13 +1156,15 @@ def page(p, agents, head, bar, tail):
                              f'{body_rows}\n  </div>')
         # Photographs of a finished house are not renderings.
         note = p.get("gallery_note") or (
-            "" if p.get("kind") == "resale" else "Renderings")
+            "" if p.get("kind") in ("resale", "land") else "Renderings")
         note_html = (f'  <div class="p-lede">\n'
                      f'    <p class="p-gal__note">{esc(note)}</p>\n'
                      f'  </div>\n\n') if note else ""
         if p.get("gallery_one"):
+            # Land is photographed, not rendered, the same as a resale.
             _head = (p["gallery_one"] if isinstance(p["gallery_one"], str)
-                     else "All Photographs" if p.get("kind") == "resale"
+                     else "All Photographs"
+                     if p.get("kind") in ("resale", "land")
                      else "All Renderings")
             rooms_html = (f'  <div class="p-gal">\n'
                           f'    <div class="p-gal__head"><span>{esc(_head)}</span><i></i></div>\n'
@@ -1552,6 +1631,7 @@ films.forEach(box => {
 </section>
 ''') if _cols else ""
 
+    _res_h = "The Land" if p.get("kind") == "land" else "The Residence"
     body = f'''<body>
 
 <!-- ==========================================================================
@@ -1578,9 +1658,9 @@ films.forEach(box => {
   </div>
 </section>
 
-<!-- ============================== THE RESIDENCE =========================== -->
+<!-- ============================== {_res_h.upper()} =========================== -->
 <section class="p-sec" aria-labelledby="res-h">
-  <h2 class="p-eyebrow" id="res-h">The Residence</h2>
+  <h2 class="p-eyebrow" id="res-h">{_res_h}</h2>
   <div class="p-story">
     <p>{story}</p>{story_note}
   </div>
@@ -1590,7 +1670,7 @@ films.forEach(box => {
 {facts_block(p)}
   </dl>
 </section>
-{film}{hl}{plan}{gal}{builder}{loc}{close}
+{parcels}{film}{hl}{plan}{gal}{builder}{loc}{close}
 <!-- ================================ INQUIRE =============================== -->
 <section class="p-sec p-sec--tight" id="inquire" aria-labelledby="enq-h">
   <h2 class="p-eyebrow" id="enq-h">Inquiries</h2>

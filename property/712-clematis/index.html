@@ -1590,6 +1590,43 @@ blockquote{
    closing band or the inquiry comes next. */
 .p-sec.p-sec--tight.p-sec--build{padding-bottom:clamp(6rem,13vh,9.5rem)}
 .p-build__grid--1{max-width:19rem;grid-template-columns:1fr}
+
+/* ---- the parcels, for a land listing ----
+   The same furniture as the facts table: a label, a figure, a rule. Two
+   wide cards rather than four narrow ones, because two is the whole choice
+   and crowding them would make it look like a specification. */
+.p-parcels{
+  max-width:60rem;margin:clamp(2.5rem,6vh,4rem) auto 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));
+  gap:clamp(1.2rem,2.6vw,2.2rem);
+}
+.p-parcels--2{max-width:48rem;grid-template-columns:repeat(2,1fr)}
+@media (max-width:620px){ .p-parcels,.p-parcels--2{grid-template-columns:1fr} }
+.p-parcel{
+  border:1px solid var(--line);padding:clamp(1.6rem,3.4vw,2.4rem);
+  text-align:center;
+}
+.p-parcel__n{
+  margin:0;font-family:var(--ui);font-weight:300;
+  font-size:.6rem;letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;
+  color:var(--t3);
+}
+.p-parcel__a{
+  margin:clamp(1rem,2.2vh,1.4rem) 0 0;
+  font-family:var(--disp);font-weight:300;
+  font-size:clamp(1.6rem,1.3rem + 1.1vw,2.3rem);line-height:1;color:var(--t1);
+}
+.p-parcel__p{
+  margin:.9rem 0 0;padding-top:.9rem;border-top:1px solid var(--line);
+  font-family:var(--ui);font-weight:300;
+  font-size:clamp(.72rem,.68rem + .2vw,.86rem);
+  letter-spacing:.18em;text-indent:.18em;color:var(--t2);
+}
+.p-parcel__note{margin:.7rem 0 0;font-size:.78rem;color:var(--t3);line-height:1.6}
+.p-parcel__foot{
+  margin:clamp(1.6rem,3.4vh,2.2rem) auto 0;font-weight:300;
+  font-size:.78rem;letter-spacing:.14em;color:var(--t3);text-align:center;
+}
 /* A lead card with no photograph. .p-build--solo is a two column grid and
    it lives in the donor page's style block, not here, so this variant has
    to ship from the generator's own CSS or it never reaches a page: the same

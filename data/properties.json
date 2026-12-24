@@ -731,7 +731,7 @@
           "bio": [
             "At Guy Land Residential we are more than just designers, we are visionaries. With a passion for crafting unique, custom homes, our team combines innovation and timeless design to bring your dreams to life. We specialize in creating homes that reflect your individuality, blending classical charm with contemporary functionality.",
             "The company is dedicated to the design and development of exceptional custom home plans. By consistently studying the custom and speculative home market, we are confident in our ability to produce plans of unsurpassed value and style. Setting the standards for tomorrow's home styles, we continue to push the standards higher in custom home design.",
-            "\u201cRuthless commitment to doing it right.\u201d"
+            "“Ruthless commitment to doing it right.”"
           ]
         },
         {
@@ -743,8 +743,7 @@
             "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
             "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
             "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
-          ],
-          "alt": "Kathryn Zelenik of KZ Designs"
+          ]
         },
         {
           "role": "Landscape Architecture",
@@ -1327,7 +1326,10 @@
       "acres": 1.79,
       "mls": null,
       "builder": null,
-      "agent": ["blake", "joe"],
+      "agent": [
+        "blake",
+        "joe"
+      ],
       "hero": null,
       "veil": true,
       "follow": true,
@@ -1415,7 +1417,10 @@
       "acres": 1.01,
       "mls": null,
       "builder": null,
-      "agent": ["blake", "joe"],
+      "agent": [
+        "blake",
+        "joe"
+      ],
       "hero": "car-hero.jpg",
       "veil": false,
       "follow": true,
@@ -1432,6 +1437,16 @@
       "gallery": null,
       "features": null,
       "team": [
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -1461,8 +1476,7 @@
             "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
             "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
             "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
-          ],
-          "alt": "Kathryn Zelenik of KZ Designs"
+          ]
         }
       ]
     },
@@ -1484,7 +1498,10 @@
       "acres": 1.03,
       "mls": null,
       "builder": null,
-      "agent": ["blake", "joe"],
+      "agent": [
+        "blake",
+        "joe"
+      ],
       "hero": "bw-hero.jpg",
       "veil": false,
       "follow": true,
@@ -1498,6 +1515,16 @@
       "gallery": null,
       "features": null,
       "team": [
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
+        },
         {
           "role": "Builder",
           "name": "PW Estates",
@@ -1527,8 +1554,7 @@
             "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
             "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
             "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
-          ],
-          "alt": "Kathryn Zelenik of KZ Designs"
+          ]
         }
       ]
     },
@@ -1547,7 +1573,10 @@
       "acres": 1.07,
       "mls": null,
       "builder": null,
-      "agent": ["blake", "joe"],
+      "agent": [
+        "blake",
+        "joe"
+      ],
       "hero": "lv-hero.jpg",
       "veil": false,
       "follow": true,
@@ -1564,6 +1593,16 @@
       "gallery": null,
       "features": null,
       "team": [
+        {
+          "role": "Developer",
+          "name": "Shepherd Group Development",
+          "photo": "partner-blake.jpg",
+          "alt": "Blake Barker, founder of Shepherd Group Development",
+          "bio": [
+            "Shepherd Group is Blake Barker's development company, founded to build a fully integrated real estate business rooted in purpose: one that serves people, fosters community, and creates lasting value through thoughtful development and service.",
+            "Blake is a co-founder of Eden Grove and holds a Master's in Real Estate Development from Auburn University. Shepherd Group develops across Greater Nashville and South Central Kentucky."
+          ]
+        },
         {
           "role": "Builder",
           "name": "Hyde Construction"
@@ -1587,8 +1626,7 @@
             "Born with an eye for creative vision, Kathryn Zelenik always knew that a career in design was her calling. Growing up around her mother's interior design firm in Nashville, she developed a deep appreciation for the artistry and impact of well-designed spaces from an early age. She carried that through school, earning an undergraduate degree in Interior Design with a minor in International Studies from the CIDA-accredited program at Auburn University.",
             "Over the past decade she has built a career rooted in bringing thoughtful, beautifully balanced homes to life. Her personal style is best described as transitional, blending classic foundations with fresh, globally inspired elements from her experiences abroad. Imaginative, hardworking and decisive, she is unafraid to mix unexpected color palettes or pair different styles to create spaces that are both expressive and livable. Her favorite part of the process is seeing her imagination and sketches come to life in her clients' homes, spaces that are as functional as they are beautiful.",
             "Recipient of the Rising Star Award at the Nashville Design Collective Design Awards, 2025."
-          ],
-          "alt": "Kathryn Zelenik of KZ Designs"
+          ]
         }
       ]
     },
@@ -2122,6 +2160,85 @@
           ]
         }
       ]
+    },
+    {
+      "slug": "6636-arno-allisona",
+      "address": "6636 Arno-Allisona Rd",
+      "town": "College Grove",
+      "state": "TN",
+      "zip": "37046",
+      "hood": "College Grove",
+      "status": "Off Market",
+      "kind": "land",
+      "price": "$1,000,000 per parcel",
+      "sqft": null,
+      "beds": null,
+      "baths": null,
+      "garage": null,
+      "acres": "7.5 per parcel, 15 in all",
+      "parcels": "Two, sold separately",
+      "county": "Williamson",
+      "zoning": null,
+      "utilities": null,
+      "mls": null,
+      "completion": null,
+      "agent": [
+        "blake",
+        "jack"
+      ],
+      "follow": false,
+      "hero": "arno-hero.jpg",
+      "veil": false,
+      "focus": null,
+      "builder": null,
+      "team": null,
+      "film": null,
+      "film_cap": null,
+      "film_note": null,
+      "gallery": [
+        {
+          "room": "The Land",
+          "rows": [
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "arno-aerial-wide.jpg",
+                  "6636 Arno-Allisona Rd: the whole of the land from the air, with College Grove beyond"
+                ],
+                [
+                  "arno-aerial.jpg",
+                  "6636 Arno-Allisona Rd: the field and the neighbouring places from the north"
+                ],
+                [
+                  "arno-field.jpg",
+                  "6636 Arno-Allisona Rd: the hay cut and baled, looking down the length of the field"
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "gallery_note": "Photographed in autumn, with the hay cut.",
+      "gallery_one": true,
+      "highlights": null,
+      "features": null,
+      "sqft_exact": null,
+      "story_note": null,
+      "parcels_list": [
+        {
+          "name": "Parcel One",
+          "acres": "7.5 acres",
+          "price": "$1,000,000"
+        },
+        {
+          "name": "Parcel Two",
+          "acres": "7.5 acres",
+          "price": "$1,000,000"
+        }
+      ],
+      "parcels_note": "Each parcel is sold on its own.",
+      "story": "Fifteen acres on Arno-Allisona Road in College Grove, divided into two parcels of seven and a half acres. Each is sold on its own at one million dollars.\n\nCollege Grove sits in southern Williamson County, and what is left there at this size is mostly not for sale. Land here is held rather than traded, which is why a parcel comes up quietly and goes the same way.\n\nOff market. Ask Blake or Jack where it stands."
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."
