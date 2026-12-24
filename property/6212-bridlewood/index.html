@@ -2010,6 +2010,32 @@ blockquote{
   </dl>
 </section>
 
+<!-- ================================== FILM ================================
+     Self hosted. The sources are in media/ and a poster beside each;
+     nothing is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm1" playsinline preload="none"
+             poster="../../media/bw6212-film-poster.jpg"
+             aria-label="Watch the Lot Film &mdash; 6212 Bridlewood Ln">
+        <source src="../../media/bw6212-film.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" type="button"
+              aria-label="Watch the Lot Film &mdash; 6212 Bridlewood Ln">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      Watch the Lot Film
+    </button>
+    <p class="p-film__note">Flown over the lot in late autumn, before the house goes up.</p>
+  </div>
+</section>
+
 <!-- ============================ BEHIND THE BUILD ========================== -->
 <section class="p-sec p-sec--tight p-sec--build" aria-labelledby="build-h">
   <h2 class="p-eyebrow" id="build-h">Behind the Build</h2>
@@ -2384,6 +2410,31 @@ addEventListener("keydown", e => {
     open.querySelector(".nav__link").setAttribute("aria-expanded", false);
     open.querySelector(".nav__link").focus();
   } else if (document.body.classList.contains("menu-open")) closeMenu();
+});
+</script>
+
+<script>
+/* The film. The frame holds a poster and a single mark until it is asked
+   for; the first press is what hands the browser its own controls and
+   starts the file downloading. Two ways in, the mark and the line of
+   words, because a bare circle is not a control to everybody. Every
+   frame on the page is wired, because a page may carry more than one,
+   and starting one stops the others. */
+const films = [...document.querySelectorAll(".p-film")];
+films.forEach(box => {
+  const v = box.querySelector("video");
+  const b = box.querySelector(".p-film__play");
+  const c = box.querySelector(".p-film__cap");
+  if (!v || !b) return;
+  const go = () => { b.hidden = true; v.controls = true; v.play(); };
+  b.addEventListener("click", go);
+  if (c) c.addEventListener("click", go);
+  /* One at a time. A page may hold an exterior film and an interior one,
+     and two soundtracks over each other is nobody's idea of a tour. */
+  v.addEventListener("play", () => films.forEach(o => {
+    const w = o.querySelector("video");
+    if (w && w !== v && !w.paused) w.pause();
+  }));
 });
 </script>
 
