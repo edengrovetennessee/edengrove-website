@@ -1234,6 +1234,11 @@ blockquote{
 }
 
 .tl__week{position:relative}
+/* Only the next unsent week is shown; the ones behind it wait their turn.
+   Stated rather than relied on: [hidden] is display:none by default, but a
+   display on .tl__week added later would silently beat it and put three
+   unsent weeks back on a public page. */
+.tl__week[hidden]{display:none}
 .tl__week + .tl__week{margin-top:clamp(2.4rem,5.5vh,3.8rem)}
 
 /* ---- the node on the line ---- */
@@ -2108,7 +2113,7 @@ blockquote{
       </div>
     </article>
 
-    <article class="tl__week tl__week--soon" aria-labelledby="w-kit">
+    <article class="tl__week tl__week--soon" hidden aria-labelledby="w-kit">
       <p class="tl__mark"><i class="tl__dot" aria-hidden="true"></i></p>
       <div class="tl__card">
         <p class="tl__status">Coming soon</p>
@@ -2607,7 +2612,7 @@ if (film && YT_ID) {
   if (!weeks.length) return;
 
   var today = new Date(); today.setHours(12, 0, 0, 0);
-  var pending = [];
+  var pending = [];   /* unsent, in page order; only the first is shown */
 
   weeks.forEach(function (w) {
     var sent = w.getAttribute("data-sent") ? day(w.getAttribute("data-sent")) : null;
@@ -2653,8 +2658,22 @@ if (film && YT_ID) {
       date.textContent = when || "";
       if (when) { date.removeAttribute("hidden"); } else { date.setAttribute("hidden", ""); }
     }
-    if (!sent && title) { pending.push({ name: title.textContent.trim(), due: due }); }
+    if (!sent && title) { pending.push({ el: w, name: title.textContent.trim(), due: due }); }
   });
+
+  /* ⚠ ONE UPCOMING WEEK, AND NO MORE. Ryan, 26 Dec: "it should only be the
+     one that's upcoming next that we put out."
+
+     The weeks behind it stay in the markup and are hidden, rather than being
+     deleted -- so when the next one goes out and gets its data-sent, the one
+     after it appears by itself with nobody editing this file. Deleting them
+     would mean rewriting the page every time an email is sent, which is the
+     habit the whole of this script exists to end. */
+  pending.forEach(function (p, i) {
+    if (i === 0) p.el.removeAttribute("hidden");
+    else p.el.setAttribute("hidden", "");
+  });
+  pending = pending.slice(0, 1);
 
   /* The list beside the sign-up is read off the timeline rather than kept
      alongside it, so the two halves of the page cannot disagree again. */
