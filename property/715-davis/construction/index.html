@@ -1883,9 +1883,8 @@ blockquote{
          while the house is going up, and nothing else.</p>
 
       <ul class="tl__next">
-        <li><b>16 Nov</b> Meet Liebo Builders</li>
-        <li><b>23 Nov</b> The Exteriors</li>
-        <li><b>30 Nov</b> The Kitchen</li>
+        <li>The Exteriors</li>
+        <li>The Kitchen</li>
       </ul>
 
       <form class="tl__form" id="followForm" novalidate>
@@ -1931,11 +1930,28 @@ blockquote{
      order they were sent, then the next send with the light on it, then the
      weeks that are booked but not written.
 
-     TO PUBLISH A WEEK, two edits:
-       1. paste a filled-in PUBLISHED WEEK directly ABOVE the week that
-          currently has tl__week--live on it;
-       2. move  tl__week--live / tl__dot--live / tl__status--live  on to the
-          next week down, and change its status line to "Upcoming".
+     TO PUBLISH A WEEK, one edit: paste a filled-in PUBLISHED WEEK above the
+     weeks that have not gone yet, and give its <article> a data-sent of the
+     date it actually went, as data-sent="2026-12-16".
+
+     NOTHING ELSE MOVES. No class is dragged from one week to the next and no
+     status line is retyped. Every status, every "Week of" line, the light on
+     the dot, and the what-is-coming list beside the sign-up are all worked
+     out at load time from two attributes on the <article>:
+
+       data-sent="YYYY-MM-DD"   it went out, on this date
+       data-due="YYYY-MM-DD"    it is meant to go out on this date
+
+     A week with neither reads "Coming soon" and shows no date, which is also
+     what a data-due that has come and gone falls back to. That case is the
+     reason this exists: three weeks sat on this page reading "Scheduled -
+     Week of 23 November" a month after the fact, because the words were typed
+     in by hand and nothing on the page knew what day it was.
+
+     The HTML ships with today's answer already written into it, so the page
+     is correct with JavaScript switched off, and the script only has to keep
+     it correct as time passes.
+
      The sign-up no longer moves with it: it lives beside the film at the
      top of the page.
 
@@ -2013,7 +2029,7 @@ blockquote{
   <div class="tl">
 
     <!-- ------------------------------ PUBLISHED ------------------------ -->
-    <article class="tl__week" aria-labelledby="w-intro">
+    <article class="tl__week" data-sent="2026-10-29" aria-labelledby="w-intro">
       <p class="tl__mark"><i class="tl__dot" aria-hidden="true"></i></p>
       <div class="tl__card">
         <p class="tl__status">Sent 29 October</p>
@@ -2038,11 +2054,11 @@ blockquote{
     </article>
 
     <!-- ------------------------------ UPCOMING ------------------------- -->
-    <article class="tl__week tl__week--live" aria-labelledby="w-liebo">
-      <p class="tl__mark"><i class="tl__dot tl__dot--live" aria-hidden="true"><i class="tl__ring"></i></i></p>
+    <article class="tl__week" data-sent="2026-12-16" aria-labelledby="w-liebo">
+      <p class="tl__mark"><i class="tl__dot" aria-hidden="true"></i></p>
       <div class="tl__card">
-        <p class="tl__status tl__status--live">Upcoming &middot; sends Monday</p>
-        <p class="tl__date">Week of 16 November 2026</p>
+        <p class="tl__status">Sent 16 December</p>
+        <p class="tl__date">Week of 14 December 2026</p>
         <h3 class="tl__title" id="w-liebo">Meet Liebo Builders</h3>
         <div class="tl__body">
           <p>This one is about who is building the house. Joe Liebowitz
@@ -2070,8 +2086,8 @@ blockquote{
     <article class="tl__week tl__week--soon" aria-labelledby="w-ext">
       <p class="tl__mark"><i class="tl__dot" aria-hidden="true"></i></p>
       <div class="tl__card">
-        <p class="tl__status">Scheduled</p>
-        <p class="tl__date">Week of 23 November 2026</p>
+        <p class="tl__status">Coming soon</p>
+        <p class="tl__date" hidden></p>
         <h3 class="tl__title" id="w-ext">The Exteriors</h3>
         <div class="tl__body">
           <p>Pool, front elevation and the materials the house is wearing.
@@ -2094,8 +2110,8 @@ blockquote{
     <article class="tl__week tl__week--soon" aria-labelledby="w-kit">
       <p class="tl__mark"><i class="tl__dot" aria-hidden="true"></i></p>
       <div class="tl__card">
-        <p class="tl__status">Scheduled</p>
-        <p class="tl__date">Week of 30 November 2026</p>
+        <p class="tl__status">Coming soon</p>
+        <p class="tl__date" hidden></p>
         <h3 class="tl__title" id="w-kit">The Kitchen</h3>
         <div class="tl__body">
           <p>The first room taken on its own. The rendering beside where it
@@ -2547,6 +2563,118 @@ if (film && YT_ID) {
   document.getElementById("filmPlay").addEventListener("click", openFilm);
   document.getElementById("filmCap").addEventListener("click", openFilm);
 }
+</script>
+
+<script>
+/* ---- the timeline dates itself -------------------------------------------
+   tl__week dating. Each <article class="tl__week"> carries one of:
+
+     data-sent="YYYY-MM-DD"   it went out, on this date
+     data-due="YYYY-MM-DD"    it is meant to go out on this date
+
+   and everything on screen follows from that - the status line, the "Week of"
+   line, the light on the dot, and the what-is-coming list beside the sign-up.
+
+   WHY. These were typed in by hand, so the page could not tell that a week
+   reading "Scheduled - Week of 23 November" had been saying it for a month.
+   A date the page can compare against today cannot drift; a sentence can.
+
+   The markup already holds the right answer for the day it was written, so
+   this never has to run for the page to be correct. It only keeps it correct
+   as time passes. Nothing here fetches anything. */
+(function () {
+  var MONTHS = ["January","February","March","April","May","June","July",
+                "August","September","October","November","December"];
+  var DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var SOON = 7 * 864e5;   /* inside a week it is "upcoming", beyond it "scheduled" */
+
+  /* Noon, so no timezone offset can roll a date onto the day either side. */
+  function day(str) {
+    var p = String(str).split("-");
+    var d = new Date(+p[0], +p[1] - 1, +p[2], 12, 0, 0, 0);
+    return isFinite(d) && p.length === 3 ? d : null;
+  }
+  function monday(d) {
+    var x = new Date(d);
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x;
+  }
+  function human(d) { return d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function weekOf(d) { var m = monday(d); return "Week of " + human(m) + " " + m.getFullYear(); }
+
+  var weeks = [].slice.call(document.querySelectorAll(".tl__week"));
+  if (!weeks.length) return;
+
+  var today = new Date(); today.setHours(12, 0, 0, 0);
+  var pending = [];
+
+  weeks.forEach(function (w) {
+    var sent = w.getAttribute("data-sent") ? day(w.getAttribute("data-sent")) : null;
+    var due  = w.getAttribute("data-due")  ? day(w.getAttribute("data-due"))  : null;
+    var status = w.querySelector(".tl__status");
+    var date   = w.querySelector(".tl__date");
+    var dot    = w.querySelector(".tl__dot");
+    var title  = w.querySelector(".tl__title");
+    if (!status) return;
+
+    var live = false, text, when = null;
+
+    if (sent) {
+      text = "Sent " + human(sent);
+      when = weekOf(sent);
+    } else if (due && due - today > SOON) {
+      text = "Scheduled";
+      when = weekOf(due);
+    } else if (due && due >= today) {
+      text = "Upcoming \u00b7 sends " + DAYS[due.getDay()];
+      when = weekOf(due);
+      live = true;
+    } else {
+      /* Past its date and still not sent, or never dated. Keep the promise,
+         drop the date that stopped being true - a public page should not
+         announce that we are late, and must not claim a day that has gone. */
+      text = "Coming soon";
+    }
+
+    status.textContent = text;
+    status.classList.toggle("tl__status--live", live);
+    w.classList.toggle("tl__week--live", live);
+    w.classList.toggle("tl__week--soon", !sent && !live);
+
+    if (dot) {
+      dot.classList.toggle("tl__dot--live", live);
+      var ring = dot.querySelector(".tl__ring");
+      if (live && !ring) { ring = document.createElement("i");
+                           ring.className = "tl__ring"; dot.appendChild(ring); }
+      if (!live && ring) { ring.parentNode.removeChild(ring); }
+    }
+    if (date) {
+      date.textContent = when || "";
+      if (when) { date.removeAttribute("hidden"); } else { date.setAttribute("hidden", ""); }
+    }
+    if (!sent && title) { pending.push({ name: title.textContent.trim(), due: due }); }
+  });
+
+  /* The list beside the sign-up is read off the timeline rather than kept
+     alongside it, so the two halves of the page cannot disagree again. */
+  var next = document.querySelector(".tl__next");
+  if (!next) return;
+  if (!pending.length) { next.setAttribute("hidden", ""); return; }
+  next.removeAttribute("hidden");
+  while (next.firstChild) { next.removeChild(next.firstChild); }
+  pending.forEach(function (p) {
+    var li = document.createElement("li");
+    if (p.due && p.due >= today) {
+      var b = document.createElement("b");
+      b.textContent = p.due.getDate() + " " + MONTHS[p.due.getMonth()].slice(0, 3);
+      li.appendChild(b);
+      li.appendChild(document.createTextNode(" " + p.name));
+    } else {
+      li.textContent = p.name;
+    }
+    next.appendChild(li);
+  });
+})();
 </script>
 </body>
 </html>
