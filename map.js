@@ -222,6 +222,8 @@
       a.setAttribute("aria-label",
         p.kind === "listing"
           ? (many ? `${p.label}, ${p.count} listings` : `${p.label}, Eden Grove listing`)
+          : p.kind === "sold"
+          ? `${p.label}, sold by Eden Grove`
           : `${p.label}, ${p.kind === "community" ? "luxury community" : "neighborhood"}`);
 
       // Three marks, each saying what the thing is: a pin is a place, a
@@ -231,6 +233,12 @@
         neighborhood: ["#eg-area", "0 0 24 24",      "center"],
         community:    ["#eg-comm", "0 0 24 24",      "center"],
         listing:      ["#eg-tree", "0 0 2536 1788",  "bottom"],
+        // The same tree, deliberately. Ryan: "you know how we have the map
+        // for our listings with the gold trees. we should have that for past
+        // transactions." Nothing tells the two marks apart because nothing
+        // has to -- a page is all listings or all past sales, and the page
+        // says which.
+        sold:         ["#eg-tree", "0 0 2536 1788",  "bottom"],
       }[p.kind];
       const dot = document.createElement("span");
       dot.className = "mk__dot";
@@ -267,7 +275,7 @@
      so the way in is sitting there. Two clicks to a page, and the second one
      is taken somewhere you have seen. */
   const marks = {};
-  const ZOOM = { neighborhood: 12.6, community: 14, listing: 14.4 };
+  const ZOOM = { neighborhood: 12.6, community: 14, listing: 14.4, sold: 14.4 };
 
   function wirePicker() {
     const cards = [...document.querySelectorAll(".pick__c")];
@@ -331,7 +339,7 @@
      coming-soon listings have no picture of themselves and must not borrow
      one from somewhere else. */
   const KIND = { neighborhood: "Neighborhood", community: "Luxury Community",
-                 listing: "Eden Grove Listing" };
+                 listing: "Eden Grove Listing", sold: "Sold by Eden Grove" };
   let open = null;
   const touch = window.matchMedia("(hover: none)").matches;
 
@@ -362,7 +370,8 @@
         '<span class="mkpop__k">' + sub + '</span>' +
         '<span class="mkpop__n">' + p.label + '</span>' +
         '<span class="mkpop__go">' +
-        (p.kind === "listing" ? (many ? "View listings" : "View property") : "Explore") +
+        (p.kind === "listing" ? (many ? "View listings" : "View property")
+         : p.kind === "sold" ? "See the sale" : "Explore") +
         ' <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" ' +
         'aria-hidden="true"><path d="M2 1l3 3-3 3"/></svg></span>' +
       '</span></a>';

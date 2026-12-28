@@ -31,11 +31,21 @@ W, H, Q = 560, 370, 74
 def wanted():
     """Every "img" named by either map, in a stable order."""
     names = set()
-    h = io.open(os.path.join(ROOT, "properties.html"), encoding="utf-8").read()
-    m = re.search(r'<script id="mp-data"[^>]*>(.*?)</script>', h, re.S)
-    for pin in json.loads(m.group(1))["pins"]:
-        if pin.get("img"):
-            names.add(pin["img"])
+    # Both maps that live in a page: the listings on properties.html and the
+    # past sales on past-transactions.html. Read from the pages rather than
+    # listed here, which is the whole point of this function -- a pin with an
+    # img cannot be added without its thumbnail being built.
+    for page in ("properties.html", "past-transactions.html"):
+        p = os.path.join(ROOT, page)
+        if not os.path.exists(p):
+            continue
+        h = io.open(p, encoding="utf-8").read()
+        m = re.search(r'<script id="mp-data"[^>]*>(.*?)</script>', h, re.S)
+        if not m:
+            continue
+        for pin in json.loads(m.group(1))["pins"]:
+            if pin.get("img"):
+                names.add(pin["img"])
     for pin in json.load(io.open(os.path.join(U, "map-pins.json"),
                                  encoding="utf-8"))["pins"]:
         if pin.get("img"):
