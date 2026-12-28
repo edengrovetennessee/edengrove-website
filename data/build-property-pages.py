@@ -1452,14 +1452,25 @@ films.forEach(box => {
                    '      <div class="p-agent__photo p-agent__photo--soon">\n'
                    '        <span>Photograph<br>coming soon</span>\n'
                    '      </div>\n')
+            # ⚠ THE FIRM IS THE PERSON'S, NOT THE PAGE'S. This line said
+            # "Eden Grove at Compass" for everybody. True of the five on the
+            # roster, and false the moment a co-listing agent from outside the
+            # team appears -- and the firm named in advertising is the one
+            # thing TREC 1260-02-.12 is actually about. Defaults to Eden Grove,
+            # so nothing moves for the five.
+            _firm = a.get("firm") or "Eden Grove at Compass"
+            # And the site line is ours. An outside agent is not reached
+            # through our team page, so they do not get sent to it.
+            _site = ('' if a.get("outside") else
+                     '        <li><a href="../../team.html">edengrovetennessee.com</a></li>\n')
             return (f'    <div class="p-agent">\n'
                     f'{_ph}'
                     f'      <p class="p-agent__name">{esc(a["name"])}</p>\n'
                     f'      <ul>\n'
-                    f'        <li>Eden Grove at Compass</li>\n'
+                    f'        <li>{esc(_firm)}</li>\n'
                     f'        <li><a href="tel:+1{a["tel"]}">{_t}</a></li>\n'
                     f'        <li><a href="mailto:{a["email"]}">{a["email"]}</a></li>\n'
-                    f'        <li><a href="../../team.html">edengrovetennessee.com</a></li>\n'
+                    f'{_site}'
                     f'      </ul>\n'
                     f'    </div>')
         agent_cards = "\n".join(_card(a) for a in _AGS)

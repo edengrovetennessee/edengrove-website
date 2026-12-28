@@ -30,6 +30,14 @@
       "tel": "7376005101",
       "email": "gabe@edengrovetennessee.com",
       "photo": null
+    },
+    "matt": {
+      "name": "Matt Reed",
+      "tel": "6157157376",
+      "email": "matt.reed@compass.com",
+      "photo": "agent-matt.jpg",
+      "firm": "Compass",
+      "outside": true
     }
   },
   "properties": [
@@ -1632,7 +1640,10 @@
       "acres": null,
       "mls": null,
       "builder": "liebo",
-      "agent": "ryan",
+      "agent": [
+        "ryan",
+        "matt"
+      ],
       "hero": "rh-hero.jpg",
       "veil": false,
       "follow": true,
@@ -2103,7 +2114,10 @@
       "acres": 0.97,
       "mls": null,
       "builder": "liebo",
-      "agent": "ryan",
+      "agent": [
+        "ryan",
+        "matt"
+      ],
       "follow": true,
       "kind": "new",
       "garage": "4 Car",
