@@ -2171,7 +2171,7 @@
       "hood": "College Grove",
       "status": "Off Market",
       "kind": "land",
-      "price": "$1,000,000 per parcel",
+      "price": "$900,000 per parcel",
       "sqft": null,
       "beds": null,
       "baths": null,
@@ -2193,9 +2193,9 @@
       "focus": null,
       "builder": null,
       "team": null,
-      "film": null,
-      "film_cap": null,
-      "film_note": null,
+      "film": "arno-film",
+      "film_cap": "The Land",
+      "film_note": "Filmed over the property at the end of the day in late autumn, with the hay cut.",
       "gallery": [
         {
           "room": "The Land",
@@ -2204,12 +2204,36 @@
               "shape": null,
               "shots": [
                 [
+                  "arno-hero.jpg",
+                  "6636 Arno-Allisona Rd: the field and the ridge behind it, with the hay baled"
+                ],
+                [
+                  "arno-creek.jpg",
+                  "6636 Arno-Allisona Rd: the creek running through the trees at the back of the property"
+                ],
+                [
+                  "arno-valley.jpg",
+                  "6636 Arno-Allisona Rd: the land in its valley, looking toward College Grove"
+                ],
+                [
+                  "arno-air-1.jpg",
+                  "6636 Arno-Allisona Rd: the whole of the land from above, and what adjoins it"
+                ],
+                [
+                  "arno-air-2.jpg",
+                  "6636 Arno-Allisona Rd: the property from the south, with the road along the front"
+                ],
+                [
+                  "arno-air-3.jpg",
+                  "6636 Arno-Allisona Rd: south Williamson County beyond the land, toward the hills"
+                ],
+                [
                   "arno-aerial-wide.jpg",
                   "6636 Arno-Allisona Rd: the whole of the land from the air, with College Grove beyond"
                 ],
                 [
                   "arno-aerial.jpg",
-                  "6636 Arno-Allisona Rd: the field and the neighbouring places from the north"
+                  "6636 Arno-Allisona Rd: the field and the neighbouring places from the air"
                 ],
                 [
                   "arno-field.jpg",
@@ -2220,7 +2244,7 @@
           ]
         }
       ],
-      "gallery_note": "Photographed in autumn, with the hay cut.",
+      "gallery_note": "Photographed and filmed in autumn, with the hay cut.",
       "gallery_one": true,
       "highlights": null,
       "features": null,
@@ -2230,16 +2254,16 @@
         {
           "name": "Parcel One",
           "acres": "7.5 acres",
-          "price": "$1,000,000"
+          "price": "$900,000"
         },
         {
           "name": "Parcel Two",
           "acres": "7.5 acres",
-          "price": "$1,000,000"
+          "price": "$900,000"
         }
       ],
       "parcels_note": "Each parcel is sold on its own.",
-      "story": "Fifteen acres on Arno-Allisona Road in College Grove, divided into two parcels of seven and a half acres. Each is sold on its own at one million dollars.\n\nCollege Grove sits in southern Williamson County, and what is left there at this size is mostly not for sale. Land here is held rather than traded, which is why a parcel comes up quietly and goes the same way.\n\nOff market. Ask Blake or Jack where it stands."
+      "story": "Fifteen acres on Arno-Allisona Road in College Grove, divided into two parcels of seven and a half acres. Each is sold on its own at nine hundred thousand dollars.\n\nThe land is flat, which at this size in this part of the county is the thing that is hard to find, and a creek runs through the trees at the back of the property.\n\nA preliminary soil report shows capacity for a five bedroom home. Both homesites are being confirmed for five bedrooms or more.\n\nCollege Grove sits in southern Williamson County, and what is left there at this size is mostly not for sale. Land here is held rather than traded, which is why a parcel comes up quietly and goes the same way.\n\nOff market. Ask Blake or Jack where it stands."
     }
   ],
   "_kind": "new | resale. Drives the New Construction and Resale sections on properties.html. Every property in this file is new construction; the two resales are hand-built pages (2502-9th-ave-s, 4303a-utah) and are classified in data/split-sections.py."

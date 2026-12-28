@@ -2019,7 +2019,7 @@ blockquote{
     <div class="reveal" style="animation-delay:.5s">
       <span class="p-hero__status">Off Market</span>
       <h1>6636 Arno-Allisona Rd<br>College Grove, TN 37046</h1>
-      <p class="p-hero__price">$1,000,000 per parcel</p>
+      <p class="p-hero__price">$900,000 per parcel</p>
       <a class="p-hero__cta" href="#inquire">Register Interest</a>
     </div>
   </div>
@@ -2029,15 +2029,18 @@ blockquote{
 <section class="p-sec" aria-labelledby="res-h">
   <h2 class="p-eyebrow" id="res-h">The Land</h2>
   <div class="p-story">
-    <p>Fifteen acres on Arno-Allisona Road in College Grove, divided into two parcels of seven and a half acres. Each is sold on its own at one million dollars.</p>
+    <p>Fifteen acres on Arno-Allisona Road in College Grove, divided into two parcels of seven and a half acres. Each is sold on its own at nine hundred thousand dollars.</p>
+    <p>The land is flat, which at this size in this part of the county is the thing that is hard to find, and a creek runs through the trees at the back of the property.</p>
+    <p>A preliminary soil report shows capacity for a five bedroom home. Both homesites are being confirmed for five bedrooms or more.</p>
     <p>College Grove sits in southern Williamson County, and what is left there at this size is mostly not for sale. Land here is held rather than traded, which is why a parcel comes up quietly and goes the same way.</p>
     <p>Off market. Ask Blake or Jack where it stands.</p>
   </div>
 
+  <button class="p-story__more" type="button" hidden>Continue reading<i aria-hidden="true"></i></button>
 
   <dl class="p-facts">
     <div><dt>Status</dt><dd>Off Market</dd></div>
-    <div><dt>Price</dt><dd>$1,000,000 per parcel</dd></div>
+    <div><dt>Price</dt><dd>$900,000 per parcel</dd></div>
     <div><dt>Acreage</dt><dd>7.5 per parcel, 15 in all</dd></div>
     <div><dt>Parcels</dt><dd>Two, sold separately</dd></div>
     <div><dt>County</dt><dd>Williamson</dd></div>
@@ -2055,16 +2058,42 @@ blockquote{
     <div class="p-parcel">
       <p class="p-parcel__n">Parcel One</p>
       <p class="p-parcel__a">7.5 acres</p>
-      <p class="p-parcel__p">$1,000,000</p>
+      <p class="p-parcel__p">$900,000</p>
     </div>
     <div class="p-parcel">
       <p class="p-parcel__n">Parcel Two</p>
       <p class="p-parcel__a">7.5 acres</p>
-      <p class="p-parcel__p">$1,000,000</p>
+      <p class="p-parcel__p">$900,000</p>
     </div>
   </div>
   <div class="p-lede">
     <p class="p-parcel__foot">Each parcel is sold on its own.</p>
+  </div>
+</section>
+
+<!-- ================================== FILM ================================
+     Self hosted. The sources are in media/ and a poster beside each;
+     nothing is fetched until somebody presses play. -->
+<section class="p-sec p-sec--tight" id="film" aria-labelledby="film-h">
+  <h2 class="p-eyebrow" id="film-h">Film</h2>
+
+  <div class="p-film">
+    <div class="p-film__frame">
+      <video id="pFilm1" playsinline preload="none"
+             poster="../../media/arno-film-poster.jpg"
+             aria-label="The Land &mdash; 6636 Arno-Allisona Rd">
+        <source src="../../media/arno-film.mp4" type="video/mp4">
+      </video>
+      <button class="p-film__play" type="button"
+              aria-label="The Land &mdash; 6636 Arno-Allisona Rd">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </button>
+    </div>
+    <button class="p-film__cap" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      The Land
+    </button>
+    <p class="p-film__note">Filmed over the property at the end of the day in late autumn, with the hay cut.</p>
   </div>
 </section>
 
@@ -2075,14 +2104,20 @@ blockquote{
 <section class="p-sec p-sec--tight" aria-labelledby="gal-h">
   <h2 class="p-eyebrow" id="gal-h">Gallery</h2>
   <div class="p-lede">
-    <p class="p-gal__note">Photographed in autumn, with the hay cut.</p>
+    <p class="p-gal__note">Photographed and filmed in autumn, with the hay cut.</p>
   </div>
 
   <div class="p-gal">
     <div class="p-gal__head"><span>All Photographs</span><i></i></div>
-    <div class="p-gal__row p-gal__row--3">
+    <div class="p-gal__row p-gal__row--9">
+      <a class="p-shot" href="../../media/arno-hero.jpg"><img src="../../media/arno-hero.jpg" alt="6636 Arno-Allisona Rd: the field and the ridge behind it, with the hay baled" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-creek.jpg"><img src="../../media/arno-creek.jpg" alt="6636 Arno-Allisona Rd: the creek running through the trees at the back of the property" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-valley.jpg"><img src="../../media/arno-valley.jpg" alt="6636 Arno-Allisona Rd: the land in its valley, looking toward College Grove" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-air-1.jpg"><img src="../../media/arno-air-1.jpg" alt="6636 Arno-Allisona Rd: the whole of the land from above, and what adjoins it" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-air-2.jpg"><img src="../../media/arno-air-2.jpg" alt="6636 Arno-Allisona Rd: the property from the south, with the road along the front" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-air-3.jpg"><img src="../../media/arno-air-3.jpg" alt="6636 Arno-Allisona Rd: south Williamson County beyond the land, toward the hills" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/arno-aerial-wide.jpg"><img src="../../media/arno-aerial-wide.jpg" alt="6636 Arno-Allisona Rd: the whole of the land from the air, with College Grove beyond" loading="lazy" decoding="async"></a>
-      <a class="p-shot" href="../../media/arno-aerial.jpg"><img src="../../media/arno-aerial.jpg" alt="6636 Arno-Allisona Rd: the field and the neighbouring places from the north" loading="lazy" decoding="async"></a>
+      <a class="p-shot" href="../../media/arno-aerial.jpg"><img src="../../media/arno-aerial.jpg" alt="6636 Arno-Allisona Rd: the field and the neighbouring places from the air" loading="lazy" decoding="async"></a>
       <a class="p-shot" href="../../media/arno-field.jpg"><img src="../../media/arno-field.jpg" alt="6636 Arno-Allisona Rd: the hay cut and baled, looking down the length of the field" loading="lazy" decoding="async"></a>
     </div>
   </div>
@@ -2397,7 +2432,60 @@ addEventListener("keydown", e => {
 });
 </script>
 
+<script>
+/* A LONG DESCRIPTION ON A PHONE. Ryan, 23 Dec: show half and a control that
+   says continue reading. The clip is set here rather than in the markup, so
+   a page without JavaScript shows the whole description, and the decision is
+   made against what the text measures on the device rather than against a
+   word count. Once it is open it stays open, through rotation and resize. */
+(() => {
+  const story = document.querySelector(".p-story");
+  const more  = document.querySelector(".p-story__more");
+  if (!story || !more) return;
+  const phone = matchMedia("(max-width:760px)");
+  const apply = () => {
+    if (story.hasAttribute("data-open")) return;
+    const limit = 24 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+    const long  = story.scrollHeight > limit * 1.4;
+    if (phone.matches && long) { story.setAttribute("data-clip", ""); more.hidden = false; }
+    else { story.removeAttribute("data-clip"); more.hidden = true; }
+  };
+  more.addEventListener("click", () => {
+    story.removeAttribute("data-clip");
+    story.setAttribute("data-open", "");
+    more.hidden = true;
+  });
+  apply();
+  addEventListener("resize", apply);
+})();
+</script>
+
 <script defer src="../../gallery.js"></script>
+
+<script>
+/* The film. The frame holds a poster and a single mark until it is asked
+   for; the first press is what hands the browser its own controls and
+   starts the file downloading. Two ways in, the mark and the line of
+   words, because a bare circle is not a control to everybody. Every
+   frame on the page is wired, because a page may carry more than one,
+   and starting one stops the others. */
+const films = [...document.querySelectorAll(".p-film")];
+films.forEach(box => {
+  const v = box.querySelector("video");
+  const b = box.querySelector(".p-film__play");
+  const c = box.querySelector(".p-film__cap");
+  if (!v || !b) return;
+  const go = () => { b.hidden = true; v.controls = true; v.play(); };
+  b.addEventListener("click", go);
+  if (c) c.addEventListener("click", go);
+  /* One at a time. A page may hold an exterior film and an interior one,
+     and two soundtracks over each other is nobody's idea of a tour. */
+  v.addEventListener("play", () => films.forEach(o => {
+    const w = o.querySelector("video");
+    if (w && w !== v && !w.paused) w.pause();
+  }));
+});
+</script>
 <script>
 /* ---- inquiry form ----
    Posts to POST /__contact on the dashboard Worker, the same endpoint the
