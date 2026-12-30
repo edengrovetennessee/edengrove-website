@@ -28,6 +28,7 @@
 
   /* the one warm note in the palette — status, rules, and the only call to action */
   --brass:#DACEB6;
+  --gold:#B78F49;          /* the mark's own gold - 6.7:1 on the ink */
   /* ---- the house scale -------------------------------------------------
      Three weights of text, one of rule, on each ground. The site was using
      33 opacities of the cream and 10 of the white; no single value was
@@ -1121,7 +1122,14 @@ blockquote{
 .mk__dot{position:absolute;left:50%;display:block;transition:filter .3s var(--rise)}
 .mk--neighborhood .mk__dot,
 .mk--community .mk__dot{top:50%;transform:translate(-50%,-50%)}
-.mk--listing .mk__dot{bottom:0;transform:translateX(-50%)}
+/* THE SOLD MARK IS THE LISTING MARK. map.js sets "mk mk--" + kind, so a
+   sold pin arrives as .mk--sold and matched none of the four rules below
+   until now: no width, no height, no gold. Fifteen trees were in the DOM
+   at 0x0. The art is deliberately identical - a page is all listings or
+   all past sales and says which - so the selectors are shared rather than
+   duplicated. Any new page with sold pins needs these five selectors too;
+   this stylesheet is per page. */
+.mk--listing .mk__dot,.mk--sold .mk__dot{bottom:0;transform:translateX(-50%)}
 .mk__dot svg{
   width:100%;height:100%;display:block;
   filter:drop-shadow(0 0 2px rgba(20,23,15,.95)) drop-shadow(0 0 1px rgba(20,23,15,.9));
@@ -1137,9 +1145,10 @@ blockquote{
 .mk--neighborhood .mk__dot svg{fill:var(--t1)}
 .mk--community .mk__dot{width:26px;height:26px}
 .mk--community .mk__dot svg{fill:var(--brass);stroke:none}
-.mk--listing .mk__dot{width:48px;height:34px}
-.mk--listing .mk__dot svg{fill:var(--gold)}
-.mk--listing .mk__dot--many{width:62px;height:44px}
+.mk--listing .mk__dot,.mk--sold .mk__dot{width:48px;height:34px}
+.mk--listing .mk__dot svg,.mk--sold .mk__dot svg{fill:var(--gold)}
+.mk--listing .mk__dot--many,.mk--sold .mk__dot--many{width:62px;height:44px}
+@media (max-width:620px){ :root{--tree:.0233} }
 .mk__lbl{
   position:absolute;left:50%;bottom:calc(100% + 2px);
   transform:translateX(-50%);
@@ -1218,7 +1227,7 @@ blockquote{
   border:1.5px solid var(--brass);pointer-events:none;
   animation:mk-ping 1.5s var(--rise) 2;
 }
-.mk--listing .mk__ping{top:100%}
+.mk--listing .mk__ping,.mk--sold .mk__ping{top:100%}
 @media (prefers-reduced-motion:reduce){ .mk__ping{display:none} }
 /* ---- each group says what it is and what to do with it ----
    Ryan, 13 Nov: "it just needs to be systematized." */
