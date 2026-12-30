@@ -1649,7 +1649,9 @@
         },
         {
           "role": "Builder",
-          "name": "Hyde Construction"
+          "name": "Hyde Construction",
+          "photo": "build-phil.jpg",
+          "alt": "Phil Hyde of Hyde Construction"
         },
         {
           "role": "Architect",
