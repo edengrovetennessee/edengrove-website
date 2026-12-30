@@ -1107,6 +1107,55 @@
       "gallery_one": true,
       "gallery": [
         {
+          "room": "Exteriors",
+          "rows": [
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "wp804-hero.jpg",
+                  "804 Wilson Pike: the front elevation in stone and painted brick"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-front.jpg",
+                  "804 Wilson Pike: the front of the house, centred on the entry"
+                ],
+                [
+                  "wp804-motor-court.jpg",
+                  "804 Wilson Pike: the motor court, the porte cochere and the four car garage"
+                ]
+              ]
+            },
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "wp804-rear.jpg",
+                  "804 Wilson Pike: the rear elevation, the covered porch and the pool"
+                ]
+              ]
+            },
+            {
+              "shape": null,
+              "shots": [
+                [
+                  "wp804-aerial.jpg",
+                  "804 Wilson Pike: the house and its grounds from above"
+                ],
+                [
+                  "wp804-pool.jpg",
+                  "804 Wilson Pike: the pool and spa, with the outdoor kitchen beyond"
+                ]
+              ]
+            }
+          ]
+        },
+        {
           "room": "The Entry",
           "rows": [
             {
@@ -1325,15 +1374,15 @@
         "blake",
         "joe"
       ],
-      "hero": null,
-      "veil": true,
+      "hero": "wp804-hero.jpg",
+      "veil": false,
       "follow": true,
       "kind": "new",
       "film_cap": "Watch the Framing Film",
       "garage": "4 Car",
       "completion": "2027",
       "gallery_note": null,
-      "focus": null,
+      "focus": "32% 50%",
       "film_note": "Filmed over the house at framing, in autumn.",
       "sqft_exact": null,
       "story": [
