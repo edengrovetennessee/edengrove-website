@@ -1090,7 +1090,8 @@ blockquote{
    tiles and the drawing steps aside; .is-flat means it did not and the
    drawing is the map. Neither state leaves an empty box. */
 .mp__frame{position:relative}
-on this very element; at equal
+/* Two classes, not one. mapbox-gl.css loads after this block and sets
+   .mapboxgl-map{position:relative} on this very element; at equal
    specificity the later sheet wins, the container collapses to zero
    height, and Mapbox quietly falls back to a 300px canvas. */
 .mp__frame .mp__gl{position:absolute;inset:0;opacity:0;transition:opacity .6s var(--rise)}
