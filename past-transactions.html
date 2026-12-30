@@ -427,6 +427,22 @@ blockquote{
 /* The block is deliberately narrower than the card. On the lead especially, a
    rule running the full 1400px would read as a divider across the photograph
    rather than as underlining these three numbers. */
+/* OFF MARKET, AND ALWAYS VISIBLE. .prop__status is hidden until hover, which
+   is right for "Sold" - every card here says it - and wrong for this, which
+   is the reason the card is interesting. Top right, so it never collides
+   with the status plate when that fades in at top left. Same plate, brass
+   text rather than white: a sibling of "Sold", not a second shout. In the
+   banner the status row is static, so this simply sits beside it. */
+.prop__offmkt{
+  position:absolute;z-index:3;top:clamp(1rem,1.6vw,1.5rem);right:clamp(1rem,1.8vw,1.75rem);
+  background:var(--ink);color:var(--brass);
+  font-size:.58rem;font-weight:400;letter-spacing:.3em;text-indent:.3em;
+  text-transform:uppercase;padding:.5rem .95rem .45rem;
+}
+.banner--listing .prop__offmkt{
+  position:static;display:inline-block;margin:0 0 1.4rem .55rem;vertical-align:top;
+}
+
 .prop__body{
   position:absolute;z-index:3;left:clamp(1rem,1.8vw,1.75rem);right:clamp(1rem,1.8vw,1.75rem);
   bottom:clamp(1.1rem,2vw,1.9rem);
@@ -2361,7 +2377,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
 
   <div class="banner__inner">
     <div class="banner__box reveal" style="animation-delay:.6s">
-      <span class="prop__status">Sold</span>
+      <span class="prop__status">Sold</span><span class="prop__offmkt">Off Market</span>
       <h1 class="prop__addr">6103 Bryan Pl<br>Brentwood, TN 37027</h1>
       <div class="prop__facts">
         <span>$5,150,000</span>
@@ -2388,7 +2404,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
 
           <div class="prop prop--sold" tabindex="0">
             <img decoding="async" src="media/sold-troubadour-1213.jpg" alt="">
-            <span class="prop__status">Sold</span>
+            <span class="prop__status">Sold</span><span class="prop__offmkt">Off Market</span>
             <div class="prop__body">
               <h3 class="prop__addr">Lot 1213 Troubadour<br>College Grove, TN 37046</h3>
               <div class="prop__more"><div>
@@ -2519,7 +2535,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
           </div>
           <div class="prop prop--sold" id="t-608-westboro-dr" tabindex="0">
             <img decoding="async" src="media/sold-westboro-608.jpg" alt="">
-            <span class="prop__status">Sold</span>
+            <span class="prop__status">Sold</span><span class="prop__offmkt">Off Market</span>
             <div class="prop__body">
               <h3 class="prop__addr">608 Westboro Dr<br>Nashville, TN 37209</h3>
               <div class="prop__more"><div>
@@ -2575,7 +2591,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
           </div>
           <div class="prop prop--sold" id="t-610-westboro-dr" tabindex="0">
             <img decoding="async" src="media/sold-westboro-610.jpg" alt="">
-            <span class="prop__status">Sold</span>
+            <span class="prop__status">Sold</span><span class="prop__offmkt">Off Market</span>
             <div class="prop__body">
               <h3 class="prop__addr">610 Westboro Dr<br>Nashville, TN 37209</h3>
               <div class="prop__more"><div>
@@ -2591,7 +2607,7 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
                where the others carry theirs. -->
           <div class="prop prop--sold" id="t-916a-gale-ln" tabindex="0">
             <img decoding="async" src="media/sold-gale-916a.jpg" alt="">
-            <span class="prop__status">Sold</span>
+            <span class="prop__status">Sold</span><span class="prop__offmkt">Off Market</span>
             <div class="prop__body">
               <h3 class="prop__addr">916A Gale Ln<br>Nashville, TN 37204</h3>
               <div class="prop__more"><div>
