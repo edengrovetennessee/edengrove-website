@@ -462,6 +462,42 @@ blockquote{
   font-size:.72rem;letter-spacing:.08em;color:#fff;
 }
 .prop__facts .k{color:var(--w2);margin-right:.4rem}
+/* ---- the application form ----
+   Lifted rule for rule from contact.html, retyped rather than pasted: the
+   block there ends with a comment about SMS consent sitting above .c-hp,
+   which belongs to a control this form does not have. There is no phone
+   field here, so there is no consent box and no consent record. */
+.c-form{display:grid;gap:1.3rem;max-width:34rem}
+.c-form input,.c-form textarea{
+  width:100%;padding:1rem 0;background:none;border:0;
+  border-bottom:1px solid var(--line);
+  font-family:var(--ui);font-weight:300;font-size:.95rem;color:var(--paper);
+  transition:border-color .35s var(--rise);
+}
+.c-form textarea{resize:vertical;min-height:5.5rem;line-height:1.8}
+.c-form input::placeholder,.c-form textarea::placeholder{color:var(--t3)}
+.c-form input:focus,.c-form textarea:focus{outline:none;border-bottom-color:var(--brass)}
+.c-form__pair{display:grid;gap:1.3rem;grid-template-columns:1fr 1fr}
+@media (max-width:560px){ .c-form__pair{grid-template-columns:1fr} }
+.c-form button{
+  justify-self:start;margin-top:.6rem;
+  padding:1rem 2.6rem;cursor:pointer;
+  background:none;border:1px solid var(--t2);color:var(--t1);
+  font-family:var(--ui);font-weight:400;font-size:.62rem;
+  letter-spacing:.28em;text-indent:.28em;text-transform:uppercase;
+  transition:background-color .4s var(--rise),border-color .4s var(--rise),color .4s var(--rise);
+}
+.c-form button:hover,.c-form button:focus-visible{background:var(--brass);border-color:var(--brass);color:#14170F;outline:none}
+.c-form button[disabled]{cursor:default;opacity:.65}
+/* A field no person sees and no person fills in. Off-screen rather than
+   display:none, because some bots skip the latter. The Worker's bot check
+   only works if this is here to be filled. */
+.c-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.c-note{
+  margin:1.3rem 0 0;font-weight:300;font-size:.8rem;line-height:1.8;
+  color:var(--brass);opacity:0;transition:opacity .45s var(--rise);
+}
+.c-note[data-on]{opacity:1}
 .prop__cta{
   display:inline-flex;align-items:center;gap:.5rem;margin-top:1.05rem;
   font-family:var(--ui);font-weight:400;font-size:.66rem;
@@ -1871,6 +1907,47 @@ blockquote{
     <p><strong>It stays between us.</strong></p>
     <p><a class="prop__cta" href="mailto:connect@edengrovetennessee.com?subject=Joining%20the%20Eden%20Grove%20team">connect@edengrovetennessee.com<svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 1l3 3-3 3"/></svg></a></p>
   </div>
+  <div class="p-lede" data-rise style="margin-top:clamp(2.2rem,5vh,3.4rem)">
+    <p style="margin-bottom:1.6rem">Or apply directly.</p>
+    <form class="c-form" id="joinForm" novalidate>
+      <div class="c-form__pair">
+        <div>
+          <label class="visually-hidden" for="jFirst">First name</label>
+          <input id="jFirst" name="first" placeholder="First name" autocomplete="given-name" required>
+        </div>
+        <div>
+          <label class="visually-hidden" for="jLast">Last name</label>
+          <input id="jLast" name="last" placeholder="Last name" autocomplete="family-name" required>
+        </div>
+      </div>
+
+      <label class="visually-hidden" for="jEmail">Email</label>
+      <input id="jEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
+
+      <div class="c-form__pair">
+        <div>
+          <label class="visually-hidden" for="jBrokerage">Current brokerage</label>
+          <input id="jBrokerage" name="brokerage" placeholder="Current brokerage" autocomplete="organization">
+        </div>
+        <div>
+          <label class="visually-hidden" for="jLicense">License number</label>
+          <input id="jLicense" name="license" placeholder="License number" autocomplete="off">
+        </div>
+      </div>
+
+      <label class="visually-hidden" for="jNote">Anything you would like us to know</label>
+      <textarea id="jNote" name="note" placeholder="Anything you would like us to know" rows="4"></textarea>
+
+      <div class="c-hp" aria-hidden="true">
+        <label for="jWebsite">Website</label>
+        <input id="jWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <button type="submit">Apply</button>
+      <p class="c-note" id="joinNote" role="status"></p>
+    </form>
+  </div>
+
   <p class="p-lede" data-rise style="margin-top:clamp(1.4rem,3vh,2rem)">
     <span style="color:var(--t3);font-size:.82rem;line-height:1.7;display:block">Eden Grove is an equal opportunity team. We consider every agent on merit, and never on race, color, religion, sex, handicap, familial status, national origin, sexual orientation or gender identity.</span>
   </p>
@@ -2220,6 +2297,82 @@ addEventListener("keydown", e => {
     }
   }
 })();
+</script>
+
+
+<script>
+/* THE APPLICATION FORM.
+   Written for this page rather than copied from the donor chrome, which is
+   the rule on this site: a handler copied between pages is how Jefferson
+   Davis's topic once reached every generated signup.
+
+   The topic string is load-bearing. The Worker routes an application to
+   Kneeland and copies Ryan by matching it exactly; a character out of place
+   does not bounce, it quietly sends the application to connect@ like any
+   other enquiry. The other half of this pair is JOIN_TOPIC in
+   edengrove-dashboard/src/index.js. Change neither alone. */
+const JOIN_ENDPOINT = "https://dashboard.edengrovetennessee.com/__contact";
+const JOIN_TOPIC    = "Agent application";
+
+const joinForm = document.getElementById("joinForm");
+if (joinForm) {
+  const note = document.getElementById("joinNote");
+  const btn  = joinForm.querySelector("button[type=submit]");
+  const say  = m => { note.textContent = m; note.setAttribute("data-on", ""); };
+
+  joinForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(joinForm));
+    const first = String(f.first || "").trim();
+    const last  = String(f.last  || "").trim();
+    const email = String(f.email || "").trim();
+    if (!first || !last) return say("Please add your first and last name.");
+    if (!email)          return say("Please add an email address.");
+
+    /* The Worker takes name, email, topic and message. The brokerage and the
+       licence go into the message rather than into new fields, so the
+       endpoint's contract is untouched and nothing else that posts to it
+       has to know this form exists. */
+    const lines = [
+      "Current brokerage: " + (String(f.brokerage || "").trim() || "(not given)"),
+      "License number:    " + (String(f.license   || "").trim() || "(not given)"),
+      "",
+      String(f.note || "").trim() || "(no note)",
+    ];
+
+    btn.disabled = true;
+    const was = btn.textContent;
+    btn.textContent = "Sending";
+    say("Sending\u2026");
+
+    try {
+      const res = await fetch(JOIN_ENDPOINT, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: first + " " + last,
+          email: email,
+          topic: JOIN_TOPIC,
+          message: lines.join("\n"),
+          website: f.website || "",
+        }),
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) {
+        joinForm.reset();
+        say("Thank you \u2014 that has reached us. We will come back to you shortly, and it stays between us.");
+        btn.textContent = "Sent";
+        return;                       // leave it disabled: one send per visit
+      }
+      say(out.error || "We could not send that just now. Please email connect@edengrovetennessee.com.");
+    } catch {
+      /* Offline, blocked, or the Worker is down. Never imply it was sent. */
+      say("That did not send \u2014 you may be offline. Please email connect@edengrovetennessee.com.");
+    }
+    btn.disabled = false;
+    btn.textContent = was;
+  });
+}
 </script>
 
 </body>
