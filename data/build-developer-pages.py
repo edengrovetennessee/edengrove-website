@@ -161,10 +161,6 @@ FIRMS = [
     "line":"East Nashville. 3,597 square feet, four bedrooms, three full "
            "baths and one half, on 0.2 acres. Developed by Hudson Peak "
            "Development, designed by Mark Lynn Designs."},
-   {"href":"../../property/2305-cisco/", "img":"../../media/cis-hero.jpg", "alt":"Rendering: 2305 Cisco St, Nashville",
-    "addr":"2305 Cisco St<br>Nashville, TN",
-    "state":"Private Exclusive",
-    "line":"Developed by Hudson Peak Development. Figures to come."},
    {"href":"../../property/2112-eastwood/", "img":None,
     "addr":"2112 Eastwood Ave<br>Nashville, TN",
     "state":"Private Exclusive",
@@ -293,7 +289,7 @@ FIRMS = [
  "slug":  "hudson-peak-development",
  "name":  "Hudson Peak Development",
  "eyebrow": "Developer",
- "title_desc": "Hudson Peak Development, the Nashville firm behind 604 S 15th, 828 Belton and 2305 Cisco. Presented by Eden Grove at Compass.",
+ "title_desc": "Hudson Peak Development, the Nashville firm behind 604 S 15th and 828 Belton. Presented by Eden Grove at Compass.",
  "og_desc": "A husband and wife development firm in Nashville, turning undervalued land into luxury houses. The projects under way.",
  "tw_desc": "A husband and wife development firm in Nashville. The projects under way.",
  "lede": "Hudson Peak Development was founded by Jermaine and Sheena, a "
@@ -315,11 +311,6 @@ FIRMS = [
     "line":"East Nashville. 3,597 square feet, four bedrooms, three full "
            "baths and one half, on 0.2 acres. Built by Lakeland Building "
            "Partners, designed by Mark Lynn Designs."},
-   {"href":"../../property/2305-cisco/", "img":"../../media/cis-hero.jpg", "alt":"Rendering: 2305 Cisco St, Nashville",
-    "addr":"2305 Cisco St<br>Nashville, TN",
-    "state":"Private Exclusive",
-    "line":"The third of the three Hudson Peak houses Eden Grove "
-           "represents. Built by Lakeland Building Partners. Figures to come."},
  ],
 
  "people_h": "The Founders",
