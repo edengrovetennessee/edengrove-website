@@ -1273,6 +1273,22 @@ on this very element; at equal
 .pick__c.is-on{border-color:var(--brass)}
 .pick__c.is-on .pick__ph img{filter:none}
 .pick__c.is-on .pick__n{color:var(--t1)}
+/* On a phone a wrapped grid of fifteen cards puts the map most of a screen
+   further down, which defeats the point of putting the cards in front of it.
+   The row scrolls sideways instead, cards at 42% so a third is always half
+   showing: that, and the snap, is what says the row keeps going. Copied from
+   properties.html, which had it and this page did not. */
+@media (max-width:620px){
+  .pick__row{
+    display:flex;gap:.7rem;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:none;
+    margin-inline:calc(-1 * clamp(1rem,3vw,2rem));
+    padding-inline:clamp(1rem,3vw,2rem);
+  }
+  .pick__row::-webkit-scrollbar{display:none}
+  .pick__c{flex:0 0 42%;scroll-snap-align:start}
+  .pick__n{font-size:.72rem}
+}
 @media (prefers-reduced-motion:reduce){
   .pick__c,.pick__ph img,.pick__n{transition:none}
 }
@@ -2590,6 +2606,68 @@ c9 -38 27 -92 40 -120 39 -83 56 -125 56 -138 0 -23 49 -117 85 -164 24 -31
       <h2 class="pick__h">On the Map</h2>
       <p class="pick__lede">Every home on this page, where it actually stands.
          Pick one and the map will show you.</p>
+      <div class="pick__row">
+        <a class="pick__c" href="#top" data-pin="#top">
+          <span class="pick__ph"><img src="media/thumb/past-banner.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">6103 Bryan Pl</span>
+        </a>
+        <a class="pick__c" href="#t-3373-eslin-ct" data-pin="#t-3373-eslin-ct">
+          <span class="pick__ph"><img src="media/thumb/sold-eslin-3373.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">3373 Eslin Ct</span>
+        </a>
+        <a class="pick__c" href="#t-2412-vaulx-ln" data-pin="#t-2412-vaulx-ln">
+          <span class="pick__ph"><img src="media/thumb/uc-vaulx-2412.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">2412 Vaulx Ln</span>
+        </a>
+        <a class="pick__c" href="#t-504a-scholarship-dr" data-pin="#t-504a-scholarship-dr">
+          <span class="pick__ph"><img src="media/thumb/sold-scholarship-504a.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">504A Scholarship Dr</span>
+        </a>
+        <a class="pick__c" href="#t-3916-albert-dr" data-pin="#t-3916-albert-dr">
+          <span class="pick__ph"><img src="media/thumb/sold-albert-3916.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">3916 Albert Dr</span>
+        </a>
+        <a class="pick__c" href="#t-2917-sharon-hill-cir" data-pin="#t-2917-sharon-hill-cir">
+          <span class="pick__ph"><img src="media/thumb/sold-sharonhill-2917.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">2917 Sharon Hill Cir</span>
+        </a>
+        <a class="pick__c" href="#t-4505-shys-hill-rd" data-pin="#t-4505-shys-hill-rd">
+          <span class="pick__ph"><img src="media/thumb/uc-shyshill-4505.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">4505 Shys Hill Rd</span>
+        </a>
+        <a class="pick__c" href="#t-2915-sharon-hill-cir" data-pin="#t-2915-sharon-hill-cir">
+          <span class="pick__ph"><img src="media/thumb/sold-sharonhill-2915.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">2915 Sharon Hill Cir</span>
+        </a>
+        <a class="pick__c" href="#t-1004-rodney-dr" data-pin="#t-1004-rodney-dr">
+          <span class="pick__ph"><img src="media/thumb/uc-rodney-1004.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">1004 Rodney Dr</span>
+        </a>
+        <a class="pick__c" href="#t-608-westboro-dr" data-pin="#t-608-westboro-dr">
+          <span class="pick__ph"><img src="media/thumb/sold-westboro-608.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">608 Westboro Dr</span>
+        </a>
+        <a class="pick__c" href="#t-9614-deer-track-ct" data-pin="#t-9614-deer-track-ct">
+          <span class="pick__ph"><img src="media/thumb/sold-deertrack-9614.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">9614 Deer Track Ct</span>
+        </a>
+        <a class="pick__c" href="#t-900b-gale-ln" data-pin="#t-900b-gale-ln">
+          <span class="pick__ph"><img src="media/thumb/sold-gale-900b.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">900B Gale Ln</span>
+        </a>
+        <a class="pick__c" href="#t-1405-clifton-ln" data-pin="#t-1405-clifton-ln">
+          <span class="pick__ph"><img src="media/thumb/sold-clifton-1405.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">1405 Clifton Ln</span>
+        </a>
+        <a class="pick__c" href="#t-610-westboro-dr" data-pin="#t-610-westboro-dr">
+          <span class="pick__ph"><img src="media/thumb/sold-westboro-610.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">610 Westboro Dr</span>
+        </a>
+        <a class="pick__c" href="#t-916a-gale-ln" data-pin="#t-916a-gale-ln">
+          <span class="pick__ph"><img src="media/thumb/sold-gale-916a.webp" alt="" loading="lazy" decoding="async" width="560" height="370"></span>
+          <span class="pick__n">916A Gale Ln</span>
+        </a>
+      </div>
     </div>
   </div>
   <div class="mp__frame">
