@@ -427,12 +427,13 @@ blockquote{
 /* The block is deliberately narrower than the card. On the lead especially, a
    rule running the full 1400px would read as a divider across the photograph
    rather than as underlining these three numbers. */
-/* OFF MARKET, AND ALWAYS VISIBLE. .prop__status is hidden until hover, which
-   is right for "Sold" - every card here says it - and wrong for this, which
-   is the reason the card is interesting. Top right, so it never collides
-   with the status plate when that fades in at top left. Same plate, brass
-   text rather than white: a sibling of "Sold", not a second shout. In the
-   banner the status row is static, so this simply sits beside it. */
+/* OFF MARKET. Top right, opposite the status plate at top left, so the two
+   never sit on each other. Same plate, brass text rather than white: a
+   sibling of "Sold", not a second shout.
+   It needs no opacity rule of its own. Elsewhere on the site .prop__status
+   is hidden until hover; here .sold__grid rescopes that so a sold card
+   shows everything unhovered, because the price is the argument this page
+   makes. In the banner the status row is static and this sits beside it. */
 .prop__offmkt{
   position:absolute;z-index:3;top:clamp(1rem,1.6vw,1.5rem);right:clamp(1rem,1.8vw,1.75rem);
   background:var(--ink);color:var(--brass);
