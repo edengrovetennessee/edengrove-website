@@ -1924,14 +1924,17 @@ blockquote{
       <label class="visually-hidden" for="jEmail">Email</label>
       <input id="jEmail" name="email" type="email" placeholder="Email" autocomplete="email" required>
 
+      <label class="visually-hidden" for="jBrokerage">Current brokerage</label>
+      <input id="jBrokerage" name="brokerage" placeholder="Current brokerage" autocomplete="organization">
+
       <div class="c-form__pair">
-        <div>
-          <label class="visually-hidden" for="jBrokerage">Current brokerage</label>
-          <input id="jBrokerage" name="brokerage" placeholder="Current brokerage" autocomplete="organization">
-        </div>
         <div>
           <label class="visually-hidden" for="jLicense">License number</label>
           <input id="jLicense" name="license" placeholder="License number" autocomplete="off">
+        </div>
+        <div>
+          <label class="visually-hidden" for="jVolume">2026 sales volume</label>
+          <input id="jVolume" name="volume" placeholder="2026 sales volume" autocomplete="off" inputmode="numeric">
         </div>
       </div>
 
@@ -2336,6 +2339,7 @@ if (joinForm) {
     const lines = [
       "Current brokerage: " + (String(f.brokerage || "").trim() || "(not given)"),
       "License number:    " + (String(f.license   || "").trim() || "(not given)"),
+      "2026 sales volume: " + (String(f.volume    || "").trim() || "(not given)"),
       "",
       String(f.note || "").trim() || "(no note)",
     ];
