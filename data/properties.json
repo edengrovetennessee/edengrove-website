@@ -578,6 +578,38 @@
               ]
             }
           ]
+        },
+        {
+          "room": "Interiors",
+          "rows": [
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "cl1308-living.jpg",
+                  "1308 Clifton Ln: the living room, the plaster fireplace between its lit niches"
+                ]
+              ]
+            },
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "cl1308-kitchen.jpg",
+                  "1308 Clifton Ln: the kitchen, the island and range wall in book matched marble"
+                ]
+              ]
+            },
+            {
+              "shape": "pano",
+              "shots": [
+                [
+                  "cl1308-primary.jpg",
+                  "1308 Clifton Ln: the primary bedroom under its vaulted plaster ceiling"
+                ]
+              ]
+            }
+          ]
         }
       ],
       "features": null,
